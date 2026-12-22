@@ -1,0 +1,16 @@
+{
+  "julian": {
+    "preview/julian": "144x48 fcc8f6e7067aad87a10ef8dca77dc1fc97b22b1ed096b39c2db2d3ec7a4e02a8",
+    "preview/storm": "144x48 504379d8ca7a71ef46af936068c0b2f706567a76c0552f61f856c7d35cec752e",
+    "preview/ellen": "144x48 d3d112876139aa3cc2d9e31aa4cb238625ac520c5f18898ce7906d29008e7c1b",
+    "preview/sarah": "144x96 19b86791907342e390eee9e58930e53d16ebf598c4f3043de41dfdac8eef49c2",
+    "preview/thomas": "144x48 e89ab7c44c568b0b043d205bea2da85a6fd4fb80dc48bb09a80108123c169cee",
+    "preview/name_token": "144x96 338617d5b62baeac3dc7c3e969cf55006e2bca96651dae9d766e6998aec27bdf",
+    "preview/lead": "144x96 3ad7e9cca2cf6a724beb07b86437823e0af3c35e6e46fd91655ec1bf884540d8",
+    "preview/laughter": "144x48 e414ee24afbcbd7f9942e00eb39d5e5ddc9749e821e8bec39f6007d7ae06c2b1",
+    "preview/rain": "144x48 0ba60971ece85c22574daaac0352f9350372ce2400e3a83efecd3bd009e3d864"
+  },
+  "renamed": {
+    "preview/custom": "144x96 b866674ebef5c8441fd06ce6b13afa07b398bf2b1fd1a5b4fea8320b61706005"
+  }
+}

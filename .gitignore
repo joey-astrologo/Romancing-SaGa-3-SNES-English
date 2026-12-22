@@ -1,0 +1,17 @@
+/roms/
+/work/
+/build/
+*.smc
+*.sfc
+*.srm
+*.sav
+*.mss
+!tests/mesen/power-on.mss
+*.state
+*.assets
+*.resS
+*.bin
+*.idx
+*.sqlite*
+__pycache__/
+.DS_Store

@@ -1,0 +1,74 @@
+{
+  "wait": {
+    "prompt": "168x56 0d0ca28d04a87817b215cd8414ce6ff2b7830547bdab846a9a50a7fa630c913f",
+    "options": "168x56 f8fd08df36e384ccd999e435c30fea48cccd72d4f75233a70ed235302c12085e",
+    "outcome": [
+      "256x224 1133c0bce0f19b88e798948dda1dac5211f20374b8dae854c25c393e15365f0f",
+      "256x224 86abe1dea3a2947ec2de7ec6a9d741b7cc51c1f14f4083629760169bb209edef"
+    ]
+  },
+  "prepare": {
+    "prompt": "168x56 0d0ca28d04a87817b215cd8414ce6ff2b7830547bdab846a9a50a7fa630c913f",
+    "options": "168x56 41e469239f4bbbab2a5f47b888812e5d0bc533143a745bb5074a5d44342074c2",
+    "outcome": "256x224 0567ee69bb9b48885e86a3bc0ef9c91e202ade1ed645bcc30dafa0265d8c29fc"
+  },
+  "town": {
+    "reply": "248x72 ee46f55ddcfce05fe14acb11fd37b9a61f3564a107e06f272155dd627a2026ea"
+  },
+  "victory": {
+    "reply": "168x56 e3f3e7f1c3cfd86bcdc2be5c43c0074d138332e575abde2501049e332d6e443b",
+    "continued": "168x56 27f97e4ced1a8d97a2b3180b017e5d4cd9416210552c26fa832663b407bfb40b"
+  },
+  "defeat": {
+    "reply": "248x72 b94fa89d9dee12f9acb2a42e3a7c3d1e3f0aacb6ece0578b1532a2777224bc77"
+  },
+  "fixed": {
+    "spoken": "256x224 0a88ae23a79e53c8a7dc32a3032df1e34cf93542f06c3fb0a1763464a54c5173"
+  },
+  "renamed": {
+    "entry": "512x448 cfd7f9e13d22678fdd9148344c57b5303ed0703e02ebc1b173215e5d9931bac0",
+    "spoken": "256x224 300cf9a11f89c5f32848d166af9c2e15d408626e06ef4b91d444f27395d98282"
+  },
+  "tavern-julian": {
+    "request": "256x224 ad73f95094f27edf41a925ad6693f881716b8a782e7dbf95f4a675d42059328b",
+    "answer": "256x224 7a83cb56d30b100d3284646f005bc1bd92d8a6a8ac8f785b4add5c50169c0c07",
+    "follow": "256x224 0b8df8fbe45d7d3d6b99edb9f58b838aa4724789ee653d76f959668503bb5592"
+  },
+  "tavern-thomas": {
+    "request": "256x224 b21f9adbac25a21b4dabf14fc2cb8c1540039b666f7681d4da06519392fe1455",
+    "answer": "256x224 ba27f44795df458d90f33a2e0ab337872684b2210dd240a19bee64054fa1e5f9",
+    "follow": "256x224 852a396e146a6e1a37cec304f01341aae7d098a762ccf9d59895a9d936cf9334"
+  },
+  "tavern-khalid": {
+    "request": "256x224 ad73f95094f27edf41a925ad6693f881716b8a782e7dbf95f4a675d42059328b",
+    "answer": "256x224 7a83cb56d30b100d3284646f005bc1bd92d8a6a8ac8f785b4add5c50169c0c07",
+    "follow": "256x224 0b8df8fbe45d7d3d6b99edb9f58b838aa4724789ee653d76f959668503bb5592"
+  },
+  "tavern-sarah": {
+    "request": "256x224 ad73f95094f27edf41a925ad6693f881716b8a782e7dbf95f4a675d42059328b",
+    "answer": "256x224 7a83cb56d30b100d3284646f005bc1bd92d8a6a8ac8f785b4add5c50169c0c07",
+    "follow": "256x224 cc440fc54bfbb7bf0eedfdbe2f3e9ffc152c68583c26779a239943cf74b6aca0"
+  },
+  "tavern-ellen": {
+    "request": "256x224 aaee29d97ef5d9776b9c86c3688e93e7724972366dd67666a3fa0b94632dfec4",
+    "answer": "256x224 25e07e389543db6488fc20f7531d2caa0ae47452a61e76f907a4ad21e17930fe",
+    "follow": "256x224 ab54b6d9217da21bc2d4b6c67444a23db2c71825ff3575ded1400395f4750312"
+  },
+  "tavern-monika": {
+    "request": "256x224 ad73f95094f27edf41a925ad6693f881716b8a782e7dbf95f4a675d42059328b",
+    "answer": "256x224 7a83cb56d30b100d3284646f005bc1bd92d8a6a8ac8f785b4add5c50169c0c07",
+    "follow": "256x224 0b8df8fbe45d7d3d6b99edb9f58b838aa4724789ee653d76f959668503bb5592"
+  },
+  "blocked-actor": {
+    "returned": "256x224 0567ee69bb9b48885e86a3bc0ef9c91e202ade1ed645bcc30dafa0265d8c29fc"
+  },
+  "blocked-story": {
+    "returned": "256x224 0567ee69bb9b48885e86a3bc0ef9c91e202ade1ed645bcc30dafa0265d8c29fc"
+  },
+  "door": {
+    "locked": [
+      "256x224 bc0c5eab517820bb19fd90d6a36a435d506994b976f18acb93bcda7b22d22ebe",
+      "256x224 b951e4af0a3b1440a16c732a438203f8b0f41bd5db03a609012d26abca3a556a"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogue fonts · Romancing SaGa 3</title>
+<style>
+:root{color-scheme:dark;--ink:#f5efdd;--gold:#ebc67a;--muted:#abb8c7;--line:#324052;--panel:#172332;--sky:#101924}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 48% -12%,#203247,transparent 65%),#0c131d;color:var(--ink);min-height:100vh;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px 24px}
+header,.toolbar,.pick,.zoom,figcaption,footer,.mast{display:flex;align-items:center}
+header,.toolbar,footer{justify-content:space-between;gap:16px}
+.mast,.tag,.code,#position{font:600 11px/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:1.5px}
+.mast{color:var(--gold);gap:10px}
+.mast svg{width:24px;fill:currentColor}
+.tag,#position{color:var(--muted)}
+h1{font:normal clamp(30px,4vw,46px)/1.1 Georgia,serif;margin:7px 0 0;letter-spacing:-1.3px}
+.tag{text-align:right;line-height:1.9}
+.toolbar{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pick,.zoom{gap:6px}
+button,select{appearance:none;cursor:pointer;color:var(--ink);font:inherit;background:var(--panel);border:1px solid #405267;height:40px;border-radius:6px;padding:0 14px}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:3px solid #95d7f7;outline-offset:3px}
+.pick button{width:40px;font:24px/1 Georgia;padding:0 0 4px}
+label{position:relative}
+label:after{content:"";position:absolute;right:17px;top:15px;width:6px;height:6px;transform:rotate(45deg);border:solid var(--gold);border-width:0 1.5px 1.5px 0;pointer-events:none}
+select{width:322px;padding-right:36px;font-weight:550}
+#position{margin-left:8px;letter-spacing:1px}
+.zoom button{background:transparent;border-color:transparent;color:var(--muted);font-weight:550}
+.zoom button[aria-pressed=true]{background:var(--gold);color:#1a2028}
+.zoom button:hover:not([aria-pressed=true]){background:var(--panel);color:var(--ink)}
+#hint{margin:13px 0 19px;color:#c2cedb;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0;border:1px solid var(--line);background:var(--panel);border-radius:9px;overflow:hidden;box-shadow:0 6px 15px #0002}
+figcaption{gap:11px;padding:12px 16px;min-height:53px}
+.code{display:grid;place-items:center;border:1px solid #a48a56;color:var(--gold);width:24px;height:24px;border-radius:4px;letter-spacing:0;font-size:13px}
+h2{font:normal 23px/1.1 Georgia,serif;margin:0}
+.detail{margin-left:auto;color:var(--muted);font-size:13px;text-align:right}
+.stage{display:flex;justify-content:center;background:#090f16;padding:9px 0 11px;border-top:1px solid #263444}
+.frame{position:relative;overflow:hidden;max-width:100%}
+img{position:absolute;image-rendering:pixelated;top:0;left:0}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+kbd{font:14px ui-monospace,monospace;color:var(--gold)}
+@media(max-width:920px){main{padding:19px 16px}.toolbar{gap:10px}.tag{display:none}.detail{font-size:12px}.pick{flex:1}.zoom button{padding:0 9px}#position{display:none}}
+@media(max-width:740px){#grid{grid-template-columns:1fr;gap:12px}.pick,.zoom{width:100%;flex:none}label{flex:1;min-width:0}select{width:100%;font-size:14px;padding-left:10px}.zoom button{flex:1;font-size:14px;padding:0}.toolbar{margin-top:15px;padding-top:14px}#hint{margin:9px 0 15px}figcaption{min-height:45px;padding:10px 12px}footer{gap:8px}.mast{font-size:10px;letter-spacing:1px}}
+</style>
+<main>
+<header>
+<div>
+<div class="mast">
+<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M10 0h2v5h2v2h2v2h5v2h-5v2h-2v2h-2v5h-2v-5H8v-2H6v-2H1V9h5V7h2V5h2zM20 0h1v2h2v1h-2v2h-1V3h-2V2h2z"/><path fill="#172332" d="M10 7h2v2h2v2h-2v2h-2v-2H8V9h2z"/></svg>
+Romancing SaGa 3 &nbsp; / &nbsp; Super Famicom</div>
+<h1>Dialogue font review</h1>
+</div>
+<div class="tag">Mesen captures<br>256 × 224 pixels</div>
+</header>
+<div class="toolbar">
+<div class="pick">
+<button id="prev" aria-label="Previous scene">‹</button>
+<label><select id="scene" aria-label="Scene"></select></label>
+<button id="next" aria-label="Next scene">›</button>
+<span id="position"></span>
+</div>
+<div class="zoom" role="group" aria-label="View">
+<button data-zoom="0">Window</button><button data-zoom="1">Native 1×</button><button data-zoom="2">Full 2×</button>
+</div>
+</div>
+<p id="hint" aria-live="polite"></p>
+<div id="grid"></div>
+<footer><span>Use <kbd>←</kbd> and <kbd>→</kbd> to change scenes.</span><span>Choose A, B, C or D, or mix features from several fonts.</span></footer>
+</main>
+<script>
+const data=/*REVIEW_DATA*/;
+const $=id=>document.getElementById(id), select=$('scene'), scenes=data.scenes;
+const notes=['Current build','Light, rounded strokes','Shorter letters with serifs','Tall, heavy strokes'];
+const buttons=[...document.querySelectorAll('[data-zoom]')];
+let scene=0, zoom=0;
+for (const [i,s] of scenes.entries())select.add(new Option(s.title,i));
+const frames=data.faces.map((name,i)=>{
+ const fig=document.createElement('figure');
+ fig.innerHTML='<figcaption><span class="code">'+String.fromCharCode(65+i)+'</span><h2>'+name+'</h2><span class="detail">'+notes[i]+'</span></figcaption><div class="stage"><div class="frame"><img></div></div>';
+ $('grid').append(fig);
+ return fig.querySelector('.frame');
+});
+function size(){
+ const s=scenes[scene],w=zoom?256:176,h=zoom?224:68;
+ buttons[2].textContent=frames[0].parentElement.clientWidth>=512?'Full 2×':'Fit frame';
+ for(const frame of frames){
+   const available=frame.parentElement.clientWidth;
+   const factor=zoom?Math.min(zoom,available/w):Math.max(1,Math.min(3,Math.floor(available/w)));
+   frame.style.width=w*factor+'px';frame.style.height=h*factor+'px';
+   const img=frame.firstChild;
+   img.style.width=256*factor+'px';img.style.height=224*factor+'px';
+   img.style.left=zoom?'0':-s.x*factor+'px';img.style.top=zoom?'0':-s.y*factor+'px';
+ }
+ for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.zoom)===zoom);
+}
+function show(n){
+ scene=(n+scenes.length)%scenes.length;select.value=String(scene);
+ const s=scenes[scene];
+ $('position').textContent=String(scene+1).padStart(2,'0')+' / '+scenes.length;
+ $('hint').textContent=s.note;
+ frames.forEach((f,i)=>{
+  const img=f.firstChild;
+  img.alt=data.faces[i]+' lettering in '+s.title;
+  img.src='data:image/png;base64,'+s.images[i];
+ });
+ size();
+}
+$('prev').onclick=()=>show(scene-1);
+$('next').onclick=()=>show(scene+1);
+select.onchange=()=>show(Number(select.value));
+for(const b of buttons)b.onclick=()=>{zoom=Number(b.dataset.zoom);size()};
+window.addEventListener('resize',size);
+document.addEventListener('keydown',e=>{
+ if(e.target===select||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(scene+(e.key==='ArrowLeft'?-1:1))}
+});
+show(0);
+</script>
+</html>
