@@ -20,6 +20,6 @@ def controller(t,route,standard=core.button):
 
 if __name__=="__main__":
     from .name_entry_save import named_controller
-    keys = named_controller(core,controller) if "--custom" in sys.argv else controller
+    keys = named_controller(core,controller,english="--english" in sys.argv) if "--custom" in sys.argv else controller
     with patch.object(core,"button",keys):
         core.run(Path(sys.argv[1]),Path.cwd()/"test.sfc",b"\xff"*8192,"save",extra_save_shots=EXTRA)

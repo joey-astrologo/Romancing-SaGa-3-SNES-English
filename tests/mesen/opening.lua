@@ -4,6 +4,8 @@ local log = assert(io.open(root .. "trace.tsv", "w"))
 local business = os.getenv("RS_BUSINESS")
 local battle = os.getenv("RS_BATTLE") == "1"
 local syncOpening = battle and os.getenv("RS_SYNC_OPENING") == "1"
+local tavernHold = tonumber(os.getenv("RS_TAVERN_HOLD"))
+local arrivalHold = tonumber(os.getenv("RS_ARRIVAL_HOLD"))
 local ability = os.getenv("RS_ABILITY") == "1"
 local scenario = os.getenv("RS_DIALOGUE") or ""
 local dialogue = scenario ~= ""
@@ -344,6 +346,11 @@ local menu = {[16320]="select", [16440]="down", [16470]="a", [16500]="down",
               [16530]="a", [16650]="left"}
 emu.addEventCallback(function()
     local function press(key) emu.setInput({[key]=true}, 0) end
+    -- Juniper's invite ends two A pulses earlier. Leave the player on
+    -- that page through both pulses for matched-time battle comparisons.
+    if tavernHold and frame>=tavernHold and frame<tavernHold+60 then return end
+    -- The complete Steam introduction reaches the final wait ten inputs earlier.
+    if arrivalHold and frame>=arrivalHold and frame<arrivalHold+300 then return end
     if named and delay > 0 and frame >= nameTurn and frame < nameTurn+64 then
         if frame == nameTurn or frame == nameTurn+60 then
             press("a")

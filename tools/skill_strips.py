@@ -102,7 +102,7 @@ def compare(root,reference,cart):
     return compare_lists(root,cart,base,LISTS,{key:reference/key/"trial" for key,*_ in LISTS})
 
 
-def compare_lists(root,cart,base,lists,controls,*,normalize=None):
+def compare_lists(root,cart,base,lists,controls,*,normalize=None,prior_panel=None):
     """Match every selected entry to a recorded cartridge and to its expected lettering."""
     from PIL import Image, ImageChops
     pages = {}
@@ -121,8 +121,17 @@ def compare_lists(root,cart,base,lists,controls,*,normalize=None):
         files = {f.name for f in control.glob("*.bin")}
         check(files=={f.name for f in trial.glob("*.bin")},"Incomplete "+key)
         actor = "Thomas" if module==spell_list else "Khalid"
+        if prior_panel:
+            from . import menu_residue
+            spell_list.verify_buffers(control,calls)
+            panels=prior_panel(base,cart,actor)
+            suffixes=menu_residue.suffixes(rows,calls)
+            check(suffixes.keys()<=files,"Missing staged menu draws")
         for name in sorted(files):
             before,after = (side.joinpath(name).read_bytes() for side in (control,trial))
+            if prior_panel and name in suffixes:
+                menu_residue.compare(before,after,suffixes[name],panels,key+"/"+name)
+                continue
             if normalize and before!=after and name.endswith("-before.bin"):
                 # The first draw on each page reuses the actor name buffer.
                 # Require both complete renderings before comparing the tail.

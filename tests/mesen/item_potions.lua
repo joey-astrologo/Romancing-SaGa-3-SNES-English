@@ -1,0 +1,60 @@
+-- Reuse the tested inputs and fixtures. Observe the text call sites separately.
+return function(root,hook,entry,read,word,fail,tick)
+    local path=os.getenv("RS_BUSINESS"):gsub("item_potions.lua$","item_help_use.lua")
+    local frame=0
+    local function record(key,value)
+        -- Exercise the third fitting item using the same battle start.
+        if key=="battle" and os.getenv("RS_CREATION")=="4" then
+            for _,addr in ipairs({0xf047,0xf048}) do
+                emu.write(addr,4,emu.memType.snesWorkRam)
+                entry("extra",string.format("%04X %02X",addr,read(addr)))
+            end
+        end
+        entry(key,value)
+    end
+    dofile(path)(root,hook,record,read,word,fail,function()
+        frame=tick()
+        local t=frame-8098
+        if (t>=555 and t<=615 or t>=1500 and t<=1575) and t%2==0 then
+            local out=assert(io.open(root.."action"..t..".png","wb"))
+            out:write(emu.takeScreenshot()) out:close()
+        end
+        if os.getenv("RS_CREATION")=="1" and ((frame>=8462 and frame<=8480) or (frame>=9186 and frame<=9204)) then
+            local v=assert(io.open(root..frame..".vram","wb"))
+            local block={}
+            for i=0,65535 do block[i+1]=string.char(emu.read(i,emu.memType.snesVideoRam)) end
+            v:write(table.concat(block)) v:close()
+        end
+        return frame
+    end)
+    local f=assert(io.open(root.."draw.tsv","w"))
+    local g=assert(io.open(root.."clocks.tsv","w"))
+    local function observe(addr)
+        if frame<8098 then return end
+        local state=emu.getState()
+        g:write(string.format("%d %06X %d\n",frame,addr,state.masterClock))
+        g:flush()
+        local src=read(0x9ac)*65536+word(0x9aa)
+        f:write(string.format("%d %06X %06X %04X %04X %02X %02X %04X %04X %04X\n",
+              frame,addr,src,word(0x97e),word(0x980),read(0x92a),read(0x94b),word(0x99e),
+              state["cpu.a"]%65536,state["cpu.x"]%65536))
+        f:flush()
+        if addr==0xc23817 or addr==0xc2380f or addr==0xc2cc78 or addr==0xc2cc7c then
+            local bytes={}
+            local first=addr>=0xc2cc78 and 0x8400 or 0x8a00
+            for a=first,first+1023 do bytes[#bytes+1]=string.char(read(a)) end
+            local out=assert(io.open(root..string.format("%d-%06x-%06x.bin",frame,src,addr),"wb"))
+            out:write(table.concat(bytes)) out:close()
+        end
+    end
+    for _,pc in ipairs({0xc2380f,0xc23813,0xc23817,0xc2384b,0xc2384f,0xc2cbff,0xc2cc1a,0xc2cc78,
+      0xc2cc7c,0xfeaada,0xfeb585}) do hook(pc,observe) end
+    -- Cypress duplicates the action prefix only on the item-use branch.
+    -- Log the equivalent original PC to allow byte-for-byte draw comparisons.
+    if emu.read(0xc2cbc7,emu.memType.snesMemory)==0x5c then
+        for _,site in ipairs({0xc2cc78}) do
+            local original=site
+            hook(0x5e6003+site-0xc2cc41,function() observe(original) end)
+        end
+    end
+end

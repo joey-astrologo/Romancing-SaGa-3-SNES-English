@@ -131,7 +131,7 @@ def verify_screen(control,trial,kind,count=2):
     return counts
 
 
-def verify(control,trial,key):
+def verify(control,trial,key,*,birch=False):
     """Verify the two menus folders produced by the Willow boss wrapper."""
     from PIL import Image
     a,b = (root/("menus"+key) for root in (control,trial))
@@ -156,13 +156,17 @@ def verify(control,trial,key):
     for kind in ("gain","gold" if value else "item"):
         verify_transfer(a,b,kind)
         counts.update(verify_screen(*pair("gain" if kind=="gain" else "reward"),kind))
-    return dict(ink=counts,amount=value,item=220 if key=="6E6" else None,gain=tick+7,reward=int(calls[-1].split()[0])+12)
+    gain = tick+7
+    if birch and key=="A16":
+        gain += 4
+        check((b/"gain-frame.txt").read_text().strip()==str(gain),"Wrong rooftop WP screenshot frame")
+    return dict(ink=counts,amount=value,item=220 if key=="6E6" else None,gain=gain,reward=int(calls[-1].split()[0])+12)
 
 
 AMOUNTS = (8,76,888,8888,58888)
 
 
-def amounts(root,base,trial,checkpoint=None):
+def amounts(root,base,trial,checkpoint=None,*,amounts=AMOUNTS):
     """Replay digit widths from a Maple rooftop checkpoint before the formatter runs."""
     import os
     import subprocess
@@ -175,7 +179,7 @@ def amounts(root,base,trial,checkpoint=None):
         post_combat.replay(root,base,"A16","menus",wrapper=fixture)
         checkpoint = root/"menusA16/amount.mss"
     for name,image in (("control",base[1]),("trial",trial)):
-        for amount in AMOUNTS:
+        for amount in amounts:
             folder = root/name/str(amount)
             folder.mkdir(parents=True)
             env = {k:v for k,v in os.environ.items() if not k.startswith("RS_")}
@@ -189,13 +193,13 @@ def amounts(root,base,trial,checkpoint=None):
                                    cwd=tmp,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=60)
                 check(target.read_bytes()==image,"Changed reward cartridge")
             (folder/"sha256.txt").write_text(r.sha(image)+"\n")
-    return verify_amounts(root,base[1],trial)
+    return verify_amounts(root,base[1],trial,amounts=amounts)
 
 
-def verify_amounts(root,base,trial):
+def verify_amounts(root,base,trial,*,amounts=AMOUNTS):
     from PIL import Image
     results = {}
-    for amount in AMOUNTS:
+    for amount in amounts:
         digits = bytes(map(int,str(amount)))
         count = len(digits)
         a,b = (root/side/str(amount) for side in ("control","trial"))

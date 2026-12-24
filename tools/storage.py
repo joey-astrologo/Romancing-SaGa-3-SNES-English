@@ -32,7 +32,25 @@ ROOM_4C0 = (0x3CF279,0x3CF400)
 STARTUP = ((0x0666C0,0x0668EF),(0x3DF060,0x3DF7FE))
 
 
+# FE:39AD is the FF end marker read by C2:A89B. Changing this byte
+# lengthens Julian's Garuda route. Protect both this run and the one
+# adjoining the neighboring battle table when allocating from Birch on.
+BATTLE_TABLES = ((0x3E39AD,0x3E3A4B),(0x3E3E99,0x3E3F0B))
+
+
 def reserved(db, rom, trial):
+    if trial.get("rowan_tables_parent"):
+        from . import rowan_tables, rowan_audit
+        yield from rowan_tables.RESERVED[:3]
+        yield from rowan_audit.GUARDS
+    if trial.get("rowan_rescue"):
+        # ED now contains battle/name code as well as the start of 852.
+        # A literal FF in these sprite streams is visible tile data.
+        from . import rowan_rescue, sprite_streams
+        yield sprite_streams.TABLE,sprite_streams.END
+        yield rowan_rescue.START,rowan_rescue.END
+    if "birch_battle_parent" in trial:
+        yield from BATTLE_TABLES
     yield ROOM_4C0
     if "ridge_parent" in trial:
         yield from STARTUP

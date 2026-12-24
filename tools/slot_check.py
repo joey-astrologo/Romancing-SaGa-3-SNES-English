@@ -24,14 +24,14 @@ def matrix(versions=ROSTER):
         yield f"{reader}-load-{writer}-{src}-{dst}",dst,reader,f"{writer}-save-{src}"
 
 
-def multiple(folder,image,*,custom=False):
+def multiple(folder,image,*,custom=False,english=False):
     folder.mkdir()
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         path = Path(tmp)
         (path/"test.sfc").write_bytes(image)
         with (folder/"run.log").open("w") as log:
             subprocess.run([sys.executable,"-m","tools.slot_session",r.CORES/"snes9x_libretro.dylib",
-                            *(["--custom"] if custom else [])],
+                            *(["--custom"] if custom else []),*(["--english"] if english else [])],
                            cwd=tmp,env=dict(os.environ,HOME=tmp,PYTHONPATH=str(r.ROOT)),
                            stdout=log,stderr=subprocess.STDOUT,timeout=180,check=True)
         check((path/"test.sfc").read_bytes()==image,"Changed test cartridge")
@@ -82,7 +82,7 @@ def mixed_seed(root,version="roster"):
 
 
 def mixed(root,image,commands,version="roster"):
-    multiple(root/"saves/abc",image,custom=True)
+    multiple(root/"saves/abc",image,custom=True,english=version in player_check.ENGLISH_DELETE)
     multiple(root/"saves/kana",commands,custom=True)
     seed = mixed_seed(root,version)
     for i in range(3):
@@ -108,7 +108,7 @@ def proportional_reference(folder,core,expected):
         expected[shot]="512x224 "+r.sha(b.tobytes())
 
 
-def verify_matrix(root,carts,versions=ROSTER):
+def verify_matrix(root,carts,versions=ROSTER,*,compact=None):
     refs = json.loads((r.TEST/"savegame.json").read_text())
     labels = json.loads((r.TEST/"roster-slots.json").read_text())
     screens = writes = loads = 0
@@ -143,6 +143,8 @@ def verify_matrix(root,carts,versions=ROSTER):
                     if shot in ("menu","slots","saved","load"):
                         for x,y in name_fields(shot):
                             player_check.letters(folder/(shot+".png"),x,y,"Katarina",core,proportional=True)
+        if compact and key==versions[1] and route=="save":
+            expected["menu"]=compact(folder,"menu",core,expected["menu"])
         screens += savegame.verify_screens(folder,game["captures"],expected,"japanese" if jp else "bold")
     check((writes,loads,screens)==(9,27,171),"Missing save tests")
     return dict(writes=writes,reloads=loads,screens=screens)
@@ -214,7 +216,7 @@ def verify_transitions(samples,final,name="8791a99650505050"):
           "Wrong final save slots")
 
 
-def verify_multiple(root,carts,versions=ROSTER):
+def verify_multiple(root,carts,versions=ROSTER,*,compact=None):
     before,after = (root/key for key in versions)
     for folder in (before,after):
         check((folder/"image.sha256").read_text()==r.sha(carts[folder.name]),"Wrong multi-slot ROM")
@@ -228,7 +230,10 @@ def verify_multiple(root,carts,versions=ROSTER):
     for key in game["captures"].values():
         with Image.open(before/(key+".png")) as a, Image.open(after/(key+".png")) as b:
             diff = ImageChops.difference(a.convert("RGB"),b.convert("RGB"))
-        if versions[1]=="maple":
+        if compact and key in ("menu","saved"):
+            compact(after,key,"snes9x",None)
+            boxes=[(128,40,240,47)]
+        elif versions[1]=="maple":
             boxes=[]
             for x,y in name_fields("menu" if key=="saved" else key):
                 player_check.letters(after/(key+".png"),x,y,"Katarina",proportional=True)
@@ -310,9 +315,9 @@ def verify_restarts(root,image,commands,final,version="roster"):
                 check(diff.getbbox() is None,"Mixed names changed other fields")
 
 
-def verify(root,parent,trial,commands,versions=ROSTER):
+def verify(root,parent,trial,commands,versions=ROSTER,*,compact=None):
     carts = images(parent,trial,versions)
-    result = verify_matrix(root/"saves",carts,versions)
-    final = verify_multiple(root/"saves",carts,versions)
+    result = verify_matrix(root/"saves",carts,versions,compact=compact)
+    final = verify_multiple(root/"saves",carts,versions,compact=compact)
     verify_restarts(root,trial[1],commands,final,versions[1])
     return dict(result,overwrite_pairs=1,three_file_restarts=6)

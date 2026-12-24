@@ -41,6 +41,10 @@ class Op:
     args: tuple = ()
     options: int = 0
     grant_jumps: tuple = ()
+    # Supplemental encodings are for lossless storage only. They do not
+    # give the window simulator a model of the instruction's side effects.
+    extra_format: str = None
+    extra_gate: bool = False
 
     def encode(self):
         if self.code in (DEST,CALL):
@@ -52,7 +56,8 @@ class Op:
         if self.glyph:
             return self.code.to_bytes(2 if self.code>255 else 1,"big")
         code = self.code.to_bytes(2 if self.code>255 else 1,"big")
-        return code+struct.pack(FORMS[self.code],*self.args)
+        fmt = FORMS[self.code] if self.extra_format is None else self.extra_format
+        return code+struct.pack(fmt,*self.args)
 
     @property
     def glyph(self):
@@ -72,7 +77,7 @@ class Op:
         if self.code==0x42:
             # C0:2E1F selects the next pair, +2 for a full bag or +4 at 99.
             return self.end,self.end+2,self.end+4
-        if self.code in GATES:
+        if self.code in GATES or self.extra_gate:
             return self.end,self.end+2
         if self.code==0x4E:
             return (self.end+self.args[0],)
@@ -81,12 +86,20 @@ class Op:
         return (self.end,)
 
 
-def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None):
+def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None,
+           extra_forms=None,extra_gates=(),initial_rows=0,initial_confirmed=None,returns_rows=False):
     """Decode from the pointer boundary only. Reject unsupported forms and split targets."""
     check(0<=start<stop<=len(rom),"Invalid event bounds")
     ops = {}
-    pos,targets,options = start,set(),0 if inherited else None
-    confirmed = None
+    extra_forms = extra_forms or {}
+    check(not FORMS.keys() & extra_forms.keys() and set(extra_gates)<=extra_forms.keys(),
+          "Conflicting supplemental opcode")
+    check(0<=initial_rows<=255 and (inherited or not initial_rows) and
+          (initial_confirmed is None or (inherited and initial_rows and initial_confirmed==0x27)),
+          "Invalid inherited menu context")
+    gates=(*GATES,*extra_gates)
+    pos,targets,options = start,set(),initial_rows if inherited else None
+    confirmed = initial_confirmed
     def take(n):
         nonlocal pos
         check(pos+n<=stop,f"Truncated instruction at {pc:06X}")
@@ -116,8 +129,8 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
             check(n>0,"Empty fill")
             args = (index,*take(n))
         elif code not in (DEST,CALL) and not Op(pc,code).glyph:
-            check(code in FORMS,f"Unknown command {code:02X} at {pc:06X}")
-            fmt = FORMS[code]
+            check(code in FORMS or code in extra_forms,f"Unknown command {code:02X} at {pc:06X}")
+            fmt = extra_forms[code] if code in extra_forms else FORMS[code]
             args = struct.unpack(fmt,take(struct.calcsize(fmt)))
         if code==0x3C:
             check(args[0]!=0xFF,"Dynamic window position")
@@ -128,7 +141,7 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
             check(options==0 and not confirmed,"Missing shared menu opener")
             options = shared_rows[args[0]]
             confirmed = 0x27
-        elif code in GATES:
+        elif code in gates:
             targets.add(pos)
         elif code==0x25:
             check(options is None,"Nested choices")
@@ -145,7 +158,8 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
             targets.update(pos+2*i for i in range(options))
         elif code==0x4E:
             check(args[0]>0,"Zero skip")
-        ops[pc] = Op(pc,code,args,options if code in (0x2F,0x30) else 0)
+        ops[pc] = Op(pc,code,args,options if code in (0x2F,0x30) else 0,
+                     extra_format=extra_forms.get(code),extra_gate=code in extra_gates)
         if code in (0x2F,0x30):
             options = confirmed = None
     # 31 can feed a common reply without a destination table (447).
@@ -155,6 +169,9 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
         options = None
     if returns_menu and confirmed==0x27:
         options = None
+    if returns_rows:
+        check(options and confirmed is None,"Expected unconfirmed choice rows")
+        options=None
     check(not targets and options is None,"Incomplete choice or destination")
     check(b"".join(i.encode() for i in ops.values())==rom[start:stop],"Changed event bytes")
     for pc,op in ops.items():
@@ -168,7 +185,7 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
                               for i in ops.values()),"Unsupported embedded grant target")
                 jumps.append((dest,int.from_bytes(rom[dest:dest+2],"big")))
                 continue
-            check(dest in ops or (dest==stop and op.code not in (*GATES,0x42)),
+            check(dest in ops or (dest==stop and op.code not in (*gates,0x42)),
                   f"Split or external skip at {op.pc:06X}")
         if jumps:
             ops[pc] = replace(op,grant_jumps=tuple(jumps))
@@ -176,7 +193,7 @@ def decode(rom,start,stop,*,inherited=False,returns_menu=False,shared_rows=None)
     # can also select it directly as a jump.
     for pc in ops:
         op = ops[pc]
-        if op.code not in (*GATES,0x2F,0x42):
+        if op.code not in (*gates,0x2F,0x42):
             for dest in op.successors():
                 if dest in ops and ops[dest].code==DEST:
                     ops[dest] = replace(ops[dest],code=CALL)
@@ -337,7 +354,9 @@ def flow(rom,ops,*,initial=None,call=None,transfer=None):
 
 class Program:
     """Decode on demand. A call saves the cursor and limit, never the window."""
-    def __init__(self,rom,bounds):
+    def __init__(self,rom,bounds,*,extra_forms=None,extra_gates=()):
+        self.extra_forms = extra_forms
+        self.extra_gates = extra_gates
         self.rom = rom
         self.bounds = bounds
         self.cache = {}
@@ -352,11 +371,13 @@ class Program:
                       "Changed battle menu return")
                 shared = {0x95F:sum(op.code==0x26 for op in rows)}
             self.cache[number] = decode(self.rom,*self.bounds[number],inherited=number in MENU_PARENTS,
-                                        returns_menu=number==0x95F,shared_rows=shared)
+                                        returns_menu=number==0x95F,shared_rows=shared,
+                                        extra_forms=self.extra_forms,extra_gates=self.extra_gates)
         return self.cache[number]
 
     def analyze(self,number,*,initial=None,follow_exits=False):
         """Follow callee transfers to a return. Stop at outer exits by default."""
+        check(not self.extra_forms,"Archive-only opcodes have no window model")
         self.starts = {}
         self.entries = {}
         self.edges = set()

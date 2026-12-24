@@ -39,7 +39,15 @@ def matrix(root,trial,jobs,*,reference=None,short_capture=None):
               "Opening controls use different cartridges")
         controls = [f"mesen-ending-{hero}" for hero in co.ROUTES]
         controls.extend(f"{core}-ending-{case}" for core,case in core_cases())
-        controls.extend("jp-"+name for name,_ in mc.routes(trial[2]))
+        for name,opts in mc.routes(trial[2]):
+            control=reference/("jp-"+name)
+            if not control.is_dir():
+                continue
+            if "last" in opts:
+                end=(control/"trace.tsv").read_text().splitlines()[-1].split()
+                if end[:2]!=[str(opts["last"]),"done"]:
+                    continue
+            controls.append(control.name)
         for name in controls:
             shutil.copytree(reference/name,root/name)
         versions = ("multibank",)
@@ -67,7 +75,7 @@ def matrix(root,trial,jobs,*,reference=None,short_capture=None):
                 tasks.append(pool.submit(core_run,core,case,key))
         for name,opts in mc.routes(trial[2]):
             for tag,data in (("jp-",trial[0]),("",trial[1])):
-                if (tag and reference is not None) or (not tag and name==short):
+                if (tag and reference is not None and (root/(tag+name)).is_dir()) or (not tag and name==short):
                     continue
                 tasks.append(pool.submit(mc.linked_check.replay,root,tag+name,data,**opts))
         for task in tasks:
@@ -100,13 +108,17 @@ def check_short_pause(folder,trial):
         mc.check_screen(folder,"840",item,dict(pin,en_page=f"cue{frame}"))
 
 
-def check_matrix(root,trial,*,mapping=camp_guard.cursor_map,markers=1174,passages=100):
+def check_matrix(root,trial,*,mapping=camp_guard.cursor_map,markers=1174,passages=100,
+                 matched=None,ending=None):
     roms = co.images(trial)
     check(json.loads((root/"images.json").read_text())=={k:r.sha(v) for k,v in roms.items()},
           "Wrong opening images")
     moved = mapping(trial)
-    cores = {c+"-"+case:co.core_pair(root,c,case,trial,moved) for c,case in core_cases()}
-    mesen = {k:co.compare_mesen(root,k,trial) for k in co.ROUTES}
+    cores = {c+"-"+case:ending(root,c,trial) if case=="ending" and ending else
+             co.core_pair(root,c,case,trial,moved,candidate=matched if case=="field-julian" else None)
+             for c,case in core_cases()}
+    mesen = {k:co.compare_mesen(root,k,trial,candidate=matched if k in ("julian","khalid","ellen") else None)
+             for k in co.ROUTES}
     lines = {n for m in mesen.values() for n in m["timing"]}
     check(len(cores)==36 and len(mesen)==9 and lines=={v for shots in co.core_boot.NATURAL.values()
                                                        for v in shots.values()},"Missing opening coverage")

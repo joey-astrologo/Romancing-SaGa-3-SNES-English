@@ -25,6 +25,12 @@ return function(root,hook,read,word,frame)
     for _,bank in ipairs({0x2D,0x6D,0xAD,0xED}) do
         watch(bank*65536+0xDB00,bank*65536+0xFFFF)
     end
+    if os.getenv("RS_CAMP_EXTENSION")=="1" then
+        for _,mirror in ipairs({0x400000,0xC00000}) do
+            watch(mirror+0x2D5FBF,mirror+0x2D5FFF)
+            watch(mirror+0x215AC0,mirror+0x215B3F)
+        end
+    end
     if os.getenv("RS_INVENTORY_WATCH")=="1" then
         for _,mirror in ipairs({0,0x400000,0x800000,0xC00000}) do
             watch(mirror+0x04CF60,mirror+0x04FFFF)

@@ -5,7 +5,12 @@ from .remaster import check
 
 def relocate(trial,expected):
     image,spans,moving=event_bank.relocate(trial,expected=expected,selected=maple_expansion.EVENTS)
-    check(image[0x216000:0x218000]==b"\xff"*8192,"Incomplete E1 move")
+    blank=bytearray(b"\xff"*8192)
+    if trial[2].get("rowan_tables_parent"):
+        from . import rowan_tables
+        a,b=rowan_tables.ENTRY
+        blank[a-0x216000:b-0x216000]=trial[1][a:b]
+    check(image[0x216000:0x218000]==blank,"Incomplete E1 move")
     return event_direct.install(image,trial[4],spans,align=True),spans,moving
 
 

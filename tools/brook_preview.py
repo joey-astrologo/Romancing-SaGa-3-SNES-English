@@ -136,7 +136,7 @@ def record(root,commands,controls,parent,trial,reference,jobs,cached,camp_contro
             print("Recorded",tasks[task],flush=True)
 
 
-def verify_common(root,commands,controls,parent,trial,reference,versions,pairs,camp,expected,prior,*,forest_field=None,normalize=None):
+def verify_common(root,commands,controls,parent,trial,reference,versions,pairs,camp,expected,prior,*,forest_field=None,normalize=None,route_count=49,prior_panel=None):
     image,report = trial[1:3]
     name_entry.verify_save(root/"names")
     result = dict(sha256=r.sha(image),ips=report["ips"],passages=report["passages"],
@@ -150,10 +150,10 @@ def verify_common(root,commands,controls,parent,trial,reference,versions,pairs,c
     for key,module in pairs:
         result[key] = module.verify(root/key,controls[key],image)
     result["earlier_battle"] = battle_brook.verify_previous(root/"battle",controls["battle"],image)
-    result["skills"] = skill_strips.compare_lists(root,image,parent[1],LISTS,prior,normalize=normalize)
+    result["skills"] = skill_strips.compare_lists(root,image,parent[1],LISTS,prior,normalize=normalize,prior_panel=prior_panel)
     result["matrix"] = names_preview.check_matrix(root/"matrix",trial,mapping=camp.cursor_map,
                                                   markers=len(trial[5]),passages=report["passages"])
-    check(result["matrix"]["routes"]==49 and result["names"]["imports"]==6
+    check(result["matrix"]["routes"]==route_count and result["names"]["imports"]==6
           and result["switch"]["native_title_frames"]==0 and result["headings"]["screens"]==18
           and result["battle"]["rows"]==27 and result["battle"]["samples"]==876
           and len(result["battle"]["spoken"])==5 and len(result["battle"]["commands"])==7

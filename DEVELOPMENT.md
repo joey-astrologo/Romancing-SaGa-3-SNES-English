@@ -1,5 +1,173 @@
 # Romancing SaGa 3 translation development
 
+## 2026-12-24 — Holly and Laurel
+
+[Laurel comparisons](work/laurel/clean/index.html) · [Rebuild](docs/laurel.md) · [Holly](docs/holly.md) · [Monika](work/holly-monika/seven/index.html) · [Caldawing](docs/yew-caldawing.md) · [Ten spells](work/larch-magic/index.html)
+
+Verified the four-stop forest branch and three-fight approach to Katarina. The default Monika now matches a typed Monika. The retained warning timing passes the full army comparison. Laurel includes 21 battle spell names in Thomas’s position. The 4 MiB Juniper ROM and IPS were rechecked separately.
+
+The running record reached 1,440 distinct passing tests across successive runs. [List selectors](docs/larch-levels.md) and [the throne fight](docs/laurel-palace.md) passed independently. An earlier global cost hook changed the route. Restricting the hook to the secondary list transfer fixed that failure. Three intermediate memory values during the throne fight still need attribution.
+
+## 2026-12-24 — Larch, forest thoughts and Loanne Palace
+
+[Combined screenshots](work/larch/full/index.html) · [Rebuild and hardware notes](docs/larch.md) · [Forest script](docs/yew-rumors.md) · [Palace](docs/yew-loanne.md) · [Equipment and Inventory](docs/larch-menus.md) · [Six spells](docs/yew-magic.md)
+
+The new branches preserve Steam's two versions of the forest thought. A missing delimiter in the first trial let the interpreter continue into unallocated bytes after the final line. The compiler now writes an explicit delimiter beyond each exclusive end. The army replay caught differences on the shared 850 path. Two empty native operations keep the original Khalid route in phase. Larch tests that return before comparing the full palace run, including 17 edited names.
+
+The extra reading stops changed two of six camp schedules by 31 frames. The controller tests compare all events, party transitions, random cursor changes and all 64 five-pixel joins. The two ordinary openings still receive all 22 grants on time. The [recorded evidence](work/larch/full/results.json) distinguishes later enemy movement from the first battle outcome. The 128 related delays produced 62 earlier and 62 later contacts and four pairs with no contact.
+
+The Larch cartridge uses 11 of the 42 English spell commands and announcements tested in Thomas’s position. The [next ten spells](work/larch-magic/index.html) and [Caldawing exchange](work/yew-caldawing/evidence/index.html) are separate. Keep the standard private Juniper ROM and IPS during hardware testing.
+
+The running record reached 1,401 distinct passing tests across successive runs. Four Caldawing tests were rerun after their emulator evidence finished recording, followed by 53 other previously uncovered tests. The [additional timing study](work/larch/split/results.json) used 120 pairs per item with both menu presses varied.
+
+## 2026-12-24 — Yew, English battle items and five spell commands
+
+[Combined gallery](work/yew/index.html) · [Rebuild and hardware checks](docs/yew.md) · [Eight item panels](docs/ash-items.md) · [All exit schedules](work/ash-roam/index.html) · [Ellen’s transitions](work/yew/index.html#ellen)
+
+The item renderer now skips redundant potion checks on two attack items. All eight first fights and returns match. Varying two menu presses showed different results from varying just the last press. Keep tracking Depetrifier across other starting states. The [optional Sitrep](docs/army-sitrep.md) remains separate because an early A press can affect soldiers in the next battle.
+
+Yew adds the seven compact recipient attributes and three spells to the two-spell and eight-item trial. The six camp runs caught two brief differences for Ellen. The [new test](tests/test_yew.py) pins the exact clock, location and cursor changes. Video evidence covers 702 frames across the two transitions. The two-frame delay in starting a thought bubble leaves the advance unchanged. The other change occurs behind a black screen.
+
+All 42 tests added since the previous coverage check passed, bringing the running record to 1,344 distinct tests at this point. This count combines successive runs. The Yew cartridge is a separate private playtest. The standard Juniper IPS still reproduces the standard ROM from Japanese v1.1.
+
+## 2026-12-24 — Ash, Loanne and the party menu
+
+[Before and after](work/ash/base/index.html) · [Build instructions](docs/ash.md) · [Assisted names](work/ash/base/camp/widths/index.html) · [Paired recovery](docs/item-target-join.md) · [Emulator checks](work/ash/base/results.json)
+
+The approved five-pixel gaps now hold across all 64 assisted name comparisons. Moving the escort’s default name one pixel left kept the subsequent army battle identical. Shifting the following words disturbed it. The combined build reached Loanne with matching work RAM on 18,347 battle frames. The wider default lettering in two lines remains [under review](work/ash/base/lettering.html).
+
+The compact party list reuses the final two blank name cells. An early version exposed numbers in the save preview. The corrected preview and nine save writes passed across three cores. In two-member item tests the menu opens one frame earlier than in Pine. Both Ash variants agree through recovery and return. Later roaming changed on three forest schedules. [First fights and inventory](docs/forest-outcome.md) still matched. The private trial is separate from the verified Juniper ROM and IPS.
+
+## 2026-12-24 — Pine and Radom
+
+[Army choices](work/pine/index.html) · [Return to camp](work/pine-radom/index.html) · [Reproduction](docs/pine.md) · [Spell command](docs/combat-art.md) · [MP tile](docs/combat-mp.md)
+
+The [longer Cypress run](work/item-forest/index.html) found six changes in roaming movement and five different later encounters. A separate Japanese run changed the follow-up group after one extra frame before pressing B. Pine keeps the tested inventory updates and leaves the eight new combat item labels out. Both Pine and Pine with Radom reproduced the eight longer control routes exactly.
+
+Khalid’s first orders and the report after victory now use nine Steam messages in the combined trial. Moving the army entry disturbed the battle. Switching to English after the victory kept the full battle memory unchanged. The [review log](docs/editorial.md) records a difference in who Radom blames. The separate combat study accounted for the five outstanding graphic IDs as four frames of glasses and a menu glove.
+
+## 2026-12-24 — Cypress, inventory counts and map encounters
+
+[Comparison gallery](work/cypress/fixed/index.html) · [Cypress test notes](docs/cypress.md) · [Quantities 1–99](work/stack-digits/index.html) · [Six departures](work/camp-original/index.html) · [Khalid’s orders](work/camp-radom/index.html)
+
+The [inventory trial](docs/stack-digits.md) checks 571 amounts. Consolidating redundant map writes moved 14 Panacea uploads from line 0 to line 252 of the preceding frame. The [departure checks](docs/camp-original.md) covered the original maps with Luna and eight W’s, including Sarah’s moving reply. The separate army trial uses the exact Steam wording for the four orders and goblin report. Its controller runs reached the same formation and tactics screens with the same choice timings.
+
+Cypress combines shop pages, field quantities and eight battle items. A change to the shared battle action code disturbed Khalid’s forest run. Routing only item actions to the extra renderer restored both ordinary forest replays. A new test that waits for enemies after victory exposed a further timing difference. Cypress remains a research build while this is investigated. No ROM or patch in latest-build changed.
+
+## 2026-12-24 — Sinon routes, weapon mastery, battle items and shops
+
+[Six heroes](work/tavern-84c/79940133/index.html) · [All weapon labels](work/weapon-skill-audit/paired/index.html) · [Item use](work/item-help-use/verified/index.html) · [Battle labels](work/item-potions/index.html) · [Shop transactions](work/shop-digits/paired/index.html) · [Catalogs](work/shop-digits/atlas/index.html)
+
+The [Sinon trial](docs/tavern-84c-join.md) matched the dialogue-only build on 311,100 trace frames and 1,890 screenshots. Six protagonists each entered Sinon using the default name and four keyboard edits. The [mastery trial](docs/weapon-skill-audit.md) found 29 additional weapon labels beyond the nine distinct IDs visible with the opening flags. With the assisted mastery set, all 111 draws across 97 panels now match the expected English pixels.
+
+The [item checks](docs/item-help-use.md) confirm that canceling preserves the item and using Skill Salts restores 25 SP. Balm restored 100 HP and Panacea restored 200 in combat. The field restriction is in the [editing log](docs/editorial.md). Three [battle item names](docs/item-potions.md) now use Steam wording in their original command and action boxes. The one-frame difference in Balm’s internal actor lookup left the visible transfer on the same frame.
+
+The [compact number trial](docs/shop-digits.md) keeps the currency sign and digit positions at the right edge. A six-digit sale exposed a duplicated partial glyph. A second test found two uploads running into the next frame. Clearing the overlapping packet and delaying the price graphics to the existing second pass fixed both. The transaction tests cover 548 displayed numbers, including 31 quantities in order. The separate catalog test covers 298 listed prices across all 40 records.
+
+## 2026-12-24 — Sinon and the inventory
+
+[Compare the two headings](work/elm-banner/choices.html) · [Full item panels](work/elm-banner/index.html) · [Steam dialogue](work/tavern-84c/0cbff2ef/index.html) · [Combined checks](work/elm-banner/join/results.json)
+
+The later Sinon trial restores all 47 dialogue groups and both new menu variants display the full 30 native item descriptions and all 15 weapon-skill rows seen in the test loadout. Six item descriptions need different line breaks. The first attempt to widen the inventory heading exposed a digit over the left edge. The [corrected layouts](docs/inventory-heading.md) preserve the original font. One reads Inventory using four cells. The other reads Items using three.
+
+Both variants passed the extended bank sweep, the paired camp runs, the 2,001-frame menu exit and the three-core save matrix. The shared 84C and 84D changes leave the same 93 WRAM bytes different from Elm at each return sample. Full WRAM matches the new dialogue-only control after adding the menu changes. The assisted shop routes match the Japanese transactions for buying, cancellation, selling and insufficient funds. Both variants are private checks pending a heading preference. Juniper and the separate Elm console file retain their original hashes.
+
+## 2026-12-24 — Elm hardware trial
+
+[Elm playtest notes](docs/preview-elm.md) · [Camp and help gallery](work/elm-tests/index.html) · [Results](work/elm-tests/verified.json) · [Reproduction](docs/regression.md)
+
+The private expanded cartridge now combines full Steam help for 145 entries with both keyboard repairs, the five-pixel join before default and custom names, and the centered soldiers’ response. Two controller runs cover the 21 shared camp screens, plus eight for Khalid. JulianA, Luna and eight W’s reached camp from the English keyboard. A longer pause on the forest walk avoids additional encounters on the first two routes. The recorded controller waits are test inputs only. The game still controls enemy movement.
+
+The [inventory experiment](work/item-help/index.html) and [later Sinon replays](work/tavern-84c/0cbff2ef/index.html) are outside this image. The newer 84C selector fixes the earlier Khalid drift on the tested schedules. [Both camp routes](docs/tavern-84c.md) match through 22 supply grants. The alternate repeated-fight schedule retains a measured transient scratch word and three background pixel differences for Julian.
+
+The [4 MiB Juniper pair](docs/preview-juniper.md) remains current. Reapplying its IPS to Japanese v1.1 reproduced the verified ROM. The previous FXPak Pro result applies only to aligned Rowan.
+
+## 2026-12-24 — Expanded Sinon trial
+
+[Compare inline and separate names](work/tavern-84c/placement.html) · [All tested name lengths](work/tavern-84c/index.html) · [Five-pixel spacing](docs/juniper-names.md)
+
+The standalone 84C and 84D tests covered 30 pairs, including default and one-, two-, four- and eight-letter names. The [first combined forest test](work/creation-delete/arrival2.log) used 6a411b51. Under ordinary A pulses, Julian and Khalid reached B49 300 frames earlier. With ten advance pulses withheld at the final shared stop, both entered B49 and finished their first encounters on the control clock. In Khalid's later route the play timer diverged at frame 14,401 and the random cursor at 14,549. Keep these scripts out of the standard preview pending further investigation. These are trial observations on Snes9x, separate from the FXPak Pro report.
+
+## 2026-12-24 — Juniper private preview
+
+[Juniper](docs/preview-juniper.md) adds the keyboard and roster repairs, compact Equipment MP and the full Steam text for four tavern passages. The [comparison](work/juniper2/index.html) shows both ROMs. The 4 MiB cartridge still has 130 translated passages after the pilot. The original bank fits the full tavern script with six bytes remaining. Keeping the original reader avoids charging unrelated event lookups for the new messages.
+
+The [verification record](work/juniper2/results.json) includes 53 dialogue routes, 1,773 markers, nine Mesen openings, 36 core runs, 27 slot reloads, six custom or legacy imports, 539 list draws and 256 MP values. The patch reproduces the tested ROM. [Regression instructions](docs/regression.md) separate the measured timing of the new dialogue from the matched forest checks.
+
+The expanded [Elm trial](tools/elm_build.py) incorporates the centered group response, the five-pixel Guard gap, restored live punctuation and both keyboard fixes. The [two default routes](work/elm-keyboard/results.json) preserve 50 checked screenshots and three transfer tests. The [Skills and Spells trial](docs/help-atlas.md) is separate. A return from an extended menu visit changed an NPC and a subsequent encounter. The isolated correction restores the original hidden window height on dismissal. The repeat passed through the next field encounter. Keep the pager isolated while testing additional menu modes.
+
+## 2026-12-24 — Rowan hardware and keyboard corrections
+
+The first [physical report](docs/hardware-rowan.md) confirms Julian, Status, battle and a power-off reload on aligned 8 MiB Rowan with FXPak Pro. The original Japanese ROM removes one character per B. Rowan's first B revealed the surviving native bytes under an English default, and returning to a roster uploaded native graphics over the English labels. [The fixes](docs/creation-delete.md) materialize the English letters only on edit and restore the existing label transfer. Keep the original physical file separate from [the retest](work/rowan-hardware/RS3-Rowan-ExHiROM-Names.sfc).
+
+[Both sizes](work/creation-delete/index.html) passed 152 keyboard observations each. Eight additional [re-entry routes](work/creation-empty/verified/index.html) passed 440 checks. Comparing aligned Rowan before and after the fixes gave identical captures and 50,600 matched state samples across Julian and Khalid with unedited names. The user chose the centered group cheer and five pixels after Guard for both edited and default names in the expanded trial.
+
+## 2026-12-24 — Progress review and Steam restoration
+
+The [illustrated review](work/progress-linden-rowan.html) separates the 11:03 Linden to 13:33 Rowan interval from subsequent experiments. It estimates about 30% overall, with a broad 25–35% range. The counts increased from 117 to 130 post-pilot passages and 49 to 53 routes. The verified test count grew from 837 to 1,040 at Rowan, then to 1,081 at the first review, 1,091 after the combined trial and 1,095 with the [Grand Slam checks](work/help-paging/native/index.html). The totals count each test once across successful runs. The 837-test Linden baseline is in [regression notes](docs/regression.md#linden-preview).
+
+The [combined script](work/juniper-integrated/index.html) restores the 21 earlier differences together. The [council](docs/camp-council.md) supplies the last five. The image includes the 13 additional passages in 858, bringing the experimental count to 143 plus 22 pilot IDs. In Snes9x, Julian, Mikhail and Khalid reach the expected exits. The earlier tavern exit requires moving the recorded forest walk 60 frames earlier for Julian and Khalid. These are input changes in the test. Full checks of the subsequent battle outcomes and custom names are still open.
+
+The [pilot](docs/pilot-steam.md), [supplies and Thomas](docs/camp-supplies.md), [Julian](docs/camp-julian.md) and [three other departures](docs/camp-literal.md) restore 16 earlier wording differences in independent trials. Thomas’s complete reply keeps four five-pixel word gaps on the Podorui row. The separate [forest comparison](docs/juniper-drop.md) explains the timing adjustment and the natural Faerie Stone receipt.
+
+The [interface audit](docs/system-fidelity.md) covers 965 records. Among the 145 descriptions, 84 need more than two full rows. The player chose two seconds for automatic paging so the next page is easy to discover. Following the [temporary Mesen study](docs/help-paging.md), Grand Slam now alternates pages after 120 visible frames in a separate cartridge experiment. Input takes priority on the transition frame.
+
+## 2026-12-24 — Juniper trials
+
+The [Japanese relocation](work/juniper-bank/index.html) checks event 858 in an additional slot. The [English trial](work/camp-juniper/index.html) keeps the full Steam text for all 13 passages, including Mikhail’s thanks to Khalid. The [MP comparison](docs/digits-juniper.md) tests compact digits separately. Neither trial changes the private Rowan download.
+
+## 2026-12-24 — Rowan preview
+
+[Rowan](docs/preview-rowan.md) combines [three additional camp branches](docs/camp-rowan.md), 10-pixel Equipment WP, [crown labels](work/rowan4/crowns/index.html) and [victory payments](docs/wallet-english.md). The [gallery](work/rowan-preview.html) compares 34 pairs. The 130 post-pilot passages use 56 relocated events. The [script comparison](work/steam-fidelity/index.html) and [pilot comparison](work/pilot-fidelity/index.html) flag earlier differences. Use the Steam wording and reflow it by default going forward.
+
+The [recovery](docs/rowan-recovery.md) moves English data out of compressed sprites, tables and battle graphics. A new [Wind Dart check](docs/wind-dart.md) distinguishes an artificial slot from a normal school grant. Repacking skill columns freed 776 bytes while preserving all 456 records. Earlier previews are comparison material only. The [regression checks](docs/regression.md) passed, including nine save writes and 27 reloads. Reapplying the IPS produced the tested 4 MiB image. [Physical checks](docs/hardware-rowan.md) are pending for that file and the separate [expansion](docs/rowan-expansion.md).
+
+## 2026-12-24 — Hazel comparison
+
+The [26 pairs](work/hazel-preview.html) include [Thomas at camp](docs/camp-hazel.md), [compact LP](docs/digits-hazel.md) and [profile checks](work/hazel-profiles.html). Hazel reached 124 post-pilot passages in 53 relocated events. The [event archive](docs/event-rebuild.md) reconstructs all 3,072 records. The [alignment study](docs/event-alignment.md) keeps possible matches separate. Hazel remains an unpublished control.
+
+## 2026-12-24 — Alder preview
+
+The [playtest](docs/preview-alder.md) finishes Julian’s 854 branch with three additional passages. [Monika’s reassurance](docs/camp-alder.md) keeps the live name and the original waits. The player accepted variations in reading time provided input and gameplay remain sound. One-frame probes show the same three-frame delay between reaching each pause and accepting a fresh press. Both planned single-press routes reach B3E together. Older holds can start too early and reach B3E 62 or 31 frames later.
+
+The [40-pair gallery](work/alder-preview.html) includes compact [equipment HP](docs/digits-alder.md), [26 assisted skill awards](docs/gain-alder.md) and [Ellen’s natural Axe/Club gain](docs/gain-alder-natural.md). The centered labels leave margins within one pixel. Checking the native actor IDs corrected a caption mix-up among Ellen, Sarah and Thomas in the growth reports. The awards were already applied to the right party members. We regenerated the Spruce comparisons.
+
+[Regression](docs/regression.md#alder-preview) includes a longer 722 recording that catches the eighth page after an earlier capture stopped mid-draw. The [expansion](docs/alder-expansion.md) and the 4 MiB cartridge match through that pause. The [Japanese archive](docs/event-rebuild.md) independently reconstructs all three event banks and preserves unresolved records. Text coverage remains 121 verified post-pilot passages. The script gaps have 2,483 bytes left and the separate graphics and code watch has 3,791 bytes left across fragmented space.
+
+## 2026-12-24 — Spruce preview
+
+The [private playtest](docs/preview-spruce.md) adds [Julian’s question](docs/camp-spruce.md), [Faye and Lobo](docs/enemy-spruce.md), [party stat gains](docs/gain-spruce.md) and [compact roster ages](docs/digits-spruce.md). The [gallery](work/spruce-preview.html) has fourteen pairs. The roster controls isolate digit spacing. The other pairs compare with Linden.
+
+The first question reused a name mask with a four-pixel leading space. The review favored lining up all three rows. Reusing the greeting mask and removing its comma during the copy kept all three lines aligned. Both ordinary Julian routes matched the control timing. With an assisted eight-byte substitution the English text avoids a two-frame scroll and waits two frames earlier. Neither of the two extra single-frame A presses changed progression.
+
+The first party MP renderer moved the next random draw and cost Thomas nine HP. Shortening the temporary native draw restored the roll. The first compact age renderer changed Julian’s opening seed. Retiming the roster copy restored the eight tested seeds. The first [expanded dispatcher](docs/spruce-expansion.md) hung on Japanese text immediately after Julian’s question. Testing the EF marker locally eliminated reentry.
+
+The [source review](work/spruce-script.html) links all 118 post-pilot lines to the private Steam records. Twelve would have been missed by relying only on unique byte matches. The [hardware checklist](docs/hardware-spruce.md) separates the standard ROM from the experimental build. The [test notes](docs/regression.md#spruce-preview) cover controls, retries and release checks. The 4 MiB image retains 2,600 script bytes in six gaps. The separate storage watch found 4,389 bytes remaining in fragmented graphics and code space after the 689-byte allocation. Next work covers Julian’s reply, party skill gains and a variable high-resolution field.
+
+## 2026-12-24 — Linden preview
+
+The [Linden cartridge](docs/preview-linden.md) adds Mikhail’s advice about equipment, four action panels in the forest and eleven solo skill increases. The [gallery](work/linden-preview.html) pairs each scene with Aspen. The two Julian routes preserve the original wait and the following Monika lookup. Julian then enters event 854. The assisted room test stays in 853 for Thomas’s branch.
+
+An early build brought Khalid back from Garuda 61 frames early. Separating the action sources into two ranges [restored the timing](docs/action-linden.md). The five formations now exercise both third turns. The [skill increase tests](docs/gain-linden.md) set up usage and initial levels, then check what the game actually awards. The [skill menu investigation](docs/skill-linden.md) traced the odd ジ4 to a missing category lookup in the forced list on the original game.
+
+The [regression notes](docs/regression.md#linden-preview) cover the combined image. The [8 MiB experiment](docs/linden-expansion.md) now uses the entire translation, including the shifted supplies scene and live name reader. The private preview retains the 4 MiB layout.
+
+## 2026-12-24 — Aspen preview
+
+[Aspen](docs/preview-aspen.md) brings the Bold dialogue digits into the standard victory payment. Compare the [thirteen amounts](work/aspen-preview.html#payments) and the [solo HP message](work/aspen-preview.html#hp). The [camp reader](work/aspen-camp.html) jumps to all four revised Monika lines. The English default now has four to six clear pixels at the joins. The [edited-name comparison](work/camp-aspen-review.html#edited) also shows where the original comma still leaves a gap.
+
+The first payment build passed the two assisted victories but delayed the return from Garuda by 239 frames. The renderer occupied a run of FF bytes beginning with a [live table terminator](docs/reward-aspen.md#battle-table-boundary). The final renderer leaves that region intact. The [regression checks](docs/regression.md#aspen-preview) also cover the last free inventory slot, full bags and stacks, and the two distinct third turns in five forest formations.
+
+The [expansion study](docs/aspen-expansion.md) tests the three primary script pools and a nested name routine on Birch. The [private Aspen cartridge](build/latest-build/RS3-English-Aspen.sfc) stays at 4 MiB. See the [editing log](docs/editorial.md) for outstanding wording and display questions.
+
+## 2026-12-24 — Birch preview
+
+[Birch](docs/preview-birch.md) brings the five wider panels from the [Willow experiment](work/willow-widths.html) into the playable cartridge. The [gallery](work/birch-preview.html) shows all six turns, including both Ultrasonic Wave draws and the right-aligned Mirage Blade. The [camp reader](work/birch-camp.html) follows Mikhail’s conversation and the party’s departure over 31 screens.
+
+The first implementation passed both assisted boss fights but changed Khalid’s forest route. [Filtering unrelated attacks early](docs/action-birch.md) restored that route. The new video tests compare 158 frame pairs. The [victory message tests](docs/reward-birch.md) exercise MP, Fish Scale and the singular aurum through display inputs. The original outcomes in both fights remain unchanged.
+
+[Mikhail’s last warning](docs/camp-birch.md) moves the opening of event 852 into the existing overflow area. The 11 newly relocated draws use the original extension reader. A separate [8 MiB trial](docs/birch-expansion.md) moves two other pools containing 32 events. The [private build](build/latest-build/RS3-English-Birch.sfc) stays at 4 MiB. See the [regression instructions](docs/regression.md#birch-preview) for the release checks.
+
 ## 2026-12-23 — Willow preview
 
 [Willow](docs/preview-willow.md) adds [Mikhail’s defense of Count Leonid](docs/camp-willow.md) above Monika’s answer. The [interactive gallery](work/willow-preview.html) compares both boss fights, WP increases, Dragon Scale and aurum awards. It shows the space needed for five remaining attacks using the approved Bold font.

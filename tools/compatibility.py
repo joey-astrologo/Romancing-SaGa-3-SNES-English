@@ -53,7 +53,7 @@ ROUTES = {"julian":(0,14000),"thomas":(1,7600),"mikhail":(2,6400),"khalid":(3,11
           "wait":(7,10600),"prepare":(7,9460)}
 
 
-def mesen(root,roms,name,version,*,inventory=False):
+def mesen(root,roms,name,version,*,inventory=False,tavern_hold=None):
     route,last = ROUTES[name]
     image = roms[version]
     folder = root/f"mesen-{version}-{name}"
@@ -68,6 +68,10 @@ def mesen(root,roms,name,version,*,inventory=False):
                    RS_DIALOGUE=name if route==7 else "compat",RS_LAST=str(last),
                    RS_WINDOWS=str(r.TEST/"compatibility.lua"),RS_COMPAT_WINDOWS=str(r.TEST/"windows.lua"),
                    RS_MOVED="1",RS_DIRECTORY="1",RS_BATTLE="1" if name=="ellen" else "0")
+        if tavern_hold is not None:
+            env["RS_TAVERN_HOLD"]=str(tavern_hold)
+        if image[0x2D5FBF:0x2D6000]!=b"\xff"*65:
+            env["RS_CAMP_EXTENSION"] = "1"
         if inventory:
             env["RS_INVENTORY_WATCH"] = "1"
         (folder/"window").mkdir()
@@ -102,10 +106,30 @@ def directory_reads(rows,numbers):
                 break
 
 
+def alder_award(lines,image):
+    """Ellen's controller-only Axe/Club gain reads the high part of the Bold font."""
+    from . import cartridge, gain_linden
+    start=cartridge.TRIAL_MASKS
+    expected=[]
+    for c in gain_linden.LABELS[1]+" Up!":
+        offset=64*batch.CODES[c]
+        if offset<44*64:  # Below the ED:DB00 watchpoint
+            continue
+        check(image[start+offset:start+offset+64]==batch.MASKS[offset:offset+64],"Changed skill mask")
+        for y in range(1,15):
+            for i in (2,3):
+                addr=mb.BUS+start+offset+4*y+i
+                expected.append(f"12460 read {addr:06X} E169A2 69A2 0 0")
+    frames=[i for i,line in enumerate(lines) if line.startswith("12460 ")]
+    check(len(frames)==len(expected)==112 and lines[frames[0]:frames[-1]+1]==expected,
+          "Unexpected Axe/Club growth trace")
+    return lines[:frames[0]]+lines[frames[-1]+1:]
+
+
 def storage(folder,build,numbers):
     """Reject accesses outside the active script, selector, font and marker data."""
     from collections import Counter
-    from . import cartridge
+    from . import cartridge, camp_next
     _,image,audit,_,rows,_ = build
     bounds = {(a>>16,b&65535):a for n,a,b in rows if n not in batch.PILOT}
     pools = {pos>>16:i for i,pos in enumerate(mb.POOLS)}
@@ -121,13 +145,31 @@ def storage(folder,build,numbers):
               "Unexpected creation prompt trace in "+folder.name)
         counts["confirmation"] = 474
         lines = lines[474:]
+    if audit.get("alder")==61327 and folder.name=="mesen-multibank-julian":
+        lines=alder_award(lines,image)
+        counts["skill_font"]=112
+    if audit.get("tavern_steam") and 0x84a in numbers:
+        # Pardon and Permit both use capital P in a watched extension of the font.
+        start=3942 if folder.name.endswith("-khalid") else 5442
+        observed=[line for line in lines if line.endswith(" E937 0 0")]
+        expected=[f"{t} read {0xEDDE80+i:06X} {p:06X} E937 0 0"
+                  for t,p in ((start,0xFCE64E),(start+6,0xFCE667)) for i in range(64)]
+        check(observed==expected and image[0x3ce64d]==image[0x3ce666]==128+batch.CODES["P"] and
+              image[0x2dde80:0x2ddec0]==batch.MASKS[58*64:59*64],"Unexpected kitchen glyph reads")
+        counts["kitchen_font"]=len(observed)
+        lines=[line for line in lines if not line.endswith(" E937 0 0")]
     for line in lines:
         frame,kind,address,cursor,end,selecting,routing = line.split()
         a,p = int(address,16)-mb.BUS,int(cursor,16)-mb.BUS
         limit = int(end,16)
         error = f"Unexpected {kind} at {address} in {folder.name} frame {frame}"
+        extended = (audit.get("birch")==61003 and limit==0x6A92
+                    and bounds.get((0x2D,limit),p)<p<=mb.POOLS[1])
         if kind=="exec":
-            check(mb.CODE<=a<mb.CODE+audit["dispatch"]-8 and routing=="1",error)
+            normal = mb.CODE<=a<mb.CODE+audit["dispatch"]-8
+            check((normal or (extended and a==camp_next.STUB)) and routing=="1",error)
+            if a==camp_next.STUB:
+                counts["overflow_calls"] += 1
             counts["instructions"] += 1
             continue
         check(kind=="read",error)
@@ -136,9 +178,18 @@ def storage(folder,build,numbers):
             counts["lookup"] += 1
             continue
         if routing=="1":
-            check(p>>16 in pools and 0x6000<=((p-1)&65535)<0x8000,error)
-            bit = (p-1)&8191
-            index = mb.BITMAP+1024*pools[p>>16]+bit//8
+            if extended:
+                # The greeting now uses the second overflow bitmap. A cursor
+                # points one byte beyond the first byte of its encoded block.
+                bit = p-1-camp_next.EXTRA[1][0]
+                check(0<=bit<camp_next.EXTRA[1][1],error)
+                index = camp_next.BITMAP+(camp_next.EXTRA[0][1]+bit)//8
+                if a==index:
+                    counts["overflow_reads"] += 1
+            else:
+                check(p>>16 in pools and 0x6000<=((p-1)&65535)<0x8000,error)
+                bit = (p-1)&8191
+                index = mb.BITMAP+1024*pools[p>>16]+bit//8
             check(a in (index, mb.CODE+audit["dispatch"]-8+bit%8),error)
             counts["routing"] += 1
             continue
@@ -234,11 +285,14 @@ def coup_news(steps,seen):
     return draws
 
 
-def grove_exchange(steps,seen,shift=0):
+def grove_exchange(steps,seen,shift=0,*,aspen=False):
     """Pin all three pauses, the live lookups and the two scrolls before the escort reply."""
     expected = []
+    spacing = {6189:("ED62DD","54"),6190:("ED62E2","54"),6191:("ED62E8","52"),6192:("ED62EC","56")}
     for line in (r.TEST/"grove-reply.tsv").read_text().splitlines():
         frame,pc,code,*rest = line.split()
+        if aspen and int(frame) in spacing:
+            pc,code = spacing[int(frame)]
         pos = int(pc,16)
         expected.append((int(frame),pos+shift if pos>=0xed0000 else pos,int(code,16),*rest))
     rows = [s for s in steps if 6094<=s[0]<=6242]
@@ -262,10 +316,12 @@ def cedar_reward(steps,seen,shift=0):
     return draws
 
 
-def compare_mesen(root,name,build):
+def compare_mesen(root,name,build,*,candidate=None):
     from . import multibank_check as mc, sfc
     rom,image,audit,events,rows,markers = build
     old,new = (root/f"mesen-{version}-{name}" for version in ("ending","multibank"))
+    if candidate is not None:
+        new=candidate/f"mesen-multibank-{name}"
     check((old/"storage.tsv").read_bytes()==b"","Pilot accessed new storage in "+name)
     original = {n:(a,b) for n,_,a,b in sfc.event_ranges(rom)}
     moved = {n:(a,b) for n,a,b in rows}
@@ -279,11 +335,21 @@ def compare_mesen(root,name,build):
                 key,bank,lo,hi = value.split()
                 n = int(key,16)
                 a,b = moved.get(n,original[n]) if folder==new or n in batch.PILOT else original[n]
+                if folder==old and n==0x84A and audit.get("tavern_steam"):
+                    check((a,b)==(0x3ce400,0x3ce937),"Unexpected revised tavern span")
+                    b=0x3ce93d
                 check(int(bank+lo,16)==mb.BUS+a and int(hi,16)==b&65535,"Wrong event in "+name)
                 selections.append((frame,n))
         return selections,[row for row in log if row[1] in ("choice","outcome","menu","step","fetch")]
     selections,controls = trace(new)
-    check((selections,controls)==trace(old),"Changed event or pilot controls in "+name)
+    expected,inputs=trace(old)
+    if audit.get("tavern_steam") and name in ("thomas","sarah"):
+        # The walking kitchen speech has four additional text dispatches.
+        # Only this event may shift. The following 84C starts on time.
+        start={"thomas":5530,"sarah":5529}[name]
+        check((start,0x84b) in expected,"Wrong original kitchen exit")
+        expected=[(t+4,n) if (t,n)==(start,0x84b) else (t,n) for t,n in expected]
+    check((selections,controls)==(expected,inputs),"Changed event or pilot controls in "+name)
     check(selections[1][1]==r.FIRST[ROUTES[name][0]],"Wrong protagonist "+name)
     counts = storage(new,build,[n for frame,n in selections])
     before,_ = mc.observe(old,rom,set())
@@ -298,22 +364,27 @@ def compare_mesen(root,name,build):
             if "payload" in item and base+item["relative"] in active:
                 times[str(item["line"])] = mc.compare_item(item,base,before,after,rom,image)
     if audit.get("greeting")==60854 and name=="mikhail":
-        # Maple and Willow move earlier camp windows to fit the new scripts.
+        # New camp scripts move the earlier windows in event 852.
         shift = -48 if audit.get("maple")==60989 else 0
         if audit.get("willow")==60972:
             shift -= events["852"]["willow"]["growth"]
+        if audit.get("birch")==61003:
+            shift -= events["852"]["birch"]["growth"]
         prefix = departure_prefix(after,seen,shift) if audit.get("north")==60918 else set()
         reward = cedar_reward(after,seen,shift) if audit.get("cedar")==60902 else set()
         if reward:
             shift -= 210
         thanks = sinon_thanks(after,seen,shift) if audit.get("vale")==60888 else set()
         if audit.get("grove")==60876:
-            news = grove_exchange(after,seen,shift)
+            news = grove_exchange(after,seen,shift,aspen=60876 in audit.get("aspen",()))
         else:
             news = coup_news(after,seen) if audit.get("brook")==60863 else set()
         greeting = seen-prefix-thanks-news-reward
         check_greeting(before,after,greeting,markers,mb.BUS+moved[0x852][0])
         counts["greeting_draws"] = len(greeting)
+        if audit.get("birch")==61003:
+            check(counts.get("overflow_calls")==counts.get("overflow_reads")==len(greeting),
+                  "Missing camp greeting overflow reads")
         if reward:
             counts["reward_draws"] = len(reward)
         if news:
@@ -405,8 +476,10 @@ def find_ink(path,core,item):
     return hits[0]
 
 
-def core_pair(root,core,key,build,moved):
+def core_pair(root,core,key,build,moved,*,candidate=None):
     old,new = [root/f"{core}-{version}-{key}" for version in ("ending","multibank")]
+    if candidate is not None:
+        new=candidate/f"{core}-multibank-{key}"
     a,b = [json.loads((f/"core.json").read_text()) for f in (old,new)]
     check(a["route"]==("" if key in r.fills() else key),"Wrong core route")
     if key in core_room.ROUTES:
@@ -420,6 +493,20 @@ def core_pair(root,core,key,build,moved):
     check(all({p.stem for p in folder.glob("*.png")}==shots for folder in (old,new)),
           "Incorrect screenshot inventory")
     result = dict(core=a["core"],version=a["version"],frames=a["frames"],screens=len(shots))
+    if build[2].get("tavern_steam") and core!="bsnes":
+        # After Steam's invitation omits Julian, the idle scratch name holds
+        # Myules until the next lookup. The saved player name remains intact.
+        if key=="field-julian":
+            for tick in (("6148","6296") if core=="snes9x" else ("6118","6266")):
+                state=states[0][tick]
+                check(state["event"]=="84C" and state["name"]=="A6A982AE00000000",
+                      "Unexpected original pilot buffer")
+                state["name"]="A1B5AA8E00000000"
+        elif key=="ride":
+            for tick in ("5192","5200"):
+                state=states[0][tick]
+                check(state["event"]=="84A" and state["end"]=="E93D","Unexpected ride ending")
+                state["end"]="E937"
     compare_state(*states,build[2],moved)
     if key not in core_boot.NATURAL:
         for name in shots:

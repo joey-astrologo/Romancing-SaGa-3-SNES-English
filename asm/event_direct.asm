@@ -42,6 +42,12 @@
     bra Done
 Original:
     rep #$20
+.ifdef AlignMiss
+    ; Julian's expanded forest replay crosses the APU handshake boundary
+    ; one frame early without these four cycles on a native fallback.
+    nop
+    nop
+.endif
 Done:
     plx
     pla

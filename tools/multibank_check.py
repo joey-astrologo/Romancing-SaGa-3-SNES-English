@@ -72,6 +72,9 @@ def routes(report):
         elif key in longer:
             tag = "passages"
             last = 3500 if key=="840" else max(v["close"] for v in longer[key].values())+12
+            if key=="722" and report.get("alder")==61327:
+                # The old 8994 cutoff can interrupt the last draw before the pause.
+                last=9120
             opts.update(fixture=tag,last=last)
         else:
             tag = "extra"
@@ -238,6 +241,8 @@ def verify(root,build):
         escort_cursor = 0xED659B if audit.get("maple")==60989 else 0xED65CB
         if audit.get("willow")==60972:
             escort_cursor -= events["852"]["willow"]["growth"]
+        if audit.get("birch")==61003:
+            escort_cursor -= events["852"]["birch"]["growth"]
         steps,seen = observe(en,image,markers,escort_scroll=name=="deep852" and audit.get("escort")==60937,
                              escort_cursor=escort_cursor)
         visits.update(seen)
@@ -260,6 +265,11 @@ def verify(root,build):
                     check_screen(en,key,item,pin,guard=guard)
                     screens += 1
                 times[line] = dict(event=key,route=name,**timing)
+    if audit.get("rowan")==61373:
+        # Direct dispatch only reaches the first name depth. The final
+        # punctuation is rendered by 852 → 853 → 855/856, one level deeper.
+        from . import rowan_expansion
+        visits.update(rowan_expansion.punctuation(root.parent/"camp",build,visits,r.sha(image)))
     expected = 99 if audit.get("camp")==61099 else 98
     check(visits==markers and len(times)==expected and screens==45,"Incomplete combined coverage")
     return dict(scenes=times,screen_checks=screens,visited=len(visits))

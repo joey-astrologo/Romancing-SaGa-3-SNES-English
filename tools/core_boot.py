@@ -194,7 +194,7 @@ def save_state(ram):
                 hp=int.from_bytes(c.string_at(ram+0xF014, 2), "little"))
 
 
-def run(core, rom, data, route="", *, extra_save_shots=None):
+def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
     if route not in ("", "wait", "prepare", "save", "load", "ride", "arrival", "exchange", "kitchen", "ship", "ending", "equipment", *OPENING, *NATURAL):
         raise ValueError("Unknown replay route")
     persistence = route in ("save", "load")
@@ -318,6 +318,8 @@ def run(core, rom, data, route="", *, extra_save_shots=None):
     for frame in range(1, frames+1):
         capture = None
         pressed = button(frame, "julian" if route in ("ride","arrival","exchange","kitchen","ship","ending") else route)
+        if tavern_hold is not None and tavern_hold<=frame<tavern_hold+60:
+            pressed=None
         lib.retro_run()
         if ram and (route in NATURAL or route in OPENING or route in ("ride","arrival","exchange","kitchen","ship","ending")):
             if frame in samples:
@@ -351,4 +353,5 @@ def run(core, rom, data, route="", *, extra_save_shots=None):
 
 if __name__ == "__main__":
     run(Path(sys.argv[1]), Path.cwd() / "test.sfc", Path("initial.srm").read_bytes(),
-        sys.argv[2] if len(sys.argv) > 2 else "")
+        sys.argv[2] if len(sys.argv) > 2 else "",
+        tavern_hold=int(sys.argv[3]) if len(sys.argv)>3 else None)

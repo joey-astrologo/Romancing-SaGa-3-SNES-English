@@ -1,8 +1,8 @@
 -- Supplement the existing boss tests with read-only turn and reward captures.
-return function(root,hook,read,word,frame,entry)
+return function(root,hook,read,word,frame,entry,birch)
     local dir=assert(os.getenv("RS_TEST")).."/"
     local enemy=dofile(dir.."enemy-willow.lua")(root,hook,read,word,frame,entry)
-    local reward=dofile(dir.."reward_willow.lua")(root,hook,read,word,frame,entry)
+    local reward=dofile(dir.."reward_willow.lua")(root,hook,read,word,frame,entry,birch)
     local log=assert(io.open(root.."actions.tsv","w"))
     local shots={}
     local n=0

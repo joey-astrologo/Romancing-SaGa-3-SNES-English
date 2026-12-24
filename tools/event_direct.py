@@ -22,10 +22,12 @@ def table(rows,spans):
     return data
 
 
-def install(image,rows,spans,*,align=False):
+def install(image,rows,spans,*,align=False,align_miss=False):
     cart = bytearray(image)
     data = table(rows,spans)
-    code = name_entry.assemble("event_direct",defines=("AlignHit",)) if align else name_entry.assemble("event_direct")
+    check(not (align and align_miss),"Conflicting selector treatments")
+    flags=("AlignHit",) if align else ("AlignMiss",) if align_miss else ()
+    code = name_entry.assemble("event_direct",defines=flags)
     length = len(multibank.assemble("indexed",len(rows)))
     check(len(cart)==2*directory.SIZE and len(code)<=length and
           directory.TABLE+len(data)<=event_bank.BITMAP,"Direct lookup overflow")

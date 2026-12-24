@@ -1,5 +1,5 @@
 -- Katarina's Select opens C5:3000. Supply the shop dispatcher arguments once.
-return function(root,hook,entry,read,word,fail,tick)
+return function(root,hook,entry,read,word,fail,tick,bulk)
     local frame = 0
     local mode = assert(os.getenv("RS_MODE"))
     local keys = {[7860]="select",[7980]="a",[8160]="a"}
@@ -10,6 +10,14 @@ return function(root,hook,entry,read,word,fail,tick)
         keys[8700], keys[8880], keys[9060] = "a", "a", "a"
         shots[8640], shots[8820], shots[9000], shots[9180] = "sell", "bag", "offer", "sold"
         finish = 9180
+        if bulk then
+            shots[9180],shots[9000],shots[8895]=nil,nil,"qty01"
+            for i=0,29 do
+                shots[8919+i*12]=string.format("qty%02d",i+2)
+            end
+            keys[9060]=nil
+            keys[9300],shots[9420],finish="a","sold",9420
+        end
     elseif mode=="buy" then
         keys[8340], keys[8520] = "up", "b"
         keys[8700], keys[8880] = "a", "a"
@@ -35,7 +43,7 @@ return function(root,hook,entry,read,word,fail,tick)
         for i,id in ipairs({86,17,106,147,167,172,194,64}) do
             local pos = 0xF32A+(i-1)*2
             emu.write(pos,id,emu.memType.snesWorkRam)
-            emu.write(pos+1,i+1,emu.memType.snesWorkRam)
+            emu.write(pos+1,bulk and i==1 and 99 or i+1,emu.memType.snesWorkRam)
         end
     end)
     hook(0xC5D748,function()
@@ -45,6 +53,10 @@ return function(root,hook,entry,read,word,fail,tick)
     end)
     emu.addEventCallback(function()
         local key = keys[frame-frame%30]
+        if bulk and frame>=8910 and frame<9300 then
+            if (frame-8910)%12<3 and frame<9270 then emu.setInput({up=true},0) end
+            return
+        end
         if frame>=120 and frame<300 and frame%30<4 then key="start"
         elseif frame>=300 and frame<304 then key="down"
         elseif frame>=330 and frame<334 then key="a"

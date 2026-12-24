@@ -1,5 +1,228 @@
 # Regression testing
 
+## Laurel · default names, Caldawing and spell labels
+
+[Recorded checks](../work/laurel/clean/results.json) · [Camp tests](../tests/test_holly_monika.py) · [Integration tests](../tests/test_laurel.py) · [Reproduction](laurel.md)
+
+Keep the failed warning delay and global cost hook as negative controls. Check one-pixel internal spacing, the left edge and 64 five-pixel gaps. Compare six keyboard routes, regular and slower reading, three palace fights, the nine arrival windows, 21 commands and both army results. Keep the [throne comparison](laurel-palace.md) separate and pin all 85 transient differences until explained.
+
+## Larch · forest, palace, Equipment and six spells
+
+[Rebuild](larch.md) · [Combined tests](../tests/test_larch.py) · [Branch tests](../tests/test_yew_rumors.py) · [Menu tests](../tests/test_larch_menus.py)
+
+Verify both exclusive script ends, both Steam gender branches and every visible row. Check the normal controller route separately from the longer inspection holds. Require all 22 grants at their original frames. Compare the complete party and random cursor histories in order through the six custom-name routes, excluding the running clock. Test all 3,072 event lookups and both dispatch bitmaps. Retain the 18,347 army and 11,510 subsequent battle samples. Check equipment levels, slot changes, all legal stack counts, spell costs including all MP and zero MP, and 27 reloads. Keep the earlier independent 850 and 851 captures for negative comparisons.
+
+## Yew · joined spell, item, transition and attribute checks
+
+[Full matrix](yew.md) · [Emulator report](../work/yew/results.json) · [Early Sitrep presses](army-sitrep.md) · [Varying the menu exit](../work/ash-roam/index.html)
+
+Require the original camp schedule except for the exact two recorded Ellen transitions on the pinned Yew image. Compare all buttons and random cursor bytes. Retain the failed Celestial Dust return as a negative test. Verify the independent two-button schedule against ten repeated delays. Never combine the overlapping schedules as independent samples. Check that each assisted item and spell test restores the expected inventory, HP and MP, and that no graphics transfer extends into visible scanlines.
+
+## Ash · camp joins, two battles, party and save screens
+
+[Reproduction](ash.md) · [Gallery](../work/ash/base/index.html) · [Integration tests](../tests/test_ash.py) · [Recipient comparisons](item-target-join.md)
+
+Verify the actual ROM against its digest before comparing the six camp routes, all sixteen width residues, both army battles and eight forest schedules. Preserve input, party, reward and inventory checks. Keep later encounters visible in the report even when their variation is allowed. Test the save slots as well as the live party list whenever the name tiles are reused for numbers. The isolated Pine timing at frame 7,891 and the one-frame difference in Ash are explicitly recorded. Require all 187 group recovery updates to match the original counters and colors.
+
+## Pine · army choices and post-victory timing
+
+[Coverage and commands](pine.md) · [Army orders](army-orders.md) · [Radom](army-radom.md) · [Forest controls](item-forest.md) · [Combat graphics](combat-art.md)
+
+Check each combined image against its own digest. Cover all four army choices and cancel, then compare every work RAM byte during the battle. Follow the party through eight assisted item uses and a return to the field. Check the reserve, rewards, party and roaming enemies after closing the inventory. The [Cypress experiment](../work/item-forest/index.html) demonstrates why a matching first fight alone is insufficient.
+
+## Cypress · inventory, combat and the return to the field
+
+[Checks and reproduction](cypress.md) · [Inventory and timing](stack-digits.md) · [Matrix](../work/cypress/fixed/verified.json)
+
+The [six integration tests](../tests/test_cypress.py) include the rejected shared action hooks as a negative control. The paired ordinary forest routes now match. After an assisted item fight, extend the comparison beyond victory and the menu return. Compare the map entities and the next contact with an enemy. This longer check found a real timing difference even with the same inventory and damage.
+
+## After Elm · joined shops and battle items
+
+[Verification report](../work/shop-join/verified.json) · [Joined replay notes](shop-join.md) · [Catalog checks](shop-digits.md) · [Weapon mastery](weapon-skill-audit.md) · [Battle items](item-potions.md) · [Natural Sinon routes](tavern-84c-join.md)
+
+The combined image passed 12 boots, nine save writes, 27 reloads, 171 save screens, six cold multi-file restarts, six name imports and a live battle name check. The game selected the expected bank and address on 473,605 text positions and 3,072 event lookups. Separate tests cover [the two additional healing items](item-wide-potions.md), [selling pages](../work/shop-join/page/index.html) and [inventory pages](../work/shop-join/field.html).
+
+## After Elm · alternative inventory headings
+
+[Before and after](../work/elm-banner/index.html) · [Reproduction and scope](inventory-heading.md) · [Machine-readable results](../work/elm-banner/join/results.json)
+
+Each combined candidate passed 473,605 selector cases covering text positions and 3,072 event lookups. The trial compares 60 screens, then checks the field transition, all eight name-entry paths and 22 camp grants. The matrix for each choice includes nine writes, 27 reloads, six three-file restarts and six original or edited name imports. Julian’s edited battle turn matches the existing ABC sample at frame 10,460. All 16 assisted shop screenshots match across the two layouts. Both transaction traces match the Japanese control. See the [40 focused tests](../work/elm-banner/end-unit.log) and [1,168 distinct passing cases](../work/rowan4qa/end-heading.log) across the retained runs. This is cumulative coverage.
+
+## Elm expanded trial
+
+[Hardware build](preview-elm.md) · [Full measurements](../work/elm-tests/verified.json) · [Gameplay comparison](../work/elm-tests/use/index.html)
+
+```sh
+python3 -B -m tools.elm_preview --capture work/elm-new
+python3 -B -m tools.elm_preview --recheck work/elm-tests --stage
+```
+
+The first command needs a new folder. The second rebuilds the ROM, checks retained recordings and stages an exact copy under work/elm-hardware. A different existing file is preserved. Both use the retained Juniper boot matrix, camp reference captures and earlier name comparisons.
+
+- The selector reached all 3,072 destinations. The rendering sweep checked 244,226 positions and found 3,622 marked positions. Check all three new camp transfer routes plus six retained item cases.
+- The paired Snes9x runs hold two advance pulses at the tavern. Both cartridges use the same controls. All 50,600 samples of 2,710 bytes match from frame 3,300 through 28,599. Inventory changes include 16 grants for Julian and six for Khalid. Compare all 12 screenshots and check the supply amounts independently.
+- Twelve cold starts on three cores reproduce 36 Juniper captures. The save matrix includes nine writes, 27 reloads and 171 screens. Check six three-file restarts and six legacy or edited imports separately.
+- Mesen checks every mapped help entry, the two-second turn, rapid selection, held directions, forgetting and relearning, reordering and the first encounter on returning to the field. All 2,443 modal frames retain identical actors, mode, cursor and sprite data. Check 1,132 visible help frames against exact graphics. A pair of screenshots can show opposite phases of a blinking hand even on repeats of one cartridge. Verify the exact differing coordinates and RGB values on both sides for three affected samples and repeat four frames later. Reject any additional change outside the separately checked description and animated portrait.
+- [51 focused tests](../work/elm-tests/focused.log) and [nine new Elm tests](../work/elm-tests/unit.log) passed. [Discovery](../work/rowan4qa/all-elm.log) accounts for 1,160 distinct tests across successful runs through this trial. This is cumulative coverage. The release matrix remains a separate milestone.
+
+## Juniper private build
+
+[ROM and patch](preview-juniper.md) · [Playtest gallery](../work/juniper2/index.html) · [Recorded results](../work/juniper2/results.json) · [Keyboard checks](creation-delete.md)
+
+```sh
+python3 -B -m tools.juniper_preview --jobs 3
+python3 -B -m tools.juniper_preview --recheck work/juniper2 --preview
+python3 -B -m tools.creation_delete --stage
+```
+
+A fresh run creates an evidence directory. The recheck uses the private Rowan controls, the paired forest recordings and the Juniper cartridge reconstructed from the original. The final command verifies the isolated aligned 8 MiB keyboard build. Both commands check recorded hashes and use separate save locations.
+
+- Four controller runs through the tavern check 28 exact text frames with default and eight-letter names. At the original input cadence, the kitchen branch ends four frames later and the ship branch 60 frames earlier. The route checks preserve all event IDs. A second run omits two scheduled advance pulses to compare the same game clock. The ROM adds no delay.
+- Compare 2,710 bytes per frame for 46,654 frames across Julian and Khalid from the tavern exit through camp. For the first 329 frames the inactive five-byte return slot retains the two known source addresses. After that the complete observed ranges must agree. Check all 16 and six individual item grants.
+- [Fast deletion](../work/creation-fast/verified/index.html) checks every frame of Julian and Katarina clearing and retyping a name. The [empty-field tests](../work/creation-empty/verified/index.html) include Start, OK, abandoning a name, re-entry and switching to the lowercase page.
+- [58 focused tests](../work/rowan4qa/keyboard.log) passed. [Discovery](../work/rowan4qa/current-juniper.log) counted 1,126 distinct tests across the successful runs through Juniper, including [29 new cases](../work/rowan4qa/elm.log). The [next discovery check](../work/rowan4qa/total-arrival.log) covers 1,138 distinct tests including the [Elm merge](../work/rowan4qa/merged-elm.log), [rapid presses and name timing](../work/rowan4qa/fast.log) and [Sinon dialogue](../work/rowan4qa/end-juniper.log). Historical results are counted once. Run `python3 -B -m unittest discover -s tests -v` for a new full pass.
+
+## Juniper experiments
+
+[Read the progress report](../work/progress-linden-rowan.html). At the first review, [1,081 distinct tests](../work/rowan4qa/passed.log) matched discovery. The baseline ran 997 tests. Including the first three focused runs through 13:33 gives 1,040 distinct passes at Rowan. The [focused](../work/rowan4qa/focused.log), [repeat](../work/rowan4qa/repeat.log), [additions](../work/rowan4qa/new.log), [Juniper](../work/rowan4qa/juniper.log), [restorations](../work/rowan4qa/finish.log) and [paging](../work/rowan4qa/pages.log) runs overlap. Names are counted once. The full suite command below discovers later additions as well.
+
+```sh
+python3 -B -m tools.juniper_trial --council-only
+python3 -B -m tools.juniper_merge
+python3 -B -m tools.help_paging
+```
+
+The [additional test](../work/rowan4qa/merge.log) and [nine new cases](../work/rowan4qa/joined.log) raised coverage to [1,091 distinct passes](../work/rowan4qa/total_joined.log). The [four Grand Slam checks](../work/rowan4qa/grandslam.log) bring the [distinct total to 1,095](../work/rowan4qa/total_grandslam.log). The [combined replay check](../tools/juniper_merge.py) reads private Snes9x and Mesen captures. Compare the two image hashes, both checksum pairs, all 3,072 event destinations and 244,226 cursor decisions. Require 599 English draws and 21 live lookups per 852 replay, plus 13 council screens on each route and nine further screens on Julian’s route. The [gallery](../work/juniper-integrated/index.html) shows the Julian run with all changes.
+
+The [combined evidence](../work/juniperqa/34d07bcb/combined.json) separates the council and MP image from its derivative trial builds. Require 3,072 selector checks and 244,226 cursor probes. The short Mesen fixture ended before the final speaker. Use 18,000 frames for the complete sequence. Require all 385 text draws, five live lookups, the nested return to 42:4682 and all 37 recorded page buffers. Compare the 1,031 menu data files and 102 transition frames against the expanded MP control. The two unassisted Snes9x routes additionally cover all 40 English dialogue screens and 15 unchanged controls.
+
+The [forest timing study](juniper-drop.md) uses different inputs from the camp-room fixture. The comparison covers the full native award sequence, separately from the 45-sample receipt window and assisted alternate candidates. The baseline 8 MiB file is retained as evidence. The standard 4 MiB Rowan cartridge remains the playtest.
+
+## Rowan preview
+
+The [Rowan verifier](../tools/rowan_preview.py) reconstructs the Japanese source and the historical build chain, uses the exact Hazel recordings as controls and checks the results before export. Use a fresh directory for new recordings. The final command rechecks retained evidence and can refresh private files.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.rowan_preview --jobs 4
+python3 -B -m tools.rowan_preview --recheck work/rowan4 --preview
+python3 -B -m tools.juniper_trial --hardware-test
+```
+
+A fresh run expects the Hazel reference at `work/hazel2`. Pass a different verified reference with `--reference`. The **standard cartridge stays at 4 MiB**. The separately named 8 MiB file stays under work. The two ROMs have distinct save basenames.
+
+- Check all 456 skill records through both pointer levels, 539 menu draws, 264 screenshots and 13 profile comparisons. Require a known complete walking pose for any moving portrait. Both third-row poses on the roster already occur in Spruce at ticks 296 and 325.
+- Test WP through 255, current and maximum spacing, all six party members and wraparound. The independent label control keeps the number renderer unchanged while checking crowns on both rows. Check both direct switches and the fallback redraw.
+- Require the [native tables and map data](rowan-audit.md), all [256 sprite streams](sprite-streams.md), positive and negative storage controls and the four post-battle scans. The independent list trace ends on FF after six reads on every scan.
+- Compare all 15 [wallet cases](wallet-english.md), including zero, exact cap and excess. Check offered versus credited amounts. Check battle rewards separately in the ordinary case. The moving rooftop reply has a fourth documented capture position in the earlier Willow recordings. Keep the text, HP, command, frame and VRAM comparisons.
+- Verify the [expanded controls](rowan-expansion.md) independently. A direct scene skips two conditional glyphs. Require both to appear in their nested calls.
+
+The first Julian capture timed out after 12,615 frames. The incomplete run is archived separately. A fresh 14,000-frame replay completed before the full recheck and export. The [results](../work/rowan4/results.json) cover 53 routes, nine Mesen recordings and 36 core checks. The [story report](../work/steam-fidelity/index.html) tracks 113 matching passages and 17 earlier wording changes. The [Wind Dart comparison](wind-dart.md) checks both the normal and forced loadouts.
+
+## Hazel preview
+
+```sh
+python3 -B -m tools.hazel_preview --recheck work/hazel2
+python3 -B -m tools.event_rebuild
+python3 -B -m tools.event_alignment
+```
+
+Keep Hazel as a historical reference. It adds three Thomas passages and ten-pixel LP digits. The full-bank archival decoder reproduces every Japanese record in the supplied image. Review alignment leads separately from the delivery count.
+
+## Alder preview
+
+The [Alder verifier](../tools/alder_preview.py) uses the [Spruce recordings](../work/spruce3/results.json) as controls. The second command records a fresh run. The third rechecks the retained captures before updating the private preview.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.alder_preview --jobs 4
+python3 -B -m tools.alder_preview --recheck work/alder1 --preview
+python3 -B -m tools.event_rebuild
+```
+
+The [main run](../work/alder/suite.log), [focused tests](../work/alder/focused.log) and [repeat](../work/alder/repeat.log) covered 913 distinct tests at export. See the [release log](../work/alder/rechecked.log) and [integrated evidence](../work/alder1/results.json). Retained controls came from earlier verified images. The independent [Spruce recheck](../work/alder/spruce-recheck.log) includes the corrected growth captions.
+
+- Check 50 script routes, 1,654 markers, nine Mesen openings, 36 core comparisons, 27 reloads, 171 save screens and six three-file restarts. Compare the [Japanese event archive](event-rebuild.md) separately.
+- Test [six camp routes](camp-alder.md) with 115,620 samples per cartridge and 231 screenshot pairs. Probe both pauses with 36 isolated presses. Verify five edited or default names against the complete tile buffers.
+- Compare [26 party skill increases](gain-alder.md) and eleven solo labels. In the [controller-only victory](gain-alder-natural.md) require the exact sequence of 112 watched font reads at frame 12,460 as well as the battle and field results.
+- Check [HP](digits-alder.md) over all 1,000 values and a 1,000 overflow input, seven panels and 102 transition frames. Recheck the creation timing, seeds and roster ages. Guard 91 candidate regions and audit 593 accesses.
+- Compare [48 expanded scenes](alder-expansion.md) and 492 pages. Event 722 now runs through frame 9,120 on the Japanese, 4 MiB and 8 MiB images. Stale controls ending on frame 8,994 are excluded from reuse.
+
+## Spruce preview
+
+The [Spruce verifier](../tools/spruce_preview.py) rebuilds the cartridge and compares it with Linden in `work/linden1`. The first command runs the suite. The second records new evidence in a fresh folder. The third uses the retained evidence and refreshes the private ROM and IPS after all comparisons pass.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.spruce_preview --jobs 4
+python3 -B -m tools.spruce_preview --recheck work/spruce3 --preview
+```
+
+See the [main tests](../work/spruce/suite.log), [focused tests](../work/spruce/focused.log), [release log](../work/spruce/rechecked.log) and [integrated results](../work/spruce3/results.json). The 850-test main run, 25 focused checks and [11 final integration tests](../work/spruce/ledger.log) covered 865 distinct tests. The retained run reused matching controls from the earlier previews. The ten-worker run hit a timeout in Julian’s opening at frame 12,615. The [repeat](../work/spruce/resume.log) started him from power-on and reached frame 14,000. The corrected expansion has its own hash and evidence in `expanded-final`. The earlier stalled experiment is excluded.
+
+- Compare 50 routes, 1,626 markers, 36 core pairs and nine Mesen opening routes. The 19 opening lines are a subset of the passages. Verify 264 skill and spell screens, 539 draws, 27 reloads, 171 save screens and six three-file restarts.
+- Recheck [Julian’s branch](camp-spruce.md), 71,020 field samples, 147 paired captures, three name substitutions and two early-button probes. Keep Thomas’s alternate branch in the [expansion comparison](spruce-expansion.md).
+- Verify [twenty lower-name transfers](enemy-spruce.md), 45 upper-action buffers, [eight party awards](gain-spruce.md), twelve solo cases, eight item cases, thirteen payments and seven cost lists. Check 126 boss samples and 158 video memory captures. The moving roof window may occupy one of three exact recorded positions. Foreground, timing, tile and closing checks remain in force.
+- Check [31 paired roster captures](digits-spruce.md), 124 ages, 68 uploads and eight startup seeds. Check the two preserved startup reads and 101 candidate regions against the Linden storage watch.
+- Sweep the [expanded layout](spruce-expansion.md) on the same script content. Compare all 48 scene replays and both sets of three live-name captures.
+
+## Linden preview
+
+The [Linden verifier](../tools/linden_preview.py) rebuilds the 4 MiB cartridge, checks the matching Aspen recordings under `work/aspen3` and uses the original boss recordings under `work/grove3/boss`. Run the unit suite and record a fresh comparison with the first two commands. The third command rechecks the retained evidence and exports the private ROM and IPS.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.linden_preview --jobs 6
+python3 -B -m tools.linden_preview --recheck work/linden1 --preview
+```
+
+The [release log](../work/linden/release.log) checks the union of the [main suite](../work/linden/suite.log) and the [focused run](../work/linden/focused.log) against current discovery. All 837 distinct tests passed. The main run covered 818 and the focused run covered 24, with five in common. The [additional run](../work/linden/observers.log) rechecks both expansion layouts after including the two earlier name lookups. The [results](../work/linden1/results.json) include the ROM and IPS hashes. Retained runs reused matching opening, name, camp, status and menu controls and a separate Aspen storage watch. Candidate recordings use the final Linden image. The experimental relocation has its own SHA-256 and evidence.
+
+- Check all 1,615 text markers over 49 routes, 36 core comparisons, nine Mesen openings, 264 skill and spell screens and 539 draws. Recheck the eight protagonists, saved names, 27 reloads, 171 save screens and six three-file restarts.
+- Match [71,020 field samples](camp-linden.md) across four routes, 143 unchanged screenshot pairs and the new supplies panel on both Julian schedules. Check all three assisted name cases through the call and return.
+- Reconstruct [15 forest draws](action-linden.md), check 30 full action uploads and preserve the 126 assisted boss samples and 158 video-memory captures. Recheck the existing HP, drop and payment cases. The [eleven skill increases](gain-linden.md) use the game’s growth logic, as does the separate MP case.
+- Verify [seven skill lists](skill-linden.md) across 56 rows and 282 trace events. Keep invalid costs caused by injected slots out of spacing decisions.
+- Watch 125 candidate regions on Aspen. Retain all 594 observed accesses and protect the two battle-table regions. New code and graphics occupy 1,957 of 7,237 candidate bytes. The remaining 5,280 bytes include fragments and have only been observed on these routes.
+- Verify the separate [expanded layout](linden-expansion.md) against this same release, including the nested Monika name and the original and fully populated direct tables.
+
+## Aspen preview
+
+The [Aspen verifier](../tools/aspen_preview.py) builds from the original inputs. It requires Birch recordings in `work/birch2` and the Japanese boss routes in `work/grove3/boss`. For a fresh run, use the first two commands below. To rebuild, recheck the archived run and export the verified cartridge and IPS, use the last command.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.aspen_preview --jobs 6
+python3 -B -m tools.aspen_preview --recheck work/aspen3 --preview
+```
+
+The [release log](../work/aspen/release.log) checks the union of the [main test run](../work/aspen/verified-suite.log) and [27 focused tests](../work/aspen/final-focused.log) against test discovery. All 813 distinct tests passed. The main run covered 811 and the focused run included two later additions. The [results](../work/aspen3/results.json) identify the exact candidate. The retained run reused matching control recordings for Birch, the pilot and Japanese game, the Birch storage watch and pre-award checkpoints. The normal command records new controls where available. Use `--cached-controls` to reuse compatible opening and keyboard references.
+
+- Verify [camp spacing](camp-aspen.md) on four controller routes and three assisted name cases. Require 143 screenshot pairs and all 71,020 paired frame samples. Julian must return from Garuda at 24944 and enter the camp at 25393 on both input schedules.
+- Compare 49 event routes, 1,600 markers, 264 Skills and Spells screens and all 539 draws. Keep the original high-resolution numbers, field dialogue and battle costs.
+- Compare all 126 boss action and health samples to Birch and the Japanese game. Check 158 full video-memory uploads against Birch. The rooftop reply moves diagonally. Require an exact screenshot from either verified Birch run as well as the correct text pixels, tiles, pause and close frames.
+- Check [13 payments](reward-aspen.md), both ordinary victories, the [HP increase, eight item setups and five party formations](battle-aspen.md). The test compares 20 additional pairs of full forest video and sprite buffers. For HP, compare all five buffers through the first frame of erasure, with two preceding captures to keep the displayed frame current.
+- Check nine writes, 27 reloads, 171 save screens and six three-file restarts across three cores. Test the name-entry palette and edited names through creation, combat and save/load.
+- Check 128 candidate ranges in Birch and leave the three observed startup bytes unchanged. [Two complete battle-table regions](../tools/storage.py) remain protected. The first rejected build overwrote the FF terminator at FE:39AD and delayed the Garuda return by 239 frames. Resetting that byte in isolation would still leave adjacent data unverified. The final version places the digit routine at FF:F761 and the HP graphics at EF:DFC0.
+- Verify the [8 MiB experiment](aspen-expansion.md) separately on the frozen Birch baseline. Only the verified 4 MiB image is eligible for the playable export.
+
+## Birch preview
+
+The [release verifier](../tools/birch_preview.py) uses the Willow recording under `work/willow5` and earlier Japanese boss captures in `work/grove3/boss`. Use `--reference` for another equivalent Willow directory. The first replay command creates new recordings. The second rebuilds from the project inputs, checks the archived run and exports the private ROM and patch.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.birch_preview --jobs 6
+python3 -B -m tools.birch_preview --recheck work/birch2 --preview
+```
+
+The [release log](../work/birch/release.log) counts the union of the [main suite](../work/birch/suite.log) and [focused tests](../work/birch/focused.log) against discovery. The 763 main and 28 focused tests share five cases. All 786 distinct tests passed. The [replay report](../work/birch2/results.json) covers the exact cartridge. This run reused earlier controls including Japanese, pilot and Willow recordings, the Willow storage watch, controller and video references and pre-reward checkpoints. The optional `--cached-controls` can reuse previous matrix and keyboard controls. Every Birch candidate recording comes from the final image.
+
+- [Attacks](action-birch.md) cover six newly widened frames with five names and four prior English action panels. Check the complete 2 KiB frame, both anchors, the white lettering, outlines and borders. All 126 action and HP records must match the Japanese source and Willow. Compare 158 pairs of full video RAM snapshots at fixed frames.
+- [Victory messages](reward-birch.md) cover WP, Dragon Scale and 76 aurums on the regular assisted routes. Check MP, Fish Scale and 1 aurum using display substitutions. Exercise five digit widths and six more plural inputs. Sample the rooftop WP bubble four frames later to avoid capturing a partial draw.
+- [The camp](camp-birch.md) has 143 pairs of screenshots from four ordinary controller routes and three separate assisted comparisons including two name edits. Check the new boundary in event 852 against both marker maps. Mikhail’s opening must execute 11 verified overflow lookups.
+- Keep the [previous save, menu, battle and name checks](#willow-preview). The Willow watch covers 46 candidate regions. The two observed startup bytes remain reserved. Of the 5,728 bytes left in those regions, 3,253 went to new code and graphics. The 2,475 remaining bytes are scattered. Script space is counted separately.
+- The [8 MiB trial](birch-expansion.md) moves 32 events with 777 markers to banks 42 and 43. Check both marker sweeps, 3,072 real and 3,072 synthetic selector entries, all 32 linked routes and 57 field, save and reload screens on three cores.
+
 ## Willow preview
 
 Use the verified Maple recording in `work/maple1` or pass its equivalent with `--reference`. Keep the Japanese battle recordings in `work/grove3/boss`. The first replay command records a new directory. The second rechecks the archived Willow run and exports the ROM and patch after verification.

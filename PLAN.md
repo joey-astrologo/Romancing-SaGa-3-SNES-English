@@ -1,6 +1,40 @@
 # Romancing SaGa 3 — Super Famicom English translation
 
-[Play Willow](docs/preview-willow.md) · [Interactive gallery](work/willow-preview.html) · [Boss names](docs/enemy-willow.md) · [Attack widths](docs/action-willow.md) · [Wider panel experiment](work/willow-widths.html) · [Victory messages](docs/reward-willow.md) · [Camp comparison](work/camp-willow-review.html) · [Expansion tests](docs/willow-expansion.md)
+**Laurel · private 8 MiB trial** — [Gallery](work/laurel/clean/index.html) · [Test ROM](work/laurel-hardware/RS3-Laurel-ExHiROM.sfc) · [Checks](docs/laurel.md) · [Camp lettering](work/holly-monika/seven/index.html) · [Rowan progress report](work/progress-rowan-laurel.html)
+
+**Larch · private 8 MiB trial** — [Before and after](work/larch/full/index.html) · [Test ROM](work/larch-hardware/RS3-Larch-ExHiROM.sfc) · [Checks and limits](docs/larch.md) · [All forest pauses](work/yew-rumors/paired/index.html) · [Equipment and Inventory](work/larch-menus/index.html) · [Spell inventory](work/yew-spells/index.html)
+
+**Yew · private 8 MiB trial** — [Before and after](work/yew/index.html) · [Test ROM](work/yew-hardware/RS3-Yew-ExHiROM.sfc) · [Checks and limits](docs/yew.md) · [Five spells](work/yew/actions/index.html) · [Inventory attributes](work/yew/digits/index.html) · [Menu timing](work/ash-roam/index.html) · [Army report investigation](work/army-sitrep/paired/index.html)
+
+**Ash · private 8 MiB trial** — [What changed](docs/ash.md) · [Before and after](work/ash/base/index.html) · [Test cartridge](work/ash-hardware/RS3-Ash-ExHiROM.sfc) · [Names](work/ash/base/camp/index.html) · [Loanne](docs/army-next.md) · [Item recipients](work/item-target-join/index.html) · [Forest results](docs/forest-outcome.md) · [Spell follow-up](work/ash-spells/proof/index.html)
+
+**Pine** — [Nine army messages](docs/pine.md) · [Khalid’s orders](work/pine/index.html) · [Radom’s return](work/pine-radom/index.html) · [Eight longer forest replays](work/item-forest/index.html) · [Battle graphics](work/combat-art/index.html) · [Spell cost](work/combat-art/mp/index.html)
+
+**Current experiments** — [Cypress gallery](work/cypress/fixed/index.html) · [Open encounter timing issue](docs/cypress.md) · [Inventory counts](work/stack-digits/index.html) · [Edited names on the camp departures](work/camp-original/index.html) · [First army orders](work/camp-radom/index.html)
+
+**After Elm** — [All 30 Sinon routes](work/tavern-84c/79940133/index.html) · [Weapon mastery](work/weapon-skill-audit/paired/index.html) · [Item use](work/item-help-use/verified/index.html) · [Potions in battle](work/item-potions/index.html) · [Shop amounts](work/shop-digits/paired/index.html) · [40 catalogs](work/shop-digits/atlas/index.html)
+
+**Expanded hardware test** — [Elm ROM](work/elm-hardware/RS3-Elm-ExHiROM.sfc) · [Playtest notes](docs/preview-elm.md) · [Screenshot gallery](work/elm-tests/index.html) · [All 145 help descriptions](work/elm-tests/help/index.html) · [Test results](work/elm-tests/verified.json). The [combined Sinon and inventory trials](docs/inventory-heading.md) are separate. [Compare both headings](work/elm-banner/choices.html).
+
+[Progress from Linden to Rowan](work/progress-linden-rowan.html) · [Full Steam council](work/camp-juniper/index.html) · [Supplies and Thomas](work/camp-supplies/index.html) · [Julian](work/camp-julian/index.html) · [Three other branches](work/camp-literal/index.html) · [Automatic paging](work/help-paging/index.html) · [Forest timing and receipt](work/juniper-drop/index.html)
+
+**Use [Juniper](docs/preview-juniper.md) for private playtesting.** [ROM](build/latest-build/RS3-English-Juniper.sfc) · [IPS](build/latest-build/RS3-JP-v1.1-to-English-Juniper.ips) · [Screenshot comparisons](work/juniper2/index.html) · [Keyboard fixes](docs/creation-delete.md) · [Hardware checklist](docs/hardware-rowan.md). Older builds are research controls only. The [recovery notes](docs/rowan-recovery.md) document the original game data they overwrote.
+
+[Compare the Steam dialogue](work/steam-fidelity/index.html) · [Check the pilot](work/pilot-fidelity/index.html) · [Wind Dart](docs/wind-dart.md) · [Juniper MP trial](work/digits-juniper/one/index.html) · [Event 858 relocation](work/juniper-bank/index.html)
+
+[Hazel comparisons](work/hazel-preview.html) · [Thomas’s exchange](docs/camp-hazel.md) · [LP digits](docs/digits-hazel.md) · [Profile checks](work/hazel-profiles.html) · [Rowan camp](docs/camp-rowan.md) · [WP and MP](work/rowan4/crowns/index.html) · [Wallet](work/rowan4/wallet/index.html) · [Event alignment](docs/event-alignment.md)
+
+[Alder reference](docs/preview-alder.md) · [Screenshot comparisons](work/alder-preview.html) · [Script coverage](work/alder-script.html) · [Julian and Monika](docs/camp-alder.md) · [Ellen’s forest victory](docs/gain-alder-natural.md) · [Skill awards](docs/gain-alder.md) · [HP spacing](work/alder1/hp/index.html) · [Expansion trial](docs/alder-expansion.md) · [Japanese rebuild](docs/event-rebuild.md)
+
+[Spruce reference](docs/preview-spruce.md) · [Script coverage](work/spruce-script.html) · [Hardware checklist](docs/hardware-spruce.md) · [Screenshot comparisons](work/spruce-preview.html) · [Julian’s question](docs/camp-spruce.md) · [Attacker names](docs/enemy-spruce.md) · [Party growth](docs/gain-spruce.md) · [Age digits](work/spruce-digits.html) · [Expansion trial](docs/spruce-expansion.md)
+
+[Linden reference](docs/preview-linden.md) · [Screenshot comparisons](work/linden-preview.html) · [War camp supplies](docs/camp-linden.md) · [Forest actions](docs/action-linden.md) · [Skill increases](docs/gain-linden.md) · [Skill cost investigation](docs/skill-linden.md) · [Expansion trial](docs/linden-expansion.md)
+
+[Aspen reference](docs/preview-aspen.md) · [Screenshot comparisons](work/aspen-preview.html) · [Step through the war camp](work/aspen-camp.html) · [Payments](docs/reward-aspen.md) · [HP, drops and formations](docs/battle-aspen.md) · [Edited names](work/camp-aspen-review.html) · [Expansion trial](docs/aspen-expansion.md)
+
+[Birch reference](docs/preview-birch.md) · [Interactive gallery](work/birch-preview.html) · [Step through the war camp](work/birch-camp.html) · [Wider panels](docs/action-birch.md) · [Victory messages](docs/reward-birch.md) · [Camp comparisons](work/camp-birch-review.html) · [Two expanded pools](docs/birch-expansion.md)
+
+[Willow reference](docs/preview-willow.md) · [Interactive gallery](work/willow-preview.html) · [Boss names](docs/enemy-willow.md) · [Attack widths](docs/action-willow.md) · [Wider panel experiment](work/willow-widths.html) · [Victory messages](docs/reward-willow.md) · [Camp comparison](work/camp-willow-review.html) · [Expansion tests](docs/willow-expansion.md)
 
 [Maple reference](docs/preview-maple.md) · [Interactive gallery](work/maple-preview.html) · [Name comparisons](work/maple-names.html) · [Doppelslasher](docs/battle-maple.md) · [Camp comparison](work/camp-maple-review.html) · [Expansion tests](docs/maple-expansion.md)
 
@@ -24,11 +58,13 @@
 
 ## Goal
 
-Make the original Japanese Super Famicom game fully playable in English on a Super Nintendo with an FXPak Pro and on the target emulators. Use the official English localization from the 2019 Steam remaster as the starting point for content shared with the SFC game. Preserve the SFC game’s mechanics, scenarios, audiovisual presentation and save behavior.
+Make the original Japanese Super Famicom game fully playable in English on a Super Nintendo with an FXPak Pro and on the target emulators. Use the official English localization from the 2019 Steam remaster verbatim by default for content shared with the SFC game. Preserve the SFC game’s mechanics, scenarios, audiovisual presentation and save behavior.
 
 Cover all eight protagonists, optional quests, dialogue branches, endings, menus, battles, item and ability descriptions, shops, minigames, tutorials, credits and text embedded in graphics. Leave remaster-exclusive content such as the additional dungeon, new scenarios and New Game+ outside this translation.
 
-**Status** — Milestone 2 is in progress. The [Willow preview](docs/preview-willow.md) adds Mikhail’s question, two attacking boss names, three action names and the victory messages seen in both recorded fights. The 52 relocated events include 115 translated passages beyond the pilot. Skills and Spells cover 176 skills, 42 spells and all 145 native help entries. The 4 MiB build retains 2,987 bytes in seven script gaps, with 67 bytes next to the camp. The separate [8 MiB trial](docs/willow-expansion.md) moves a complete 16-event pool and restores the arrest timing with direct lookup. See the [development history](DEVELOPMENT.md) for earlier work.
+**Wording policy** — Preserve Steam’s words and punctuation. Reflow the text, allow more reading time and add pages when necessary. Preserve live substitutions and the SFC’s event logic. Flag apparent errors and awkward sentences for [later review](docs/editorial.md). This supersedes earlier choices to condense lines for space. Record conflicts with approved wording or dynamic names before changing those lines.
+
+**Status** — Milestone 2 is in progress. The verified private Juniper preview contains 130 translated passages beyond the pilot in 56 relocated events. Skills and Spells cover 176 skills, 42 spells and 145 native help entries. Four tavern passages now use the full Steam wording. The revised scene uses 1,335 of its 1,341 reserved bytes. The [expanded layout](docs/rowan-expansion.md) remains experimental. See the [development history](DEVELOPMENT.md).
 
 ## Testing throughout the project
 
@@ -36,6 +72,8 @@ Follow the [FD2FSMB project](../shiren-fd2fsmb/DEVELOPMENT.md) by growing the su
 
 - Before editing a feature, record how to reach it and what the original game does. Trace the relevant data and capture the screen.
 - Add a failing case for each bug. When the English build changes the display, review the new pixels and independently check the game state, choices and effects against the original.
+- Allow a different dialogue reading time when English needs it. Compare button presses around the wait, delayed input, subsequent scene state, automatic cues and any later random rolls. Preserve gameplay behavior and flag a lost input or unintended timing change.
+- Check variable-width font spacing in context, especially letter pairs, punctuation, numbers and the joins around default and edited names. Flag uneven spacing between batches with side-by-side screenshots and pixel measurements, even when the line fits. Ask for a visual preference when multiple treatments look reasonable. Continue unrelated work while awaiting feedback.
 - For each release candidate, rebuild from pristine inputs, run the full matrix without skips, and keep a report with emulator versions, ROM hashes and reproducible failures. Record manual route checks, proofreading and hardware results separately.
 
 ## First decision — how much can we match reliably?
@@ -44,7 +82,9 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 **Recommendation from the pilot** — Retain the remaster as the primary English source. The [feasibility report](docs/feasibility.md) lists the measured matches, adaptations, missing fields and remaining work. The name and choice checks still use separate scenes. Of 1,098 script passages modeled with single-byte English characters and known controls, 1,059 exceed their original spans. Check storage and layout independently.
 
-**Next step** — Use the [menu storage experiment](docs/skill-strips.md) to make room for martial arts and wards. Check the Power Slash cost mark under normal play and extend the storage watches before reusing any gaps. Continue toward the start of the war camp conversation and the setup screens before character confirmation. Test additional event banks and physical hardware before changing the default cartridge layout.
+**Next step** — Combine [Laurel](docs/laurel.md) with [the throne room](docs/laurel-palace.md), [compact selectors and costs](docs/larch-levels.md) and [more spell commands](docs/larch-strips.md). Check 40-pixel margins around Sparkling Mist and Flashfire with three pixels before the exclamation mark. Compare the whole campaign through victory. Track translation and recorded play separately. Keep the [second army report](docs/army-sitrep.md) separate until early presses preserve troop positions. Later enemy movement can vary when gameplay and randomization code are unchanged. Investigate lost input, different combat results and any consistent shift in encounter frequency. Keep the approved one-pixel lettering and five-pixel camp word gaps. The [inventory heading](work/elm-banner/choices.html) remains open. Keep 4 MiB as the standard during expanded testing.
+
+**Hardware** — Aligned Rowan passed the reported Julian playthrough and a cold save reload on FXPak Pro. The two [keyboard regressions](docs/creation-delete.md) also occurred at 4 MiB. The [corrected 8 MiB comparison](work/creation-delete/index.html) passed emulator checks. Further hardware coverage is recorded separately in the [log](docs/hardware-rowan.md).
 
 ## Milestones
 
@@ -72,11 +112,14 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 - [x] Trace the dialogue font, window dimensions and choice highlight in event `401`. Measure the official English and test the fit in emulator memory.
 - [x] Test Japanese event relocation across banks. Compare `401` and both neighbors, audit every changed byte and preserve the original event tables.
 - [x] Move Japanese event `846` within FC and compare all four party branches, both name paths, the original timing and the neighboring routes through `845` and `847`.
-- [ ] Reinsert the unedited Japanese data and compare every byte with the input ROM. Keep this round trip as a regression test. Verify the pilot scenes in Mesen before replacing text.
+- [x] [Rebuild the Japanese event banks](docs/event-rebuild.md) and their 3,072 pointers, compare the entire ROM and retain byte-exact tests. The pilot scenes have separate Mesen checks.
+- [x] Reconstruct all 2,725 nonempty event records, retain 347 empty entries and verify the [extended metadata](docs/event-rebuild.md). Exercise conditional menu rows in [16 Japanese fixtures](docs/event-tail.md).
+- [ ] Verify runtime limits for A77 and A8F, alternate paths in 08C and 414 and the possible external edges in 51F and BAC before editing them. Round-trip equality alone only proves preservation.
 
 ### 3. Align the scripts and build a review list
 
 - [ ] Pair remaster Japanese and English entries by verified keys or event context. Retain source references and the original text in the private work files.
+- [x] Survey [additional alignment leads](docs/event-alignment.md) using decoded command boundaries and live place codes. Keep the 33 exact matches and 254 candidates in a [separate review](work/event-alignment/index.html).
 - [ ] Match SFC Japanese to remaster Japanese. Use normalized copies for comparison and preserve the original control codes. Check speaker, route, event state, variables and surrounding lines before accepting a match.
 - [ ] Separate unique matches, ambiguous matches, split or combined lines, SFC-only entries and remaster-only entries. Never select a repeated line by position alone.
 - [x] Assess pilot coverage by category and count distinct event references. Flag source markers, overlapping choices and likely storage overruns.
@@ -159,9 +202,43 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 - [x] Translate [Mikhail’s question](docs/camp-willow.md) at line 60972. Check both pauses, edited names and the overlap with Monika’s answer.
 - [x] Verify the two [attacker names](docs/enemy-willow.md), [three actions](docs/action-willow.md) and [WP and reward messages](docs/reward-willow.md) on both solo Katarina routes.
 - [x] Restore [arrest timing with direct lookup](docs/willow-expansion.md) in the separate expanded build. Recheck the 16 moved events and a fully populated directory.
-- [ ] Widen the panels for [five remaining actions](work/willow-preview.html#next). Verify both alignments and additional party positions.
-- [ ] Make room for Mikhail’s warning and departure instructions on line 61003. Preserve Monika’s name and the original pauses.
-- [ ] Extend the reward tests to other items, full inventories, MP gains and other formations. Check the singular form if an award of one aurum occurs.
+- [x] Draw [five wider attacks](docs/action-birch.md) in Birch. Verify both alignments, the six video transfers and the ordinary forest routes.
+- [x] Add [Mikhail’s departure warning](docs/camp-birch.md) on line 61003, retaining Monika’s live lookup and both SFC pauses. Review the [31 camp screens](work/birch-camp.html).
+- [x] Extend [victory coverage](docs/reward-birch.md) with MP, Fish Scale and 1 aurum using controlled display inputs. Check that larger payments use the plural.
+- [x] Exercise [two complete expanded event pools](docs/birch-expansion.md) with real and fully populated direct tables.
+- [x] Choose **compact fixed-width digits** for high-resolution menus. Keep the original digit shapes and center each digit in a 10-pixel cell at 512-pixel screen width. The middle column of the [Birch spacing comparison](work/birch-number-spacing.html) is the approved reference.
+- [x] Use the [existing Bold dialogue digits](docs/reward-aspen.md) for victory payments ([B01-PAY](work/birch-numbers.html#B01-PAY) and [B02-PAY](work/birch-numbers.html#B02-PAY)). Test one through five digits, singular and plural text, and draw timing. Preserve English dialogue, battle status, command costs, damage and recovery displays.
+- [x] Review [spacing around Monika’s name](docs/camp-aspen.md) on camp reader screens 4, 10, 13 and 26. Keep the original pause and scroll timing and recheck the longest edited name.
+- [x] Check [five formations, a solo HP increase, two item awards and inventory limits](docs/battle-aspen.md). Preserve the battle table terminator at FE:39AD.
+- [x] Translate [Mikhail’s supplied-items line 61177](docs/camp-linden.md) in event 853. Recheck the call from 852, both Julian input schedules and edited names.
+- [x] Follow [Julian into event 854](docs/camp-spruce.md). Check line 61311, align Monika with both surrounding lines and retain the separate Thomas branch in 853.
+- [x] Finish [854](docs/camp-alder.md) with lines 61327, 61343 and 61350. Check five name variants, both held schedules and individual presses at each pause.
+- [x] Follow [Thomas in 853](docs/camp-hazel.md) through lines 61239, 61252 and 61274 and check [855–857](docs/camp-rowan.md) in an assisted room.
+- [x] Verify [855–857 on their original maps](docs/camp-original.md) with Luna and WWWWWWWW.
+- [ ] Track all [17 earlier adaptations](work/steam-fidelity/index.html) and [four pilot differences](work/pilot-fidelity/index.html).
+- [x] Move [Japanese event 858](work/juniper-bank/index.html) into the extra bank and check its nested call and return.
+- [x] Verify [literal English 858](docs/camp-juniper.md) on both protagonists, including pauses, branches, live names and post-scene state. Recheck [MP](docs/digits-juniper.md) on the same experimental cartridge.
+- [x] Compare earlier dialogue with Steam in the [pilot](docs/pilot-fidelity.md) and [story](work/steam-fidelity/index.html). Test the [tavern](docs/pilot-steam.md), [Thomas](docs/camp-supplies.md), [Julian](docs/camp-julian.md) and [855–857](docs/camp-literal.md) independently.
+- [x] Combine the four pilot and 17 story restorations. Verify [event 852](docs/camp-council.md), six controller replays and the [expanded script routing](work/juniper-integrated/routing.json).
+- [ ] Review the omitted live tokens and recheck the full routes, additional reading time, inventory and combat sequence.
+- [x] Compare [965 interface records](docs/system-fidelity.md) and measure [145 help descriptions](docs/help-fidelity.md). Prototype [automatic paging](docs/help-paging.md) in Mesen.
+- [x] Use the approved **two seconds per page** for the first [cartridge study](work/help-paging/native/index.html). Verify 120 visible frames, hidden windows, changing actors and same-frame input priority on Grand Slam in Mesen.
+- [ ] Check memory ownership across menus before covering other skills and spells. Confirm timing on NTSC hardware.
+- [x] Compare a [natural Faerie Stone](docs/juniper-drop.md) with the full English receipt and isolate the frame change in the expanded forest battle.
+- [x] Translate [four forest actions](docs/action-linden.md) across five formations and [eleven solo skill increases](docs/gain-linden.md). Verify an MP increase chosen by the game.
+- [x] Explain [the F06 cost mark](docs/skill-linden.md) and compare ordinary skills, missing lookups and the redraw from two digits to one on the original and translated cartridges.
+- [x] Check [Faye and Lobo](docs/enemy-spruce.md) during Feint and Bite and [party HP, WP and MP gains](docs/gain-spruce.md) across five formations.
+- [x] Center [party skill increases](docs/gain-alder.md) in Whirlwind, recheck solo labels and verify [Ellen’s award during ordinary play](docs/gain-alder-natural.md).
+- [x] Trace [seven assisted wallet cases](docs/wallet-rowan.md) through the original 10,000 limit including exact payment, overflow and zero income.
+- [x] Translate [the overflow notice](docs/wallet-english.md) and check 15 wallet cases, including exact cap and zero.
+- [ ] Extend formation coverage and check natural item drops and a full wallet.
+- [x] Check [LP](work/hazel2/lp/index.html) and [WP](work/rowan4/tech/index.html) at 10-pixel pitch, 5-pixel gaps for 9/9 and [WP and MP beside crowns](work/rowan4/crowns/index.html).
+- [x] Restore [native battle data](docs/rowan-recovery.md) and verify all sprite streams, table endings and mass battle graphics. Reproduce [Wind Dart](docs/wind-dart.md) with the native school and an artificial loadout.
+- [ ] Play the affected mass battle scenarios on their natural routes.
+- [x] Test [expanded code and graphics](docs/aspen-expansion.md) and the full ED event pool, including the 852 extension, in a separate 8 MiB image.
+- [x] Exercise [all three primary pools on the combined translation](docs/linden-expansion.md), including the shifted call and return in event 853.
+- [x] Protect the [EF overflow path](docs/spruce-expansion.md) and exercise the jump from bank 43 to EF in the experimental image.
+- [ ] Check the expanded layout on hardware before switching the playable build.
 - [ ] Check remaining [battle feedback](docs/battle-graphics.md) and translate command, targeting and help text. Verify the varying panel widths and the separate treatment of slot FF.
 - [ ] Measure available ROM space, font tiles and rendering time. Prototype a variable-width dialogue font, compact menu text and English name entry. Size windows using rendered pixels and the longest legal substitutions.
 - [ ] Relocate or compress text where needed. Validate pointers, control sequences, choices, page breaks, dynamic numbers, equipment names and battle text. Preserve event timing and save integrity.
@@ -174,12 +251,25 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 - [ ] Maintain a coverage matrix for the eight openings, shared and protagonist-specific events, party-dependent dialogue, optional quests, alternate outcomes and endings. Track which cases were seen in play.
 - [ ] Cover menus, status, inventory, equipment, techniques, spells, formations, shops, combat, trading and business, army battles, system prompts, title graphics and credits.
+- [x] Apply [ten-pixel age digits](docs/digits-spruce.md) to both character-selection rosters and compare the live results with Birch.
+- [x] Apply [compact equipment HP](docs/digits-alder.md) and verify redraws across six party members, 0–999 and overflow.
+- [x] Test [compact shop amounts](docs/shop-digits.md), [inventory counts and Page](docs/stack-digits.md), the return to the field and the Panacea transfer.
+- [x] Check [all 38 weapon skills](docs/weapon-skill-audit.md) in both menus and [all eight item names](docs/item-attack.md) in action and command panels against Gwayne.
+- [x] Test [ten-pixel party HP and LP](docs/ash.md) and [seven Inventory recipient attributes](docs/yew-digits.md) through selection, recovery and exit.
+- [x] Combine [five spell announcements](docs/yew-actions.md) and [eight battle items](docs/ash-items.md) with the opening routes, army battles and 27 reloads.
+- [x] Check [15 English forest windows](docs/yew-rumors.md), all nine [palace speeches](docs/yew-loanne.md), both army battles and five later fights on [Larch](docs/larch.md).
+- [x] Check [Equipment and Inventory attributes, defenses and levels](docs/larch-menus.md) and all 99 stack quantities on Larch.
+- [x] Trace [42 battle spells](docs/yew-spells.md) and verify [six additional commands](docs/yew-magic.md) in Larch, including all-MP and disabled cases.
+- [ ] Apply the approved 10-pixel digit spacing to high-resolution character creation, party and status panels, equipment, inventory, Skills, Spells, shops, events and save/load screens. Trace shared routines and screen-specific layouts before changing them.
+- [ ] Compare before-and-after captures against the [number review](work/birch-numbers.html). Check column alignment, current/maximum values, signed changes, percentages, prices and play time. Test the widest valid values and redraws from long to short values for clipping or leftover digits.
+- [ ] Review business numbers once English labels and messages are in place. Check large amounts and bid columns in context before choosing their spacing.
+- [ ] Resolve the [editing log](docs/editorial.md), including the tense of item awards. Check the extra mark in the Skills cost column separately from number spacing.
 - [ ] Run automated checks for missing strings, unintended Japanese text, broken references, control-code mismatches and overflow. Review rendered screens and proofread each route in context.
 - [ ] Use Mesen for repeatable gameplay tests. Check boot, rendering and save compatibility in bsnes, bsnes 2014 Accuracy and Snes9x. Require an owner-confirmed full FXPak Pro playthrough and representative checks of other routes before release.
 
 ## Delivery
 
-Run `python3 -B -m tools.willow_preview --preview` to verify and refresh the current private Willow ROM and IPS under `build/latest-build/`. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
+Recheck the [Juniper](tools/juniper_preview.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_preview --recheck work/juniper2 --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Keep the 8 MiB trial separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
 
 ## Technical references
 

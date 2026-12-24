@@ -1,8 +1,10 @@
 # Trying the English pilot
 
-The latest private test cartridge is [Willow](preview-willow.md). See the [interactive gallery](../work/willow-preview.html) and [name comparisons](../work/maple-names.html). Press Start to keep a default or press B until the original characters are gone before typing. The instructions below describe the four-event pilot.
+**Use the [Juniper playtest](preview-juniper.md).** Choose Start for the default name or press B on the letter grid to remove one English letter at a time. The blue letter is a preview. The [keyboard guide](creation-delete.md) covers cancelling and re-entry. Keep earlier builds as comparison files. The [Rowan audit](rowan-recovery.md) documents the earlier conflicts with native game data.
 
-Open [RS3-English-Pilot.sfc](../build/latest-build/RS3-English-Pilot.sfc) in your SNES emulator. It includes English text in four events. Keep your usual ROM and saves separate. The [screenshot gallery](../work/screenshots.html) shows the original pair under **Both scenes**. [Monika’s ride](../work/monika-ride.html) has its own comparison.
+The remaining instructions describe the historical four-event pilot.
+
+The historical [pilot](../build/latest-build/RS3-English-Pilot.sfc) included English text in four events. Keep your usual ROM and saves separate. The [screenshot gallery](../work/screenshots.html) shows the original pair under **Both scenes**. [Monika’s ride](../work/monika-ride.html) has its own comparison.
 
 ## Fastest way to see English
 

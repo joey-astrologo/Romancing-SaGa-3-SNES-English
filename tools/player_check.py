@@ -12,7 +12,8 @@ from unittest.mock import patch
 from . import core_boot as core, regression as r, savegame
 from .remaster import check
 
-PROPORTIONAL = ("maple","willow")
+ENGLISH_DELETE = ("juniper","elm")
+PROPORTIONAL = ("maple","willow","birch","aspen","linden","spruce","alder","hazel","rowan",*ENGLISH_DELETE)
 FIELD_VERSIONS = ("field","atlas","relay","harbor","summit","ridge","vale","brook","grove","cedar",*PROPORTIONAL)
 ABC = "e6e7e85050505050"
 KANA = "5152535050505050"
@@ -23,15 +24,25 @@ SLOTS = {"abc":ABC,"kana":KANA}
 FIELD_SHOTS = {**SHOTS,10160:"approach",10250:"transition",10500:"khamsin",10600:"player"}
 
 
-def live(shots=SHOTS):
+# Six English deletions instead of four change the encounter roll on this
+# controller route. Sample Julian's actual turn and compare both ROM sizes.
+ENGLISH_SHOTS={578:"refused",618:"empty",690:"profile",9400:"woods",
+               10010:"approach",10160:"transition",10360:"ready",10460:"player"}
+
+
+def live(shots=SHOTS,*,english=False,tavern_hold=None,arrival=False):
     # Run in a new libretro process with a blank slot. Only observe WRAM.
     standard = core.button
     sample = core.opening_state
 
     def controller(frame,route):
+        if arrival and 8430<=frame<8730:
+            return None
         back = 0
         seq = (core.DOWN,core.A,back,back,back,back,core.A,core.RIGHT,core.A,
                core.RIGHT,core.A,core.START,core.START)
+        if english and 580<=frame<620:
+            return back if (frame-580)%6<3 and frame<616 else None
         if 560<=frame<690:
             return seq[(frame-560)//10] if frame%10<3 else None
         if 1200<=frame<1650:
@@ -43,17 +54,19 @@ def live(shots=SHOTS):
 
     with patch.dict(core.NATURAL,{"live":shots}),patch.object(core,"button",controller), \
             patch.object(core,"opening_state",read):
-        core.run(Path(sys.argv[1]),Path.cwd()/"test.sfc",savegame.BLANK,"live")
+        core.run(Path(sys.argv[1]),Path.cwd()/"test.sfc",savegame.BLANK,"live",tavern_hold=tavern_hold)
 
 
-def battle(folder,image,*,field=False):
+def battle(folder,image,*,field=False,english=False,tavern_hold=None,arrival=False):
     folder.mkdir()
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         path = Path(tmp)
         (path/"test.sfc").write_bytes(image)
         with (folder/"run.log").open("w") as log:
             subprocess.run([sys.executable,"-m","tools.player_check",r.CORES/"snes9x_libretro.dylib",
-                            *(["--field"] if field else [])],
+                            *(["--field"] if field else []),*(["--english"] if english else []),
+                            *(["--arrival"] if arrival else []),
+                            *([str(tavern_hold)] if tavern_hold is not None else [])],
                            cwd=tmp,env=dict(os.environ,HOME=tmp,PYTHONPATH=str(r.ROOT)),
                            stdout=log,stderr=subprocess.STDOUT,timeout=180,check=True)
         check((path/"test.sfc").read_bytes()==image,"Battle ROM changed")
@@ -62,7 +75,7 @@ def battle(folder,image,*,field=False):
     (folder/"image.sha256").write_text(r.sha(image))
 
 
-def run(root,commands,image,*,field=False):
+def run(root,commands,image,*,field=False,english=False,tavern_hold=None,arrival=False):
     from . import name_entry
     legacy = root/"legacy"
     legacy.mkdir()
@@ -78,7 +91,8 @@ def run(root,commands,image,*,field=False):
         (dest/"image.sha256").write_text(r.sha(image))
 
     with ThreadPoolExecutor(4) as pool:
-        worker = pool.submit(battle,root/("live-field" if field else "live"),image,field=field)
+        worker = pool.submit(battle,root/("live-field" if field else "live"),image,field=field,
+                             english=english,tavern_hold=tavern_hold,arrival=arrival)
         list(pool.map(restart,[(k,c) for k in SLOTS for c in r.LIBRETRO]))
         worker.result()
 
@@ -127,8 +141,8 @@ def pixels(image,x0,y0,reader):
     return ink
 
 
-def verify_battle(folder,image,*,field=False,english_headers=False,proportional=False):
-    shots = FIELD_SHOTS if field else SHOTS
+def verify_battle(folder,image,*,field=False,english_headers=False,proportional=False,english=False):
+    shots = ENGLISH_SHOTS if english else FIELD_SHOTS if field else SHOTS
     check((folder/"image.sha256").read_text()==r.sha(image),"Wrong live battle cartridge")
     report = json.loads((folder/"core.json").read_text())
     check(report["core"]=="Snes9x" and report["route"]=="live" and report["frames"]==max(shots)
@@ -140,11 +154,17 @@ def verify_battle(folder,image,*,field=False,english_headers=False,proportional=
     letters(folder/"profile.png",368,23,"ABC",proportional=proportional)
     if field:
         from PIL import Image
-        for key,digest in (
+        historical=(
             ("approach","e789a5886763e5ba084002a43f66e062c09ab634dc5b8b3f48290326bb13b746"),
             ("transition","2cbbeef1249170a43854962fa5b19fba628470c70beb9ce23e15a0f05cb891f2"),
             ("khamsin","2fec807f3cea5d8581a7d9a70bd87a8d5c2a2784ba7bce874f18143aac76ffa2"),
-            ("player","75d675d3034d9c82909f870529e7fb2e588ece70f4d466623f228c967da6359c")):
+            ("player","75d675d3034d9c82909f870529e7fb2e588ece70f4d466623f228c967da6359c"))
+        edited=(
+            ("approach","7f5d675280e1af9ae9002f7c67c88558ddf66960cfad901ef1d5fbf957db82d4"),
+            historical[1],
+            ("ready","4f464b0c3bf30b87182fbaaf0507e602fa404c4b8cdcd9b3cdb29bcdf44224c8"),
+            ("player","30f112a21c51af114368d99974ad695d84cdb825a20db06cfd721568835d8975"))
+        for key,digest in edited if english else historical:
             # In the ABC run, Khalid's header changes before the player acts.
             # Both full-screen hashes differ only inside x31..85, y7..21.
             if key=="khamsin" and english_headers:
@@ -157,7 +177,7 @@ def verify_battle(folder,image,*,field=False,english_headers=False,proportional=
     expected = {(x,y):tone for points,tone in ((ink,1),(outline,2)) for x,y in points}
     observed = {(x-32,y-7):tone for (x,y),tone in screen.items() if 32<=x<32+16*cells and 7<=y<23}
     check(expected==observed,"Changed battle name from live keyboard")
-    return dict(hero="Julian",name="ABC",frame=10600 if field else 10160,ink=len(ink))
+    return dict(hero="Julian",name="ABC",frame=10460 if english else 10600 if field else 10160,ink=len(ink))
 
 
 def verify(root,image,*,version="multibank"):
@@ -203,8 +223,10 @@ def verify(root,image,*,version="multibank"):
     field = version in FIELD_VERSIONS
     return dict(imports=len(SLOTS)*len(r.LIBRETRO),
                 battle=verify_battle(root/("live-field" if field else "live"),image,field=field,
-                                     proportional=version in PROPORTIONAL,english_headers=version in ("grove","cedar",*PROPORTIONAL)))
+                                     english=version in ENGLISH_DELETE,proportional=version in PROPORTIONAL,
+                                     english_headers=version in ("grove","cedar",*PROPORTIONAL)))
 
 
 if __name__=="__main__":
-    live(FIELD_SHOTS if "--field" in sys.argv else SHOTS)
+    live(ENGLISH_SHOTS if "--english" in sys.argv else FIELD_SHOTS if "--field" in sys.argv else SHOTS,english="--english" in sys.argv,
+         tavern_hold=int(sys.argv[-1]) if sys.argv[-1].isdigit() else None,arrival="--arrival" in sys.argv)

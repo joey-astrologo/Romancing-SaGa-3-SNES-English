@@ -128,7 +128,7 @@ def capture(root,rom,mode="full",seed=None):
         check(result.returncode==0 and path.read_bytes()==rom,"Keyboard replay failed")
 
 
-def save_trial(root,image):
+def save_trial(root,image,*,english=False):
     import sys
     core = r.CORES/"snes9x_libretro.dylib"
     data = r.fills()["FF"]
@@ -140,7 +140,7 @@ def save_trial(root,image):
             path=Path(private)
             (path/"test.sfc").write_bytes(image)
             (path/"initial.srm").write_bytes(data)
-            subprocess.run([sys.executable,r.ROOT/"tools/name_entry_save.py",core,route],
+            subprocess.run([sys.executable,r.ROOT/"tools/name_entry_save.py",core,route,*(["--english"] if english else [])],
                            cwd=path,env=dict(os.environ,HOME=private),check=True,timeout=180)
             for file in path.iterdir():
                 if file.suffix in (".json",".png") or file.name=="final.srm":

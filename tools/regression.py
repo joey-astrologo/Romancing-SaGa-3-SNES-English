@@ -274,7 +274,7 @@ def read_trace(folder):
     return [(int(f), k, v) for f,k,v in (line.split("\t") for line in lines)]
 
 
-def launch_core(folder, rom, emulator, seed, scenario):
+def launch_core(folder, rom, emulator, seed, scenario, *, tavern_hold=None):
     """Use a new process and empty home for every boot, save and restart."""
     with tempfile.TemporaryDirectory(dir=folder) as temp:
         private = Path(temp)
@@ -282,6 +282,9 @@ def launch_core(folder, rom, emulator, seed, scenario):
         target.write_bytes(rom)
         (private/"initial.srm").write_bytes(seed)
         cmd = [sys.executable, ROOT/"tools/core_boot.py", CORES/(emulator+"_libretro.dylib"), scenario]
+        if tavern_hold is not None:
+            check(scenario=="field-julian" and tavern_hold in (5910,5940),"Unexpected tavern schedule")
+            cmd.append(str(tavern_hold))
         with (folder/"run.log").open("w") as output:
             result = subprocess.run(cmd, env=dict(os.environ, HOME=temp), cwd=private,
                                     stdout=output, stderr=subprocess.STDOUT, timeout=180)

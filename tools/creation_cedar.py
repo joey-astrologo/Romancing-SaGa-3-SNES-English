@@ -67,7 +67,7 @@ def apply(image):
     return bytes(result)
 
 
-def capture(folder,image,index):
+def capture(folder,image,index,*,driver=None):
     folder.mkdir()
     check(r.sha(r.POWER.read_bytes())==r.POWER_SHA,"Changed boot fixture")
     (folder/"initial.srm").write_bytes(r.fills()["FF"])
@@ -86,6 +86,8 @@ def capture(folder,image,index):
             env["RS_BUSINESS"]=str(r.TEST/"creation_grove_cycle.lua")
         if index==11:
             env["RS_BUSINESS"]=str(r.TEST/"creation_cedar_edit.lua")
+        if driver:
+            env["RS_BUSINESS"]=str(r.TEST/driver)
         with (folder/"run.log").open("w") as log:
             subprocess.run([r.MESEN,"--testrunner","--timeout=140",target,r.TEST/"opening.lua"],
                            env=env,cwd=tmp,stdout=log,stderr=subprocess.STDOUT,timeout=150,check=True)

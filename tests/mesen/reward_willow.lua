@@ -1,5 +1,8 @@
 -- Read-only hooks for the WP bubble, ordinary item award and monetary reward.
-return function(root,hook,read,word,frame,entry)
+return function(root,hook,read,word,frame,entry,birch)
+    -- The rooftop bubble lasts long enough to sample four frames later.
+    -- Gwayne's WP bubble is much shorter, so keep its original cue.
+    local late=birch and os.getenv("RS_SCENE")=="A16"
     local log=assert(io.open(root.."rewards.tsv","w"))
     local shots={}
     local function dump(name,addr,size)
@@ -19,9 +22,13 @@ return function(root,hook,read,word,frame,entry)
             frame(),pc,read(0x9ac),word(0x9aa),word(0x97e),word(0x980),extra))
         log:flush()
         dump(name..(before and "-before" or "-after"),gain and 0x9c00 or 0x8a00,(gain or coin) and 1024 or 2048)
-        if coin and before then dump("digits",0x9d7,read(0x91a)) end
+        if coin and before then
+            local n=read(0x91a)
+            local start=os.getenv("RS_RIGHT_ALIGNED")=="1" and (0x9D9-n) or 0x9D7
+            dump("digits",start,n)
+        end
         if not before then
-            local cue=frame()+(gain and 6 or 12)
+            local cue=frame()+(gain and (late and 10 or 6) or 12)
             for t=frame()+1,cue-1 do shots[t]="warm" end
             shots[cue]=name
         end
@@ -36,6 +43,11 @@ return function(root,hook,read,word,frame,entry)
             local f=assert(io.open(root..shots[now]..".png","wb"))
             f:write(emu.takeScreenshot())
             f:close()
+            if late and shots[now]=="gain" then
+                local tick=assert(io.open(root.."gain-frame.txt","w"))
+                tick:write(tostring(now).."\n")
+                tick:close()
+            end
         end
     end
 end

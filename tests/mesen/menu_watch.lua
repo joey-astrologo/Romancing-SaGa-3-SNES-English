@@ -1,6 +1,6 @@
 -- Observe only mapped ROM. The 7E and 7F banks are work RAM, not mirrors.
-return function(root,hook,read,word,frame)
-    dofile(assert(os.getenv("RS_WATCH_WINDOWS")))(root,hook,read,word,frame)
+return function(root,hook,read,word,frame,standalone)
+    if not standalone then dofile(assert(os.getenv("RS_WATCH_WINDOWS")))(root,hook,read,word,frame) end
     local out=assert(io.open(root.."access.tsv","w"))
     local function record(addr)
         out:write(string.format("%d %06X\n",frame(),addr))

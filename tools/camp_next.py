@@ -55,7 +55,20 @@ def bitmaps(markers):
 def free_ranges(image,rows):
     """Return half-open file offsets within each independently routed region."""
     regions = [(a,mb.SIZE) for a in mb.POOLS]+list(EXTRA)
-    scripts = sorted((a,b) for n,a,b in rows if n not in batch.PILOT)
+    # The extra ED region ends exactly at the regular ED pool. Event 852
+    # can span both because the CPU looks up each marker independently.
+    boundary = mb.POOLS[1]
+    scripts = []
+    for n,a,b in rows:
+        if n in batch.PILOT:
+            continue
+        if n==0x852 and a<boundary<b:
+            check(EXTRA[1][0]<=a and sum(EXTRA[1])==boundary and b<=boundary+mb.SIZE,
+                  "Invalid camp extension")
+            scripts.extend(((a,boundary),(boundary,b)))
+        else:
+            scripts.append((a,b))
+    scripts.sort()
     check(all(sum(lo<=a<b<=lo+size for lo,size in regions)==1 for a,b in scripts),
           "Script crosses a marker region")
     result = []

@@ -65,9 +65,12 @@ def apply(image):
     return bytes(out)
 
 
-def capture(folder,image,*,script="spell_menu.lua",last=15330):
+def capture(folder,image,*,script="spell_menu.lua",last=15330,watch_ranges=None,tavern_hold=None,
+            arrival_hold=None):
     folder = folder.resolve()
     folder.mkdir(parents=True)
+    if watch_ranges:
+        (folder/"ranges.tsv").write_text("".join(f"{a:06X} {b:06X}\n" for a,b in watch_ranges))
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         target = Path(tmp)/"spells.sfc"
         target.write_bytes(image)
@@ -77,6 +80,10 @@ def capture(folder,image,*,script="spell_menu.lua",last=15330):
         env.update(HOME=tmp,RS_OUT=str(folder.resolve()),RS_POWER=str(r.POWER),
                    RS_OPENING=str(r.TEST/"opening.lua"),RS_BATTLE="1",RS_SYNC_OPENING="1",
                    RS_ABILITY="1",RS_LAST=str(last))
+        if tavern_hold is not None:
+            env["RS_TAVERN_HOLD"]=str(tavern_hold)
+        if arrival_hold is not None:
+            env["RS_ARRIVAL_HOLD"]=str(arrival_hold)
         with (folder/"run.log").open("w") as log:
             result = subprocess.run([r.MESEN,"--testrunner","--timeout=230",target,r.TEST/script],
                                     cwd=tmp,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=255)

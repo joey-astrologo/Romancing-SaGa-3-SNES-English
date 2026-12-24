@@ -33,7 +33,25 @@ def capacity(trial):
     check(image[mb.TABLE:mb.TABLE+len(directory)]==directory,"Changed directory")
     end = mb.TABLE+len(directory)
     check(image[end:mb.CODE]==b"\xff"*(mb.CODE-end),"Occupied directory slack")
-    gaps = camp_next.free_ranges(image,rows)
+    if report.get("hazel")==61239:
+        from . import camp_hazel
+        if report.get("rowan_rescue"):
+            from . import rowan_rescue
+            if report.get("rowan_tables_parent"):
+                from . import rowan_tables
+                gaps=rowan_tables.free_ranges(image,rows)
+                check(not any(a<=m-mb.BUS-1<b for a,b in rowan_tables.RESERVED[:3] for m in markers),
+                      "Marker in ED, EF or E1 resident data")
+            else:
+                gaps=rowan_rescue.free_ranges(image,rows)
+            check(not any(rowan_rescue.START<=p-mb.BUS-1<rowan_rescue.END for p in markers),
+                  "Marker in ED graphics or code")
+        else:
+            gaps = camp_hazel.free_ranges(image,rows)
+        check(not any(camp_hazel.CODE<=ptr-mb.BUS-1<camp_hazel.LIMIT for ptr in markers),
+              "Marker in EF name reader")
+    else:
+        gaps = camp_next.free_ranges(image,rows)
     check([(f"{i:06X}",j-i) for i,j in gaps]==report["script_gaps"],"Wrong script gaps")
     normal,extra = camp_next.bitmaps(markers)
     check(image[mb.BITMAP:mb.TABLE]==normal and image[camp_next.BITMAP:camp_next.BITMAP+512]==extra,
@@ -41,6 +59,9 @@ def capacity(trial):
     for a,b in gaps:
         check(not any(a<=ptr-mb.BUS-1<b for ptr in markers),"Marker in free script space")
     camp = next(lo for key,lo,_ in rows if key==0x852)
+    preceding=[b-a for a,b in gaps if b==camp]
+    check((report.get("rowan_rescue") and not preceding and camp==rowan_rescue.END)
+          or (not report.get("rowan_rescue") and len(preceding)==1),"Unaccounted space before 852")
     return dict(bytes=sum(b-a for a,b in gaps),largest=max(b-a for a,b in gaps),
                 spans=len(gaps),directory_slots=(mb.CODE-end)//selector.ROW.size,
-                before_camp=next(b-a for a,b in gaps if b==camp))
+                before_camp=sum(preceding))
