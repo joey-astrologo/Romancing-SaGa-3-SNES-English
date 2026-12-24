@@ -1,5 +1,269 @@
 # Romancing SaGa 3 translation development
 
+## 2026-12-23 — Willow preview
+
+[Willow](docs/preview-willow.md) adds [Mikhail’s defense of Count Leonid](docs/camp-willow.md) above Monika’s answer. The [interactive gallery](work/willow-preview.html) compares both boss fights, WP increases, Dragon Scale and aurum awards. It shows the space needed for five remaining attacks using the approved Bold font.
+
+The [attacker hook](docs/enemy-willow.md) originally advanced Khalid’s route early after battle. Reusing the source already in the CPU registers restored the full route. The [action checks](docs/action-willow.md) compare each changed panel with its staging buffer and check video memory on all three Gwayne turns. The [victory checks](docs/reward-willow.md) exercise five number widths without changing the payout.
+
+The [8 MiB experiment](docs/willow-expansion.md) now matches the original arrest timing with all 16 events moved and direct lookup enabled. The [private preview](build/latest-build/RS3-English-Willow.sfc) stays at 4 MiB. See the [regression instructions](docs/regression.md#willow-preview) for the release checks.
+
+## 2026-12-23 — Maple preview
+
+[Maple](docs/preview-maple.md) brings typed high-resolution names into line with the default labels. The [name gallery](work/maple-names.html) shows JulianA, both keyboard colors, the eight-letter limit, confirmation, dialogue, battle and save slots. A narrow eight-letter name exposed a file-menu freeze. The palette update now publishes its first byte only once all colors are ready.
+
+[Monika’s reply](docs/camp-maple.md) retains the live Brother lookup and the original pause. The [Doppelslasher bubble](docs/battle-maple.md) retains all seven announcement times and the native punctuation. Both assisted victories still match Japanese Rev 1 and Cedar.
+
+The [separate indexed expansion](docs/maple-expansion.md) moved 8,037 bytes across 16 events and verified 430 markers. Direct lookup passed with two moved events but delayed confiscation in the larger trial. The [exported build](build/latest-build/RS3-English-Maple.sfc) stays at 4 MiB. [Tests and replay instructions](docs/regression.md#maple-preview) cover the verified release and both expansion trials.
+
+## 2026-12-23 — Cedar preview
+
+[Cedar](docs/preview-cedar.md) translates the eight keyboard defaults, separates adjacent M and W letters in high resolution and adds Mikhail’s reward with a live lookup of Loanne. [Compare the screens](work/cedar-preview.html) from name entry through a save and restart. Partial deletion still reveals the remaining Japanese characters.
+
+Katarina’s [command panel](docs/battle-cedar.md) now fits Dragon Scale Blade and Doppelslasher. The [target panel](docs/target-cedar.md) shows Gwayne and Abyssal Naga. A wider attack announcement delayed the next action by one frame and changed damage, so the playable version retains the Japanese announcement. The [replay suite](docs/regression.md#cedar-preview) checks both battles against Grove and Japanese Rev 1.
+
+## 2026-12-23 — Grove preview
+
+[Grove](docs/preview-grove.md) translates the star and weapon pages, all eight default battle headers, Lobo and Faye in the target panel, and the rest of Mikhail’s reply on line 60876. The [gallery](work/grove-preview.html) includes the eight-W stress case and the older Miss, Stun and Blind graphics.
+
+The [Punch regression](docs/battle-grove.md#punch-timing) showed why final HP alone is insufficient. Switching weapons redraws the actor’s name. Faster block copies restored the original intermediate damage across that encounter. The [replay](docs/regression.md#grove-preview) checks the action logs directly against Brook as well as comparing isolated features.
+
+## 2026-12-23 — Brook preview
+
+[Brook](docs/preview-brook.md) finishes the opening roster labels, translates Monika’s warning and Mikhail’s question and adds seven battle command labels and five announcements. The [gallery](work/brook-preview.html) can show a pair together or one larger screenshot at a time. See the [replay instructions](docs/regression.md#brook-preview).
+
+The first age label showed only an r. Correcting the cell reference at C5:9C87 restored both letters. The battle command renderer preserves the native border tile on wide panels. Cross Slash needed an adjustment during temporary staging to keep its original return tick. Check the old attack announcements too, since the new renderer runs before them.
+
+The [storage checks](tools/brook_storage.py) exclude script gaps and unused directory entries before allocating graphics. The recording follows the unmodified Vale cartridge through startup and event 4C0. Both the earlier positive controls and the uninstrumented replay must match.
+
+## 2026-12-23 — Vale preview
+
+[Vale](docs/preview-vale.md) adds eight protagonists’ names and occupations on the opening rosters, 49 names and 29 lines of help in Skills, and Monika’s introduction of her escort. Compare the [combined gallery](work/vale-preview.html) and the [emulator checks](docs/regression.md#vale-preview).
+
+The wider memory watch revealed two startup reads inside graphics allocations used in Ridge. Vale restores all 2,509 bytes of the affected allocations and excludes them from the [shared graphics layout](docs/skill-strips.md#vale-layout). The original Ridge experiment remains available for comparison. Future menu work should use the audited Vale layout and compare all 378 earlier graphics fields.
+
+On the camp route, the translated sentence moves the live Sinon lookup 19 frames later. Match the actual name expansion, pause and resume. The [camp fixture](tools/camp_vale.py) keeps its own environment variables separate from the existing Sinon tavern replay.
+
+## 2026-12-23 — Ridge preview
+
+[Ridge](docs/preview-ridge.md) adds nine lower labels on character confirmation, nine category headings, 35 weapon techniques with 49 lines of help and Mikhail’s warning before the escort request. See the [gallery](work/ridge-preview.html) and [verification steps](docs/regression.md#ridge-preview).
+
+The first Ridge candidate failed the full screenshot comparison on line 48606 while its tile check passed. Four graphics had overwritten data in an FF run that the game reads during the scene. Moving the masks to EF:DCB5 and reserving FC:F279–F3FF fixed the affected replay. The new [read watch](tools/menu_watch.py) uses the first FF as a positive control. Keep comparisons outside text ink as well as checking the letters.
+
+The [direct lookup](docs/event-direct.md) and [strip reader](docs/skill-strips.md) are independent trials. Test a combined build and record new controls before promoting either change.
+
+## 2026-12-23 — Summit preview
+
+[Summit](docs/preview-summit.md) adds the protagonist title, sex and defense labels on the confirmation page, 36 weapon technique names and 39 help lines, and the request to escort Monika north. Compare the [interactive gallery](work/summit-preview.html) and [test report](work/summit1/results.json). The character setup uses a separate timing count for each actor. Check the default startup seeds and the ABC battle together. The [new skill reader](docs/tech-more.md) extends the previous chain and must still reproduce all earlier weapon and spell pages.
+
+The [8 MiB experiment](docs/event-bank.md) moves two complete events and checks the program counter on nested returns. In the first version a Japanese glyph could loop into the new dispatcher. A local bit test now sends an unmarked byte directly to the old renderer. Test both branches with the CPU sweep. Keep the [heading prototype](docs/tech-heading.md) separate from the verified build until the next batch.
+
+## 2026-12-23 — Harbor preview
+
+[Harbor](docs/preview-harbor.md) translates the eight default names on the last profile, adds [51 Skills names and 59 help lines](docs/tech-list.md) and extends the war camp through the [Podorui exchange](docs/camp-podorui.md). It keeps Relay’s proportional Bold dialogue and all 42 spell names and descriptions. Use the [interactive gallery](work/harbor-preview.html) to compare the profiles, wide custom name, weapon menus and camp timing.
+
+[Profile timing](docs/creation-profile.md) depends on both the selected hero and whether the name was edited. Matching the eight default startup seeds alone missed a different enemy group after naming Julian ABC. The revised reader branches on the first byte before doing a default-name lookup. Retain the original ABC encounter checks as well as the eight startup samples. The reader and skill dispatcher both replace complete existing code spans, each with its own old digest and size check.
+
+[Storage experiments](docs/harbor-storage.md) compare a decoder for 48 actual events with an expanded directory test. Keep the private ROM at 4 MiB pending execution of whole events from new banks and hardware testing. See [the test commands](docs/regression.md#harbor-preview).
+
+## 2026-12-23 — Relay preview
+
+[Relay](docs/preview-relay.md) adds a direct English title redraw during party switches, [all six spell schools](docs/spell-list.md), [the last creation question](docs/creation-labels.md) and [Monika’s greeting](docs/camp-advance.md). The [gallery](work/relay-preview.html) lets you step through each frame of the switch from Khalid to Monika. The [panel comparison](tools/panel_check.py) checks 102 frames and the handoff back to the field menu. Only the switch call at C5:3C76 changes for this fix.
+
+The creation reader originally finished too soon for Khalid’s normal forest exit. Its delay loop restores the observed timing. Mesen must execute the 474-instruction confirmation trace at frame 727 before the existing storage checks. Mikhail’s standard opening now reaches the first eleven English blocks of the camp greeting. The static passage counter excludes this dynamic name, so a dedicated check validates his live actor bytes, the complete draw order, wait at 6,065 and return at 6,092.
+
+The [capacity report](work/relay1/results.json) separates verified space within existing script pools from other unallocated ROM. Do not pool the 4,165 remaining bytes when planning a single event. The largest contiguous range is 1,536 bytes. There are 21 free event directory entries. The six-school spell change uses 16,748 bytes of edits, including code, graphics, directory and call sites. Future menu batches should measure reuse across rows and compare worst-case rendering time before choosing a compression scheme.
+
+## 2026-12-23 — Atlas preview
+
+[Atlas](docs/preview-atlas.md) combines the field-only [character details](docs/status-panel.md), [Squall](docs/spell-menu.md), the [escort request](docs/camp-continued.md) and location labels for party and save screens. The [location reader](asm/places.asm) shares tile patterns across names. The [controller test](tools/forest_save.py) saves and reloads Julian’s party in Sinon Woodlands. It compares SRAM and all seven screens with the original place reader.
+
+The first attempt to update the shared status routine let the creation prompt overwrite the stats. A mode check fixed the profile screenshot but changed the forest encounter on Khalid’s longer Snes9x route. Frame 9,559 still showed B49. Moving both calls to the field menu restored event 84E at (712, 39). Run `python3 -B -m tools.camp_khalid build/latest-build/RS3-English-Atlas.sfc` to check that point quickly. The [complete replay](docs/regression.md#atlas-preview) continues to the camp.
+
+## 2026-12-23 — Field preview
+
+[Field](docs/preview-field.md) adds eight commands, three footer headings, 26 formation records, [equipment labels](docs/gear-labels.md), [Skills categories](docs/tech-categories.md) and [two camp passages](docs/camp-next.md). The [assembly](asm/field_menu.asm) selects the formation by its original offset. The six unmatched slots keep the original reader. The full [gallery](work/field-preview.html) includes all 32 formation numbers.
+
+The keyboard reserves all of C5:2D00–2DFF, including runs of FF. The overlap check caught a provisional allocation inside it. The new code now lives outside that span. The common preload starts at C5:3411. Mode zero takes the equipment and category path. Other modes reach C5:341E through the original reader. The timing-sensitive read from [$75] keeps both tested default forest routes on course. The ABC custom-name test reaches combat later and checks two extra frames.
+
+The seven free script ranges total 4,384 bytes. Use the per-range figures in the build report before allocating another script. The combined image remains 4 MiB.
+
+## 2026-12-23 — Roster preview
+
+[Roster](docs/preview-roster.md) combines the [party defaults](docs/party-names.md), [Khalid’s techniques](docs/technique-help.md), [Loanne speech](docs/camp-loanne.md) and [three-file save screens](work/roster-preview.html). The high-resolution menus share the actor-aware reader at C5:2A30. The save list supplies its own actor and name per file. The [builder](tools/roster.py) audits all changes against Rev 1 and checks that applying the exported IPS reproduces the cartridge.
+
+Moving a slot-one record directly to another slot made the game show Empty. The multi-name test now writes each file in its intended slot and keeps its original offset. Event 8F2 moved to E1 to fit the Loanne speech. Only 13 bytes remain in the ED script pool. Plan another storage pass before a larger dialogue batch.
+
+## 2026-12-23 — Names preview
+
+[Names](docs/preview-names.md) integrates the keyboard with Commands. The profile affects the horizontal counter sampled at C0:01AA. The shorter default path keeps the tested forest encounters stable. The new dialogue dispatch checks WRAM before entering the proportional reader, so stock glyphs still run their original loop. The Save and Continue labels use the copy at 7E:43E8. [Controller captures](work/names-preview.html) include a cold boot through Julian’s first battle, Katarina’s real save and a Japanese custom save imported from Commands.
+
+The [camp line](docs/camp-guard.md) adds a live Monika lookup and two frames before the input pause. The [battle tests](docs/battle-names.md) include the outline of the last W and [Tomahawk’s English call and help](docs/tomahawk.md). Earlier cartridges remain unchanged.
+
+## 2026-12-23 — Proportional names and Commands
+
+The [keyboard trial](docs/name-entry.md) uses the dialogue Bold widths for custom names. The eight-letter test name Abcdefgh spans 50 pixels including the outline. The invitation keeps the comma next to the name. The trial stays separate until more renderers, punctuation and existing saves have been checked.
+
+The [Commands preview](docs/preview-commands.md) adds a war camp speech, item stats, four techniques and Hunting Bow to Menus. An early change to the player profile shifted the forest encounters. The final version leaves the shared profile call at C5:D5FA intact. The sweep caught a truncated Evade on nine items. Repacking the full word into two cells restored both uses. The original Tomahawk can rotate through scanline 182, so the checker includes that scanline and still requires the same 133 sprite pixels and hash.
+
+## 2026-12-23 — Shop and battle menus
+
+The [menus preview](docs/preview-menus.md) combines two shop-local glyph lists and [three battle weapons](docs/battle-weapons.md) with the expanded cartridge. In the [shop gallery](work/shop-prompts.html), canceling a quote preserves a zero-count stack on both cartridges. The first Longsword attempt shifted the next damage roll. Drawing that row directly restored the original completion tick and all nine Tomahawk checkpoints. The [English keyboard](docs/name-entry.md) remains separate. Its new name bytes survive an Snes9x save and restart, but unmodified renderers can show Japanese glyphs for those bytes.
+
+The [woods and camp routes](work/field-dialogue-review.html) verify 11 visits to six translated lines from normal play. The menu and expanded builds match exactly on the recorded frames. Julian’s late press in event `854` differs from the four-event pilot and remains pinned in the comparison.
+
+## 2026-12-23 — Expanded preview
+
+The [expanded cartridge](docs/preview-expanded.md) combines BLIND, STUN and MISS with the 52 dialogue events and all 255 nonempty inventory labels. The [reviewed inventory](work/inventory-reviewed.html) includes Mystery Suit at 167. Five equipment names are resolved and nine phonetic IDs retain their placeholder meaning. Shop names use the equipment reader. The [battle panels](work/item-fields.html) need a separate solution for variable widths, especially Longsword.
+
+[Feint evasion](work/popup-outcomes.html) uses a sidestep. Confusion and paralysis share star graphics in different palettes. The [battle GIFs](work/battle-gifs.html) show the three translated words. The [post-combat replays](work/post-combat-review.html) reach both replies with real victory results on Japanese Rev 1 and both previews. They use assisted entrances and a temporary combat loadout.
+
+## 2026-12-23 — Combined preview and battle status checks
+
+The [combined preview](docs/preview-plus.md) puts the 52 dialogue events, 241 names and moving MISS and STUN labels on a single cartridge. Start with [the screenshot comparison](work/preview-plus.html). The playable pilot and dialogue-only preview remain in their own folders.
+
+The first inventory hook ran on every fixed-width cell. With that hook, Snes9x missed the frame 5192 transition and Mesen captured an unfinished final word on line 58455. Switching the call at `C5:D768` to handle a complete item at a time restored both checks. No reference frames or font spacing changed. The [inventory sweep](work/inventory-sweep.html) covers all 255 nonempty IDs. Fourteen displayable names keep their original Japanese pixels pending review.
+
+The [map replays](docs/map-windows.md) show the four flagged passages and ten neighboring windows in full with supplied entrances and story flags. The [battle diagnostics](docs/popup-status.md) confirm ダーク from Eye Gouge and show the separate BLIND prototype. Id Break applied level-one confusion and displayed 49 damage. Both tested Miss flags selected the same artwork. The next checks include a genuine evasion, further status variants and the two post-combat replies.
+
+## 2026-12-23 — Indexed dialogue preview and graphics trials
+
+The [52-event preview](docs/compatibility.md) passes 49 paired dialogue routes, nine paired Mesen opening routes, 39 pairs on three libretro cores and 36 slot-one save sessions. An index reduced the worst case from six directory comparisons to four, restoring Snes9x’s tavern handoff on frame 5192. The [original-map gallery](work/compatibility.html) compares 19 lines on each core. The [rooftop](docs/original-map.md) uses an assisted entrance and post-battle result. Both languages follow the falling actor offscreen. The four-event pilot in `build/latest-build` remains unchanged.
+
+Two separate prototypes display [12 item names in Bold](work/inventory-english.html) and [MISS and STUN in motion](work/popup-english.html). The battle trial shares an S between the two labels. The [battle checklist](docs/battle-graphics.md) tracks other status effects, damage digits and graphics. Evade, Blind and Confuse remain leads pending in-game identification.
+
+## 2026-12-23 — 98 more passages on one trial cartridge
+
+The [combined trial](docs/multibank.md) holds the four pilot scripts and 48 new scripts in a 4 MiB image. Mesen verified every event lookup and all 1,131 new English block markers. All 98 passages in 49 paired routes retained the Japanese first draw and close frames with recorded inputs. The [review page](work/multibank-review.html) highlights the 33 that reach their wait later. It includes 89 screenshot pairs. The playable build stays unchanged pending storage, pilot and save checks.
+
+The [inventory check](docs/inventory.md) found 128 pixels for each name in all three tested fields. All 246 measured Bold candidates would fit. English storage and rendering remain open. The [battle trace](docs/popup-oam.md) found 31 frames per effect and a shared glyph tile. Review the [item screens](work/inventory-review.html) and [moving labels](work/popup-oam.html).
+
+## 2026-12-23 — Dialogue returns, item widths and moving battle labels
+
+The remaining [16 passages after script calls](docs/after-call-routes.md) closed on their Japanese frames with recorded inputs in two rounds of 19 Mesen replays. The [gallery](work/after-call-review.html) includes the full video memory text for the timed reply above the test camera. Two routes simulate the flag after combat. Correcting the argument count for `4F 08` recovered a window command in `5F4`. The 48 compiled event copies stayed byte-for-byte identical. The playable ROM and IPS are unchanged.
+
+The [item audit](docs/item-fit.md) measured 246 names in Bold and held ten for review. Of those measured, 210 exceed the original eight-byte slots at one byte per character. Screen widths still need checking. The [battle audit](docs/popup-audit.md) tracked how Miss and Stun share one tile and move in pieces across 37 recordings. See the [original frames](work/popup-audit.html).
+
+## 2026-12-23 — Longer English dialogue
+
+All 29 passages previously blocked by drawing time now compile in [21 temporary event copies](docs/batch.md#longer-dialogue). The batch rises from 69 to 98 replacements outside the pilot, across 48 events. The full Steam wording and original Bold spacing fit. The 26 button prompts keep their input pauses. The three timed windows spend part of the wait drawing text so the script resumes on cue.
+
+The [paired gallery](work/longer-review.html) shows isolated screens and event captures. All 29 close on their Japanese frames with the recorded inputs. Five windows cross the screen edge in the test location in both languages. Check those on their original maps and review the reading time for the timed lines. The playable build and IPS are unchanged. The bank choice belongs to a separate menu experiment.
+
+## 2026-12-23 — All 182 sampled events decoded
+
+The [bank and timed ending](docs/batch.md#bank-and-ending) bring the window sample to 547 of 547 modeled passages. Of those, 443 have a consistent window size and slot. The 40 previous event copies containing 69 automatic replacements outside the pilot remain byte-identical.
+
+The [gallery](work/bank-review.html) shows the bank prompt and both selections. The ending is under a spoiler toggle. Two temporary cartridges use the short answer “Yes.” and an adapted 12-row ending with a live Japanese name. The tests compare six wallet cases and both name lengths with Japanese Rev 1. These wording choices still need review. The playable ROM and IPS are unchanged.
+
+## 2026-12-23 — The arrest and a changing name
+
+[Three more events](docs/batch.md#the-arrest-and-a-changing-name) bring the sample to 180 of 182 events and 541 of 547 passages modeled. The compiler proposes 69 passages in 40 event copies outside the pilot. All 39 previous copies are unchanged. A newly recognized path into `B59` makes one previously held passage ambiguous.
+
+The [gallery](work/extended-review.html) shows the arrest reply and two lines tested separately in shared windows. Mesen checks item storage, protected gear, a four-byte addition and three ways to supply a name. The temporary trials leave the playable ROM and IPS unchanged.
+
+## 2026-12-23 — A deal with the Tornado
+
+The [three scenes](docs/batch.md#the-tornado) account for ten more modeled passages. The decoder now covers 177 of 182 sampled events, with 429 resolved passage sizes. Two replies bring the total outside the pilot to 68 compiled passages in 39 event copies. The 38 earlier copies are unchanged.
+
+The [gallery](work/tornado-review.html) compares the replies in the temporary English cartridge with Japanese. Both languages reach the same supply scene or alternate story branch at the same time. Separate Japanese runs check open and closed cursor resets, a full bag and two capped stacks. One of those stacks exposes a closed-window path in `859`, so the compiler now flags line 61700 for that reason. The playable ROM and IPS remain unchanged.
+
+## 2026-12-22 — Battle and training choices
+
+The [six choice events](docs/batch.md#dialogue-choices) account for 14 sampled passages. The decoder now models 174 of 182 events and resolves 420 passage sizes. All 38 earlier copies with 66 English passages outside the pilot remain byte-identical.
+
+The [gallery](work/menu-review.html) compares every battle and training choice on temporary cartridges. In 26 Mesen sessions we checked all eight English selections against the Japanese originals and followed ten other Japanese paths. The room tests cover menu behavior through selection. Full battles and training sessions remain open. The playable ROM and IPS are unchanged.
+
+## 2026-12-22 — The Eraticator and party equipment
+
+The [item checks](docs/batch.md#items-and-equipment) resolve four events containing 12 sampled passages. The compiler now models 168 of 182 events, resolves 408 passage sizes and proposes 66 English replacements in 38 events outside the pilot. The 37 previous copies remain byte-identical.
+
+The [gallery](work/party-review.html) shows Steam line 82273 in a temporary cartridge. Mesen verifies the same Eraticator reward in Japanese and English, including the early return when the player already has one. Separate runs check the Everfrost Crystal, equipment transfers and storage capacity. The playable ROM and IPS remain unchanged.
+
+## 2026-12-22 — Voices in the dark
+
+The [rescue scene](docs/batch.md#voices-in-the-dark) added five compiled passages across two events, including the first trial in a 7 × 1 window. The [gallery](work/rescue-review.html) compares all five with Japanese. Both routes reach the next event on the original frame. Four more Mesen runs check single-byte, two-byte and empty values for the indirect glyph reader.
+
+The decoder now models 164 of 182 events. It resolves 400 passage sizes and proposes 65 replacements in 37 events outside the pilot. All 35 earlier copies are unchanged. The playable pilot and IPS remain unchanged.
+
+## 2026-12-22 — English after a nested call
+
+The [address-based renderer](docs/batch.md#english-after-a-call) lets the compiler prepare 19 more passages across 12 events. The total outside the pilot is now 60 passages in 35 events. All 23 earlier copies remain byte-identical. The playable ROM and IPS are unchanged.
+
+Eight Mesen sessions compared both Grail paths, a conversation about Robin and the Masquerade speech with two live names. The [gallery](work/return-review.html) includes the full Robin text from video memory because the borrowed room cuts off the lower window in both languages. The other 16 new passages still need runtime checks.
+
+## 2026-12-22 — Expanded Bold and the Masquerade
+
+The [expanded alphabet](docs/batch.md#expanded-bold) covers all 547 sampled passages. The compiler now proposes 41 replacements across 23 events outside the pilot. All 159 aligned company names fit the 128-pixel field at the selected spacing. The [gallery](work/alphabet-review.html) shows the Mesen captures and a searchable menu preview.
+
+The timed Masquerade speech reaches the same wait and return frames as the Japanese version. Four temporary Mesen sessions and the existing castle, linked and branch suites passed. The playable pilot and IPS remain unchanged.
+
+## 2026-12-22 — Inline branches and a higher offer
+
+The [branch decoder](docs/batch.md#inline-branches) now handles all 44 events previously blocked by inline destinations. The sample reaches 161 of 182 events, 383 resolved passage sizes and 28 proposed English replacements in 18 events outside the pilot.
+
+The [gallery](work/branch-review.html) shows the temporary English counteroffer, both Japanese menu selections and the two pronouns printed inside a sentence. The six Mesen checks verify the event transfers and the amounts passed to the next script. Only the trial cartridge adds Bold digits 0 and 2. The four-event playable build and IPS remain unchanged.
+
+## 2026-12-22 — Calls, inherited windows and two English speeches
+
+The [linked event checks](docs/batch.md#linked-events) followed both branches of a nested conversation and a normal handoff through three events. The [gallery](work/linked-review.html) shows the crew’s question and reply on temporary cartridges in Katarina’s room. The English and Japanese scripts returned control on frame 8157. The playable pilot and IPS are unchanged.
+
+The window analysis now models 94 of 182 candidate events and resolves 222 passage sizes. It proposes 25 replacements in 15 events outside the pilot. The renderer still needs a reliable way to recognize text after a return. The game restores the script pointer and leaves the event ID set to the last selected event.
+
+## 2026-12-22 — Window detection and the first compiled batch
+
+The [window analysis](docs/batch.md#using-the-sfc-window-table) resolved 130 passages and generated 13 proposed English replacements in nine events outside the pilot. The [gallery](work/window-review.html) shows the temporary castle trial on Katarina’s and Monika’s routes. All 251 unit tests, ten Japanese observation sessions and two English trial sessions passed. Both versions entered event `841` at frame 3474. The published ROM and IPS hashes are unchanged.
+
+## 2026-12-22 — The complete Sinon conversation
+
+The [playable build](docs/playtest.md) now includes all of event `84A`. The [gallery](work/tavern-end.html) shows the last five pauses, both Julian names and the scroll between windows. The [suite](docs/tavern-end.md) passed 45 paired cases with 334 screen comparisons, six additional core sessions, 36 save sessions and two full selector sweeps. All 242 unit tests passed. The IPS reproduces the tested ROM exactly.
+
+The [batch study](docs/batch.md) checked 547 candidates in 182 events. Outside the four pilot events, 247 fit a hypothetical 9 × 3 window and 265 fit 14 × 4. The actual window and control flow still need verification. The study leaves the playable ROM unchanged.
+
+## 2026-12-22 — A ship from Yarmouth
+
+The [playable pilot](docs/playtest.md) now includes Julian’s news and both pages of Ellen’s first reply. The [gallery](work/ship.html) shows the Steam wording, both name paths and the scroll into Japanese. The two place lookups move six and four frames later to follow English word order. All three pauses retain their original timing. Adding O to Bold brings the number of measurable company names to 58. All 58 fit.
+
+The [ship suite](docs/ship.md) passed 44 paired checks with 319 screen comparisons, six additional core runs, 36 save sessions and two 3,072-ID sweeps. All 232 unit tests passed. The IPS reproduces the tested image byte for byte.
+
+## 2026-12-22 — Thomas asks Sarah for help
+
+The [playable pilot](docs/playtest.md) now covers the shared Sinon tavern dialogue through the kitchen request. We shortened the Steam wording to fit the original 144-pixel rows in Bold. The [screenshots](work/kitchen.html) show Sarah’s default and eight-character names, the scroll, the moving window and the two Japanese continuations. The first pass scrolled twice after a full row. A one-frame skip keeps the question visible and restores the original timing.
+
+The [kitchen suite](docs/kitchen.md) passed 44 paired checks with 319 screen comparisons, six additional core runs, 36 save sessions and two 3,072-ID sweeps. All 224 unit tests passed. The IPS reproduced the tested ROM byte for byte.
+
+## 2026-12-22 — Julian and Thomas in the tavern
+
+The [playable pilot](docs/playtest.md) now includes Julian’s request and Thomas’s answer. The [gallery](work/exchange.html) shows the nickname, default names and both eight-character names. An extra transparent draw scrolled the first line away with a full-length Ellen name. Skipping that draw with a one-frame instruction preserves the text and pause timing. Bold gained B and E. All 57 measurable company names fit their fields.
+
+The [exchange suite](docs/exchange.md) passed 43 paired checks with 304 screen comparisons, six more core sessions, 36 save sessions and two 3,072-ID sweeps. All 217 unit tests passed. Applying the IPS to Japanese Rev 1 reproduced the tested image byte for byte.
+
+## 2026-12-22 — English arrival in Sinon
+
+The [playable pilot](docs/playtest.md) now includes the innkeeper’s greeting and Julian’s weather report from the Steam script. Both fit their original windows with Bold and require the same input as the original. The [comparison](work/arrival.html) also shows the next request, which still uses Japanese. The two new capitals allow 48 of 159 aligned company names to be measured. All 48 fit their fields.
+
+The [arrival suite](docs/arrival.md) passed 41 paired replays, six fresh tavern references, six additional core sessions, 36 save sessions and two 3,072-ID sweeps. All 210 unit tests passed. The verified IPS recreates the tested four-event ROM.
+
+## 2026-12-22 — The full Sinon tavern map
+
+The [event reader](tools/sinon.py) reassembles `84A` from 94 instructions. The 567-byte round trip adds 449 distinct bytes to the Japanese reconstruction. The [map](docs/tavern.md) records the two name paths, three place commands, movement between text fragments and both exits. Steam’s English omits Loanne and Julian’s name in the last two speeches and changes one pause count.
+
+All 203 unit tests passed. The six paired Mesen replays covered every instruction and 148 in-event captures across Japanese Rev 1 and the three-event pilot. The [gallery](work/sinon.html) shows the Japanese screens with English captions. The pilot and IPS are unchanged.
+
+## 2026-12-22 — Monika’s ride
+
+The [three-event build](docs/ride.md) adds event `849` to the integrated selector and relocated Bold font. The 38 glyphs include Y and v. The English window closes at the original frame on every tested route. The [comparison](work/monika-ride.html) shows the Japanese and English captures. The next scene in the tavern is still Japanese.
+
+All 198 unit tests passed. The new suite used the earlier passing Bold run as its reference. It passed 41 paired replays, six additional core sessions, nine saves, 27 restarts and two 3,072-ID CPU sweeps. The six English windows accounted for 468 observed glyph reads. All four emulators matched the reviewed window after color conversion. An independent read of the 12 IPS records reproduced the tested 4 MiB image. The [playtest guide](docs/playtest.md) lists both hashes.
+
+## 2026-12-22 — Bold in the playable pilot
+
+Joey selected D · Bold at its original width for both dialogue and high-resolution menus. The [playable SFC and IPS](docs/playtest.md) use it for all nine opening pages, Sarah’s default name and Katarina’s prompt and choices. The [gallery](work/screenshots.html) opens on this build. The original combined image remains the regression reference for the selector and storage experiments.
+
+The [business width check](docs/business.md#english-spacing) covers 27 of 159 matched names with the current alphabet. All fit the 128-pixel fields. Name entry and business screens still use Japanese. The [high-resolution samples](work/high-res-font.html) were temporary Mesen previews.
+
+The [Bold regression run](docs/regression.md#playable-bold-font) passed 193 unit tests, 304 emulator sessions and 1,871 visual comparisons. The Bold subset covered 39 paired runs, 3,546 glyph reads, three saves and 27 restarts. An independent read of all ten IPS records reproduced the tested SFC from Japanese Rev 1. All 302 gallery images decoded and the 52-image font review passed navigation and zoom checks at 500 and 1,280 pixels.
+
 ## 2026-12-22 — Four dialogue fonts for review
 
 The [interactive comparison](work/font-review.html) shows the current pilot, Round, Book and Bold across 13 scenes. Each uses its own temporary integrated ROM. The 52 embedded images are native Mesen frames. The [review command](docs/regression.md#font-comparison) checks the control flow, name lookups, lettering and choice highlights. The three alternatives widen the narrow letters and punctuation. Thomas’s last line grows from 107 to 112 pixels including the outline, exactly filling its seven blocks. The longest menu line is 120 pixels in the new designs.

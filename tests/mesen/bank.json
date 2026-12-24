@@ -1,0 +1,114 @@
+{
+  "images": {
+    "8A7": "a23a6fc44d97fc270a225bc7f2bf762a9e1c51e4aec5c6c0c7bb6a3b0415b596",
+    "B1B": "58e24df6375e41d4d1d6a6f5a6087432ea17980a9d3ce2759a742a097eebf670"
+  },
+  "cases": {
+    "take0": {
+      "calls": "bff183c8e40be704f1f5b4aa673f5f621670529412981fd7b962af4c9c7dc4f6",
+      "trace": "9a8cb391949872e70542198ba27f34042a285d64ce4a64798328be832da6dae7",
+      "result": {
+        "balance": [
+          10000,
+          61200
+        ],
+        "menu": "538f8401d23b24b39ba98c0b72b482a9e184185cabf2b9d2c95bacd7dd6aceb3",
+        "original": "3e9e884ea8cd16498ffbb9daa9aac9ce11bd57b57bc00702249ded2fb614bd9a",
+        "question": [
+          "a6bd62c033c03c2e70e75d7c4544c6155f0a5fef54cd92d2de9e9e1ee8f64efb",
+          "e50429ef8e267689ddeec554dad07399c62bde3b3e6469d1112e8c065c10f2d3"
+        ]
+      }
+    },
+    "stay1": {
+      "calls": "75eba15691e74daed876149f04da15b0976c081d779d396405ae4caa7895e28b",
+      "trace": "490cce66321057d344b2817fbc319b4db5a6e3d7b2ca1d5cbf97fef1f0ad5e7c",
+      "result": {
+        "balance": [
+          1200,
+          70000
+        ],
+        "menu": "e2895945f0d3d5b545c28ab019ab0c97fc12faeac5533297f52dea40b0a59b39",
+        "original": "2027c39f2f6a643ac548071a74a063490f6fabe0dd6d0e8a9bed74073d46dfab",
+        "question": [
+          "a6bd62c033c03c2e70e75d7c4544c6155f0a5fef54cd92d2de9e9e1ee8f64efb",
+          "e50429ef8e267689ddeec554dad07399c62bde3b3e6469d1112e8c065c10f2d3"
+        ]
+      }
+    },
+    "all0": {
+      "calls": "f7a2c9716e2081f691c4c9eba4a99a4bfd9ebee7987f7e1083597f8c572fc78c",
+      "trace": "5c0cd8b0df10ebc6b97c97c455c447abd323f71defc56158928304b3ca890ecb",
+      "result": {
+        "balance": [
+          4656,
+          0
+        ],
+        "menu": "538f8401d23b24b39ba98c0b72b482a9e184185cabf2b9d2c95bacd7dd6aceb3",
+        "original": "3e9e884ea8cd16498ffbb9daa9aac9ce11bd57b57bc00702249ded2fb614bd9a",
+        "question": [
+          "a6bd62c033c03c2e70e75d7c4544c6155f0a5fef54cd92d2de9e9e1ee8f64efb",
+          "e50429ef8e267689ddeec554dad07399c62bde3b3e6469d1112e8c065c10f2d3"
+        ]
+      }
+    },
+    "edge0": {
+      "calls": "bff183c8e40be704f1f5b4aa673f5f621670529412981fd7b962af4c9c7dc4f6",
+      "trace": "5f717ea56bb18e8242302d8912466493f7797943508ea4f4e7255973617a471b",
+      "result": {
+        "balance": [
+          10000,
+          0
+        ],
+        "menu": "538f8401d23b24b39ba98c0b72b482a9e184185cabf2b9d2c95bacd7dd6aceb3",
+        "original": "3e9e884ea8cd16498ffbb9daa9aac9ce11bd57b57bc00702249ded2fb614bd9a",
+        "question": [
+          "a6bd62c033c03c2e70e75d7c4544c6155f0a5fef54cd92d2de9e9e1ee8f64efb",
+          "e50429ef8e267689ddeec554dad07399c62bde3b3e6469d1112e8c065c10f2d3"
+        ]
+      }
+    },
+    "full0": {
+      "calls": "a16026676d74b418b1a9ab4dd67498942445e67e12f6374cde623a336f8bbc93",
+      "trace": "e2210d76bae4036fe82202c81a3eab0775b2deff8454618893698a17fa0f5b07",
+      "result": {
+        "balance": [
+          10000,
+          12345
+        ]
+      }
+    },
+    "zero0": {
+      "calls": "f7a2c9716e2081f691c4c9eba4a99a4bfd9ebee7987f7e1083597f8c572fc78c",
+      "trace": "02351c9ead9389711f04744e7fc538a2c12a8ba147182897c81903c1ae94873a",
+      "result": {
+        "balance": [
+          0,
+          0
+        ],
+        "menu": "538f8401d23b24b39ba98c0b72b482a9e184185cabf2b9d2c95bacd7dd6aceb3",
+        "original": "3e9e884ea8cd16498ffbb9daa9aac9ce11bd57b57bc00702249ded2fb614bd9a",
+        "question": [
+          "a6bd62c033c03c2e70e75d7c4544c6155f0a5fef54cd92d2de9e9e1ee8f64efb",
+          "e50429ef8e267689ddeec554dad07399c62bde3b3e6469d1112e8c065c10f2d3"
+        ]
+      }
+    },
+    "verse": {
+      "calls": "9969dbd0775053248152cf22af2dcdcd2f09ee4b0c68c26a20d85d111b9b2f32",
+      "trace": "8f9f98ea12e1e2a3714e3a30881766c74c89cff0b00713dd84d3e935cafdbfc7",
+      "result": {
+        "jp-verse": "344d3747ac31b0a4494ee63a8e588a980b5dab8b16636a538494cadbc51622c7",
+        "en-verse": "107cb848081118c1497aabd334f380bc461af817ca2f043d5e5c4bcdd1026de1"
+      }
+    },
+    "long": {
+      "calls": "34a163102ff329f3914ca27ba8777ef447c0efa998601d22fcdd4fece19377f2",
+      "trace": "310340d516047640820d5de6358012e87c0c5c4119d701e6564a494554177a34",
+      "result": {
+        "jp-long": "c44c14ce1b70d8b4b635271d13b9684cf3ba81d0cdc9c39744b862f358168ec1",
+        "en-long": "08bcc197da3dae94227cfbe921e0116c87f0372b962f777fb5ca304a20c2c2fe"
+      }
+    }
+  }
+}

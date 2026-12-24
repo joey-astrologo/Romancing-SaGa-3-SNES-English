@@ -24,7 +24,26 @@ def runs(rom, excluded=(), minimum=128):
     return sorted(spans,key=lambda span:(span[0]-span[1],span[0]))
 
 
+# Although entirely FF in Rev 1, this run is read during the 4C0 room
+# replay. Altering it puts stray pixels behind the dialogue window.
+ROOM_4C0 = (0x3CF279,0x3CF400)
+# Startup reads the first range and a slice of the second span
+# during scene setup. Keep both prior mask allocations clear in Vale.
+STARTUP = ((0x0666C0,0x0668EF),(0x3DF060,0x3DF7FE))
+
+
 def reserved(db, rom, trial):
+    yield ROOM_4C0
+    if "ridge_parent" in trial:
+        yield from STARTUP
+    if "vale_menu_parent" in trial:
+        # Keep graphics out of the live script pools and the unused directory
+        # slots. A run of FF can continue across either kind of boundary.
+        from . import multibank
+        yield multibank.TABLE,multibank.CODE
+        for start,size in trial["script_gaps"]:
+            a = int(start,16)
+            yield a,a+size
     for base,bank in zip(sfc.BANKS,relocation.banks(rom).values()):
         yield base,bank["end"]  # cumulative pointer table and original scripts
     for table in ("slots","descriptions"):

@@ -1,0 +1,47 @@
+{
+  "japanese": {
+    "screens": [
+      "256x128 1575f55ccbd2099956bd1a79ca1f54281df6686c348857832aaa875cf45bd2b5",
+      "256x128 9b9b19338a703087570c56108e05fbf432ccc4f42fc1f338c29b1d423e0de016"
+    ],
+    "tiles": [
+      "fc1e495cfe17582aebf7f12e1e5f334e0fce55093d6ebc39d613daada729031c",
+      "5d2263bcbd775f637131eb9e032f672dfa5a4f6ef9ab5d50282b99baf3f78786"
+    ],
+    "trace": "c58b92f0a2cf788a25532f6e0ed676b7c8ec94f098d29551fd9badd636a56cad",
+    "calls": "ee97e77d4b449259cbfe5706f69d316c5641119e89cd595cfb8081c1e42ba493"
+  },
+  "english": {
+    "screens": [
+      "256x128 df3fbe62ac7d50a61846446af488c538c30513c9d78779edfb73b39437ef7ec3",
+      "256x128 ba24c525030d8c08cfda7991278529047579e05ffc5efcf9c236e6d2a87670e0"
+    ],
+    "tiles": [
+      "cf72898366f909d4804253fd4f7c6f7af1ff4f8680c78439482b1b62f3fa7196",
+      "f339d9cdf65d97bdc1a91ecff5915ca0bd04a62a14137560eae4fecca3e20ed7"
+    ],
+    "trace": "cbcb65540ce8144f6604568321d47a423f79d839293c75449e289299f7fe112c",
+    "calls": "aecff162b238fe7f706341ad69398232d01baa8f6df876b1a68dc7cca60c0156"
+  },
+  "direct": {
+    "screens": [
+      "256x128 4fab960fdf1f1660dd017f6a2bf4f5b1ae5a5ee350de64aea39958c58f21cc76"
+    ],
+    "tiles": [
+      "1a4d67ebec7caf46ce322d2021c3c0ed451eea92c907dad665bde85a364c50f2"
+    ],
+    "trace": "507301a974e7192b7bc137c9e3006f6053c6b420abaa0bb7602d492b8b8ca4bc",
+    "calls": "877fdf9558eb125207b81a89c4df58c1a1e9bc59757b84e0a90fd978b4d5ba5b"
+  },
+  "redirect": {
+    "screens": [
+      "256x128 593eb816ba7918f9e68dacf07a847073cd7d87a8008accd13502418da29816ef"
+    ],
+    "tiles": [
+      "9af9b72a44f83c42c0b419a2903f6a424f59569ca4aacb275bc583c0090318e6"
+    ],
+    "trace": "4eace50689badae40a94ea64d32878280e8c2dacd413fa066381d8fc6f03d201",
+    "calls": "085e5404728d871c87e4c89cc1c1c9be48e3c7a83ae8a65ad231fef284b57f79"
+  },
+  "image": "bc67560d3bdb723d8c0f996c02185182dbab2ee8abf94d3dd2c93b3419a62d0a"
+}

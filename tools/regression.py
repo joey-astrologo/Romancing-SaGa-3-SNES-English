@@ -14,7 +14,7 @@ import tempfile
 
 from .build import HASHES, ROOT, ROMS, WORK
 from .remaster import check
-from . import ability, battle, business, cartridge, combined, core_opening, core_room, dialogue, finale, font, name_window, opening, opening_english, opening_fit, opening_relocation, relocation, room, savegame, selector_probe, sfc, storm, tavern, upper
+from . import ability, battle, business, cartridge, combined, core_opening, core_room, dialogue, finale, font, name_window, opening, opening_english, opening_fit, opening_relocation, relocation, room, savegame, selector_probe, sfc, sinon, storm, tavern, upper
 
 TEST = ROOT / "tests" / "mesen"
 POWER = TEST / "power-on.mss"
@@ -76,13 +76,19 @@ def screenshot(path, box=None):
             mask = bytes(palette.get(pixel, 0) for pixel in im.getdata())
             check(1 in mask and 2 in mask, "Missing battle menu")
             return f"{im.width}x{im.height} " + sha(mask)
-        if path.stem in ("request", "answer", "follow"):
+        if path.stem in ("request", "answer", "follow") or path.parent.name == "sinon":
             check(im.size == (256, 224), "Unexpected tavern resolution")
             # Opaque type and speech bubble outlines (including both speaker tails).
             # Flames, actors and scenery remain visible behind the translucent fill.
             palette = {(255,255,255): 1, (255,255,181): 2}
             mask = bytes(palette.get(pixel, 0) for pixel in im.getdata())
             check(1 in mask and 2 in mask, "Missing tavern text or window")
+            if path.stem == "1A63":
+                # The kitchen window follows Thomas. Check its horizontal
+                # range before aligning the complete mask to its left edge.
+                left = min(i%256 for i,v in enumerate(mask) if v)
+                check(81 <= left <= 85, f"Unexpected kitchen window position {left}")
+                mask = mask[left:] + bytes(left)
             return "256x224 " + sha(mask)
         if path.stem in business.SHOTS.values():
             business.mask(im, path.stem)
@@ -124,6 +130,58 @@ def compare(actual, expected):
     check(expected and not changed, f"Review missing, extra or changed screens {changed}")
 
 
+def verify_sinon(folder, rom, scenario, scene=None, keep=False, custom_sarah=False, custom_julian=False):
+    hero = scenario.removeprefix("tavern-")
+    with closing(sqlite3.connect((WORK/"rs3.sqlite").as_uri()+"?mode=ro", uri=True)) as db:
+        _, layout = sinon.reassemble(db,rom)
+    rows = (folder/"steps.tsv").read_text().splitlines()
+    shots = sinon.verify_trace(rows,rom,layout,hero,scene,keep,custom_sarah,custom_julian)
+    check(set(shots) == {p.stem for p in folder.glob("*.png")}, "Wrong Sinon screens")
+    pins = json.loads((TEST/"sinon.json").read_text())
+    expected = dict(pins["common"])
+    expected.update(pins.get(hero+"-default" if keep else hero,{}))
+    if scene:
+        extra = b""
+        if hasattr(scene,"end_delta"):
+            scene.verify_windows(folder,shots,rom,hero,keep)
+            extra = (scene.extra_indices(hero,keep,custom_julian) if hasattr(scene,"closing_indices")
+                     else scene.extra_indices(hero,keep))
+            variant = hero if hero in ("thomas","ellen") else "common"
+            if keep:
+                variant = "thomas-default" if hero=="thomas" else "common"
+            expected.update(json.loads((TEST/"exchange.json").read_text())[variant])
+        if custom_sarah or hasattr(scene,"kitchen_indices"):
+            kitchen_pins = json.loads((TEST/"kitchen.json").read_text())
+            if hasattr(scene,"kitchen_indices"):
+                expected.update(kitchen_pins["common"])
+                if custom_sarah:
+                    expected.update(kitchen_pins["custom"])
+                scene.verify_kitchen(folder,shots,rom,custom_sarah)
+            else:
+                expected.update(kitchen_pins["previous-custom"])
+        if hasattr(scene,"ship_indices"):
+            scene.verify_ship(folder,shots,rom,hero,keep)
+            pins = json.loads((TEST/"ship.json").read_text())
+            expected.update(pins["common"])
+            if hero=="ellen" and not keep:
+                expected.update(pins["custom"])
+        if hasattr(scene,"closing_indices") or custom_julian:
+            pins = json.loads((TEST/"ending.json").read_text())
+            if hasattr(scene,"closing_indices"):
+                expected.update(pins["common"])
+                if custom_julian:
+                    expected.update(pins["custom"])
+            else:
+                expected.update(pins["previous-custom"])
+        scene.verify_render(folder,shots,extra)
+        expected.update(json.loads((TEST/"arrival.json").read_text()))
+    if hero in ("sarah","thomas"):
+        expected = {k:v for k,v in expected.items() if k <= "1A63"}
+    actual = {name:screenshot(folder/(name+".png")) for name in shots}
+    (folder/"observed.json").write_text(json.dumps(actual,indent=2)+"\n")
+    compare(actual,expected)
+
+
 def verify_db(rom):
     with closing(sqlite3.connect((WORK / "rs3.sqlite").as_uri()+"?mode=ro", uri=True)) as db:
         ability.verify_db(db)
@@ -140,7 +198,8 @@ def verify_db(rom):
         return image, layout, room_layout
 
 
-def verify_trace(rows, route, last, rom, screens, scenario="", room_layout=None, english=False):
+def verify_trace(rows, route, last, rom, screens, scenario="", room_layout=None, english=False, exchange=False,
+                 *, relocated=()):
     check(rows and rows[0] == (0, "sram", "8192"), "SRAM not verified before boot")
     check(rows[-1] == (last, "done", str(route)), "Replay stopped early")
     check(all(x[0] <= y[0] for x, y in zip(rows, rows[1:])), "Reversed timestamps")
@@ -160,6 +219,9 @@ def verify_trace(rows, route, last, rom, screens, scenario="", room_layout=None,
         allowed.add("sprites")
     check(all(k in allowed for _, k, _ in rows), "Bad trace")
     bounds = {event: (start, end) for event, _, start, end in sfc.event_ranges(rom)}
+    for event,start,end in relocated:
+        check(event in bounds and 0<=start<end<=len(rom),"Invalid relocated event")
+        bounds[event] = (start,end)
     if english:
         check(scenario in relocation.CASES, "Unexpected English scenario")
         last_pos, last_size, _ = room_layout[-1]
@@ -173,6 +235,9 @@ def verify_trace(rows, route, last, rom, screens, scenario="", room_layout=None,
             events.append(event)
     if scenario == "tomahawk":
         ability.verify(rows, events, rom)
+        return
+    if exchange:
+        tavern.verify(scenario,rows,rom,controls_only=True)
         return
     if scenario:
         dialogue.verify(scenario, rows, events, rom, room_layout)
@@ -231,7 +296,7 @@ def launch_core(folder, rom, emulator, seed, scenario):
 
 
 def run_case(root, rom, emulator, label, seed, route, layout, room_layout, preview=None, english_lines=None, fit=None,
-             opening_pair=False, page=None, storage=None):
+             opening_pair=False, page=None, storage=None, ride=False, arrival_scene=None, keep_name=False, custom_sarah=False, custom_julian=False, windows=False, window_trial=None):
     folder = root / f"{emulator}-{label}"
     folder.mkdir()
     options = combined.VARIANTS.get(label.partition("-")[0])
@@ -296,6 +361,15 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
         last += storm.delay(storm_name)
         if named and route in opening.PARTY:
             last += 60
+    if custom_julian:
+        check(scenario=="tavern-julian" and complete and not keep_name,"Unexpected Julian route")
+        last += 360
+    if custom_sarah:
+        check(scenario=="tavern-sarah" and complete and not keep_name,"Unexpected Sarah route")
+        last += 360
+    if keep_name:
+        check(scenario in ("tavern-thomas","tavern-ellen") and complete,"Unexpected default-name route")
+        last -= 360
     if technique:
         last = ability.LAST
     if core:
@@ -314,6 +388,46 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
                        RS_ENGLISH="1" if english else "0",
                        RS_FONT=str(TEST/"font.lua"), RS_PREVIEW="1" if preview else "0",
                        RS_ABILITY="1" if technique else "0", RS_MOVED="1" if moved else "0")
+            env.pop("RS_WINDOWS",None)
+            if windows:
+                (folder/"window").mkdir()
+                env["RS_WINDOWS"] = str(TEST/"windows.lua")
+            env.pop("RS_CUSTOM_JULIAN",None)
+            if custom_julian:
+                env["RS_CUSTOM_JULIAN"]="1"
+            env.pop("RS_ENDING",None)
+            env.pop("RS_CUSTOM_SARAH",None)
+            if custom_sarah:
+                env["RS_CUSTOM_SARAH"]="1"
+            env.pop("RS_SHIP",None)
+            env.pop("RS_KITCHEN",None)
+            if hasattr(arrival_scene,"kitchen_indices"):
+                from . import kitchen
+                env["RS_KITCHEN"]=str(arrival_scene.at(kitchen.WAIT)-kitchen.WAIT)
+                if hasattr(arrival_scene,"ship_indices"):
+                    from . import ship
+                    env["RS_SHIP"]=str(arrival_scene.at(ship.END)-ship.END)
+                    if hasattr(arrival_scene,"closing_indices"):
+                        env["RS_ENDING"]=str(arrival_scene.tail_delta)
+            env.pop("RS_KEEP_NAME", None)
+            if keep_name:
+                env["RS_KEEP_NAME"] = "1"
+            env.pop("RS_EXCHANGE", None)
+            if hasattr(arrival_scene,"end_delta"):
+                env["RS_EXCHANGE"] = str(arrival_scene.end_delta)
+            env.pop("RS_ARRIVAL", None)
+            if arrival_scene:
+                env["RS_ARRIVAL"] = str(arrival_scene.delta)
+            env.pop("RS_SINON", None)
+            if scenario in tavern.CASES:
+                (folder/"sinon").mkdir()
+                if hasattr(arrival_scene,"end_delta"):
+                    (folder/"sinon/motion").mkdir()
+                env["RS_SINON"] = str(TEST/"sinon.lua")
+            env.pop("RS_RIDE", None)
+            if ride:
+                (folder/"ride").mkdir()
+                env["RS_RIDE"] = str(TEST/"ride.lua")
             env["RS_FINALE"] = "1" if complete else "0"
             env["RS_DIRECTORY"] = "1" if shared and options["directory"] else "0"
             env["RS_COMBINED"] = "1" if shared else "0"
@@ -349,7 +463,7 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
                 result = subprocess.run(cmd, env=env, cwd=private, stdout=output,
                                         stderr=subprocess.STDOUT, timeout=300 if technique else 180)
             check(result.returncode == 0, f"Exit {result.returncode}, see {folder}/run.log")
-            expected_hash = sha(rom) if (moved or english or shifted) else HASHES[version]
+            expected_hash = sha(rom) if (window_trial or moved or english or shifted or (ride and shared)) else HASHES[version]
             check(sha(target.read_bytes()) == expected_hash, "Test ROM changed")
         names = SCREENS + (("scene", *DIALOGUE) if route == 0 else ())
         if paired and route == 2:
@@ -361,10 +475,19 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
         elif scenario:
             names = dialogue.CASES[scenario][2]
         rows = read_trace(folder)
+        if window_trial:
+            check(windows and window_trial["event"]=="840" and window_trial["sha256"]==sha(rom),
+                  "Unexpected window trial")
+            from .window_check import original_trace
+            rows = original_trace(rows,window_trial)
+        if scenario in tavern.CASES:
+            verify_sinon(folder/"sinon",rom,scenario,arrival_scene,keep_name,custom_sarah,custom_julian)
+            if arrival_scene:
+                rows = arrival_scene.original_trace(rows)
         if storm_name:
             if named:
                 trial = finale if complete else upper if upper_case else name_window
-                render = trial.verify_render(folder,page,route,rows,rom,scenario=="renamed")
+                render = trial.verify_render(folder,page,route,rows,rom,scenario=="renamed" or custom_sarah)
                 if complete and storm_name in core_opening.ROUTES:
                     render["first/clouds"] = core_room.fingerprints(folder/"first","mesen",("clouds",))["clouds"]
             else:
@@ -392,6 +515,10 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
             rows = relocation.original_trace(rows)
         elif scenario in ("wait","prepare"):
             font.verify(folder, rom, int(scenario=="prepare"), preview)
+        if ride and shared and scenario == "tavern-monika":
+            from .ride import original_trace
+            check(route == 6 and not first, "Wrong Monika replay")
+            rows = original_trace(rows, monika=True)
         if trade:
             names = tuple(business.SHOTS.values())
             business.verify(rows, rom, version)
@@ -400,7 +527,7 @@ def run_case(root, rom, emulator, label, seed, route, layout, room_layout, previ
             # with the verified first-line session after both jobs finish.
             opening.verify_steps(rows, rom, layout, route, scenario == "renamed", last == 960)
             verify_trace([row for row in rows if row[1] != "step"], route, last, rom, names,
-                         label if technique else scenario, room_layout, english)
+                         label if technique else scenario, room_layout, english,hasattr(arrival_scene,"end_delta"))
     check({p.stem for p in folder.glob("*.png")} == set(names), "Capture inventory changed")
     actual = {}
     if fight:
@@ -437,6 +564,7 @@ def main():
     ap.add_argument("--font", action="store_true", help="include --dialogue and two isolated English tile previews")
     ap.add_argument("--layout", action="store_true", help="measure and preview the seven opening windows, includes --dialogue")
     ap.add_argument("--combined", action="store_true", help="compare one cartridge with both --finale and --english, including selected core and save tests")
+    ap.add_argument("--bold", action="store_true", help="compare the playable Bold font with the original combined cartridge")
     ap.add_argument("--integrated", action="store_true", help="run the table selector and relocated font together against --combined")
     ap.add_argument("--directory", action="store_true", help="test the table-driven event selector against --combined")
     ap.add_argument("--storage", action="store_true", help="test the relocated font against --combined")
@@ -453,7 +581,7 @@ def main():
     ap.add_argument("--saves", action="store_true", help="include --english --cores and test real saves and fresh restarts")
     ap.add_argument("--jobs", type=int, default=2)
     args = ap.parse_args()
-    if args.storage or args.directory or args.integrated:
+    if args.bold or args.storage or args.directory or args.integrated:
         args.combined = True
     if args.combined:
         args.finale = args.english = True
@@ -646,17 +774,30 @@ def main():
             cases.append(("mesen","finale-"+name,seeds["FF"],route))
 
     if args.combined:
-        shared_rom, shared_layout, shared_pages, report["combined"] = combined.build(
-            rom, layout, study, room_layout, preview)
+        combined_build = combined.build(rom, layout, study, room_layout, preview)
+        shared_rom, shared_layout, shared_pages, report["combined"] = combined_build
         cases.extend([(core,"combined-"+label,seed,route) for core,label,seed,route in cases
                       if label.startswith(("english-","finale-"))])
         trials = {}
         for name, options in combined.VARIANTS.items():
             if name == "combined" or not getattr(args, name):
                 continue
-            trials[name], records, pages, report[name] = combined.build(
-                rom, layout, study, room_layout, preview, **options)
-            check(records == shared_layout and pages == shared_pages, f"{name} trial changed scripts")
+            trial_build = combined.build(rom, layout, study, room_layout, preview, **options)
+            trials[name], records, pages, report[name] = trial_build
+            if name == "bold":
+                bold = trial_build
+                bold_lines = combined.menu_lines(preview, options["face"])
+                pins = json.loads((TEST/"bold.json").read_text())
+                for route in core_room.ROUTES:
+                    refs["bold-english-"+route] = {**refs["english-"+route], **pins[route]}
+                for route, hero in storm.CASES.items():
+                    if hero in opening.PARTY:
+                        refs["bold-finale-"+route] = {**refs["finale-"+route], **pins["pages"],
+                                                      **pins.get(storm.reference(route), {})}
+                bold_core_refs = {route: {**core_refs[route], **changes}
+                                  for route,changes in pins["cores"].items() if route in core_refs}
+            else:
+                check(records == shared_layout and pages == shared_pages, f"{name} trial changed scripts")
             cases.extend([(core,name+"-"+label,seed,route) for core,label,seed,route in cases
                           if label.startswith(("english-","finale-"))])
 
@@ -708,10 +849,14 @@ def main():
                 watch = "trial" if options["storage"] else "base"
             english = label.startswith("english-")
             records = (shared_layout if shared else english_layout) if english else room_layout
+            playable = case[1].startswith("bold-")
+            if playable and english:
+                records = bold[1]
             future = pool.submit(run_case, root, image_for(case[1]), *case, layout, records,
                                  preview if label.startswith("font-") else None,
-                                 preview if english else None, fits.get(label), label in paired_labels,
-                                 (shared_pages if shared else final_pages) if label.startswith("finale-") else
+                                 (bold_lines if playable else preview) if english else None,
+                                 fits.get(label), label in paired_labels,
+                                 (bold[2] if playable else shared_pages if shared else final_pages) if label.startswith("finale-") else
                                  upper_pages if label.startswith("upper-") else
                                  named_pages if label.startswith("named-") else
                                  storm_pages if label.startswith("storm-") else
@@ -768,7 +913,8 @@ def main():
                     item.update(core=worker["core"], version=worker["version"], frames=worker["frames"],
                                 state_checks=len(worker["state"]))
                     if worker["route"]:
-                        compare(actual, core_refs[worker["route"]])
+                        expected = bold_core_refs if shared and variant == "bold" else core_refs
+                        compare(actual, expected[worker["route"]])
                         item["comparisons"] = len(actual)
                         print(f"PASS {key} ({len(actual)} full frames matched Mesen references)", flush=True)
                         continue
@@ -780,6 +926,8 @@ def main():
                 else:
                     if label in refs:
                         ref = label
+                    if shared and variant == "bold" and "bold-"+label in refs:
+                        ref = "bold-"+label
                     if label.startswith("moved-"):
                         ref = label.removeprefix("moved-")
                     compare(actual, refs[ref])
@@ -928,7 +1076,8 @@ def main():
             report["combined"]["pairs"] = pairs
             print(f"Combined cartridge matched {len(pairs)} separate replays")
             for name in trials:
-                pairs = combined.verify_pairs(root, report, read_trace, LIBRETRO if args.cores else (), seeds, name)
+                pairs = combined.verify_pairs(root, report, read_trace, LIBRETRO if args.cores else (), seeds, name,
+                                              fonts=(combined_build, bold) if name == "bold" else None)
                 report[name]["pairs"] = pairs
                 print(f"{name} matched {len(pairs)} combined replays")
         except ValueError as exc:

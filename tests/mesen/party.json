@@ -1,0 +1,43 @@
+{
+  "image": "87ab2de8a326815f43d17d3d691bc7606a32ce1bc6e7c1f2345b73d57ee1ca3b",
+  "jp-reward": {
+    "calls": "78ae0155544113202311b9146e1a1a7f5e7f948b5471e950fec2cf9e55175bd5",
+    "trace": "810c0ef334afacae5b5e140481a9aceac4e0b104204a2b852ab93fa50f7d0ad2",
+    "screens": "608e1b1e59f21382122d04914925ed982bf4bbcac6f7f3e24da3491ec6aabfab",
+    "tiles": "122c23ad07c5710dfa05e24105a4e57ded4e147f05c128d79eb89c2654c05508"
+  },
+  "en-reward": {
+    "calls": "256e2276f541d60b39d0f0395c8aaa733731992b569eebdd458d02e35773ff08",
+    "trace": "5a73e2a2488d7fc941ca3067a9fed06a6806a2b7f1bc2e553d5be97c5ee868b1",
+    "screens": "7e8326264a190cf29b1f334ce7a8ac5d2d56c0a6279b7b5a3407b364d9c88030",
+    "tiles": "feb4197854266e15c0bad9f8aec3126caa9b7af1a6b5f54583b794c1afd3f877"
+  },
+  "jp-owned": {
+    "calls": "789e8020d10dafa9ad2451944b8ce9e219426214b061a8e05aba4e398dde3cdc",
+    "trace": "38e23f9b655fcd69b84b3e262e113bc57b106de5e1dd2c3bdf72cceff6ddd144"
+  },
+  "en-owned": {
+    "calls": "0ca99e31d7e15f979a6301fdf6dd7e2b77a04cd207c583332e258415f5e130c1",
+    "trace": "5ce047808486f0eb5617623c2a8c2b9cdb37d9904175867dc1fd01c6866d4c9a"
+  },
+  "jp-crystal": {
+    "calls": "e5a0c6e2d2c02ccf90cf1278ee530a1974e03a7480fb3ce038a0cc48325e5f0c",
+    "trace": "ed70fc1080cb24b54c6558df1bbe41c0f6c9800b31d95dcd2dc2870eda4a4de8"
+  },
+  "jp-empty": {
+    "calls": "7cecc9778773aaa66a4e2a161e5d41bb6ef249d5c45e6e27c9171d7dfe1f72d0",
+    "trace": "902bb8d04ff873921a772e67f3d95b48f29ba222d022f4f4aa8fc96fa2fa22cb"
+  },
+  "jp-transfer": {
+    "calls": "d7653bf0a876e7ae662422467bf72119a4aea074b920c87ce1092f56b80b8ceb",
+    "trace": "06aa8495508f49282682506df3217ec10e149eb6d0c634765ba41e525e949415"
+  },
+  "jp-full": {
+    "calls": "d7653bf0a876e7ae662422467bf72119a4aea074b920c87ce1092f56b80b8ceb",
+    "trace": "fdf4a2d94cab4f882452ad75cf7f5fec68deba88ccb43cf88ff46c16ef5b31bc"
+  },
+  "jp-absent": {
+    "calls": "96d757acee443b75bc5b431b3d38865251a68a4ebe9121bb9d4344b74380b4c9",
+    "trace": "54146d24f2f877866a91505507ddc696403cf2bcfdc5bc02b8a2440fb2089266"
+  }
+}

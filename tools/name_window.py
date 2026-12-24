@@ -11,15 +11,15 @@ TOKEN = b"\x4A\x02"
 GROWTH = 100
 
 
-def default_masks(text, glyphs=None):
-    """Two 16x16 blocks, each in left/right column order for the stock blitter."""
+def default_masks(text, glyphs=None, blocks=2):
+    """Precomposed 16x16 blocks, each in left/right column order for the stock blitter."""
     pixels, width = latin.compose(text, latin.OPENING if glyphs is None else glyphs)
-    check(16 < width <= 32, "Default name must fit two draws")
-    data = bytearray(font.tiles(pixels, 2))
+    check(16 < width <= 16*blocks, "Default name must fit its draws")
+    data = bytearray(font.tiles(pixels, blocks, limit=14))
     # The game applies the checkerboard background during transfer.
     for i in range(1,len(data),2):
         data[i] &= data[i-1]
-    return b"".join(data[16*i:16*i+16] for i in (0,4,1,5,2,6,3,7))
+    return b"".join(data[16*i:16*i+16] for col in range(2*blocks) for i in (col,col+2*blocks))
 
 
 def program(rom, layout, study):
@@ -62,16 +62,17 @@ def cartridge_image(rom, study, script, pages, glyphs, upper_spans=(), final_spa
     return image, pages, report
 
 
-def add_renderer(rom, edits, study, pages, glyphs, upper_spans, final_spans, combined=False, storage=False):
+def add_renderer(rom, edits, study, pages, glyphs, upper_spans, final_spans, combined=False, storage=False, ride=False, arrival_span=None, resumes=None):
     left,right = pages[-2:]
-    masks = default_masks(study["default"])
+    # Early single-scene tests store Sarah separately from a smaller alphabet.
+    masks = default_masks(study["default"], glyphs if combined else None)
     pool = relocation.banks(rom)["3A"]
     check(cartridge.LETTERS+len(masks) <= pool["end"]+pool["ff_bytes"], "Name masks outside bank")
     edits.append((cartridge.LETTERS,masks))
     routine, widths, letters = cartridge.renderer(
         rom, edits, glyphs, (first.FIRST&65535,first.PAUSE&65535),
         (storm.START&65535,(storm.START+storm.SIZE+storm.GROWTH-1)&65535),
-        (left.start&65535,(right.start+2)&65535,(left.start+SIZE+GROWTH-1)&65535), upper_spans, final_spans, combined, storage)
+        (left.start&65535,(right.start+2)&65535,(left.start+SIZE+GROWTH-1)&65535), upper_spans, final_spans, combined, storage, ride, arrival_span, resumes)
     return dict(glyphs=len(widths), mask_bytes=len(letters), name_bytes=len(masks), renderer_bytes=len(routine))
 
 

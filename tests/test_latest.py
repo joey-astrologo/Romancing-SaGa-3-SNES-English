@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools import cartridge, combined, latest, regression as r, savegame
+from tools import cartridge, combined, latest, lettering, name_window, regression as r, savegame
 
 
 class Latest(unittest.TestCase):
@@ -16,6 +16,30 @@ class Latest(unittest.TestCase):
         with closing(sqlite3.connect((r.WORK/"rs3.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
             cls.args = rom, layout, r.opening_fit.measure(db,rom,layout), room, r.font.english(db)
         cls.image,_,_,cls.report = combined.build(*cls.args)
+
+    def test_two_scene_bold_matches_review_and_patch(self):
+        options = combined.VARIANTS["bold"]
+        self.assertIs(options["face"], lettering.BOLD)
+        image, records, pages, report = combined.build(*self.args, **options)
+        self.assertEqual(r.sha(image), "e1737cf22a5f2d44d3f2c689c6720b95606941dc25ef4a6023e28ccd4de0a7c5")
+        self.assertEqual(report["events"], self.report["events"])
+        self.assertEqual(image[cartridge.LETTERS:cartridge.FINAL_WIDTHS],
+                         name_window.default_masks("Sarah", lettering.BOLD))
+        reviewed = combined.build(*self.args, **combined.VARIANTS["integrated"], face=lettering.BOLD)
+        self.assertEqual(r.sha(reviewed[0]), "adf705af8c62a6a034b43d9fb75abc7fa77a6f76b291b172ff3ab42e7ea80e5d")
+        self.assertEqual((records, pages), reviewed[1:3])
+        self.assertEqual(image[0x3CE400:0x3CED00], reviewed[0][0x2DD000:0x2DD900])
+        data = latest.ips(image, report["spans"])
+        self.assertEqual(r.sha(data), "a5da15a7c45c882f1a0c1aabe576fdec1ef497cd7d30ad28111b6b39cfc1bf6d")
+        self.assertEqual(latest.apply(self.args[0], data), image)
+
+    def test_bold_cannot_clip_or_drop_letters(self):
+        missing = lettering.BOLD.copy()
+        del missing["S"]
+        with self.assertRaisesRegex(ValueError, "Incomplete alphabet"):
+            combined.build(*self.args, face=missing)
+        with self.assertRaisesRegex(ValueError, "overflow"):
+            combined.build(*self.args, face=dict(lettering.BOLD, l=(1, "ff"*10)))
 
     def test_patch_and_save_survive_refresh(self):
         with tempfile.TemporaryDirectory() as tmp:

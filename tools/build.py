@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import remaster as pc
-from . import feasibility, opening, relocation, room, sfc, tavern
+from . import feasibility, opening, relocation, room, sfc, sinon, tavern
 
 ROOT = Path(__file__).resolve().parents[1]
 ROMS = ROOT / "roms"
@@ -203,7 +203,8 @@ def analyze(db, rom, assets, tables, blocks):
     feasibility.flag_overlaps(db)
     pc.check(db.execute("SELECT count(*) FROM event_matches").fetchone()[0] ==
              db.execute("SELECT count(*) FROM candidates").fetchone()[0], "Unbounded candidate")
-    spans = [*tavern.save(db, mapping, display), opening.save(db, rom, mapping), room.save(db, rom, mapping)]
+    spans = [*tavern.save(db, mapping, display), opening.save(db, rom, mapping), room.save(db, rom, mapping),
+             sinon.save(db, rom, mapping)]
     return sfc.rebuild(rom, recs, mapping, matches, spans)
 
 

@@ -1,4 +1,4 @@
-"""Export the local two-scene pilot and its headerless Japanese Rev 1 patch."""
+"""Export the local four-event pilot and its headerless Japanese Rev 1 patch."""
 from contextlib import closing
 import hashlib
 import os
@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 
-from . import combined, font, opening_fit, sfc
+from . import arrival, combined, exchange, font, kitchen, lettering, opening_fit, ride, sfc, ship, tavern_end
 from .build import ROOT, WORK
 from .remaster import check
 
@@ -46,15 +46,17 @@ def apply(source, patch):
     return bytes(result)
 
 
-def export(source, image, report, dest=DEST):
+def export(source, image, report, dest=DEST, *, rom_name=ROM, patch_name=PATCH):
     check(hashlib.sha256(source).hexdigest() == sfc.SHA256, "Expected Japanese Rev 1")
     check(hashlib.sha256(image).hexdigest() == report["sha256"], "Wrong combined image")
+    check(rom_name==Path(rom_name).name and rom_name.endswith(".sfc") and
+          patch_name==Path(patch_name).name and patch_name.endswith(".ips"), "Expected ROM and IPS filenames")
     patch = ips(image, report["spans"])
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     # Only refresh generated files. Keep saves, states and user notes intact.
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
-        rom_path, ips_path = Path(tmp)/ROM, Path(tmp)/PATCH
+        rom_path, ips_path = Path(tmp)/rom_name, Path(tmp)/patch_name
         rom_path.write_bytes(image)
         ips_path.write_bytes(patch)
         check(apply(source, ips_path.read_bytes()) == rom_path.read_bytes() == image,
@@ -63,13 +65,29 @@ def export(source, image, report, dest=DEST):
             os.replace(path, dest/path.name)
 
 
-def build_latest():
+def pilot():
+    """Rebuild the current pilot in memory without exporting it."""
     from . import regression
     rom, layout, room_layout = regression.verify_db(regression.rom_bytes())
     with closing(sqlite3.connect((WORK/"rs3.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
         study = opening_fit.measure(db,rom,layout)
         lines = font.english(db)
-    image, _, _, report = combined.build(rom, layout, study, room_layout, lines)
+        ride_lines = ride.english(db)
+        arrival_lines = arrival.english(db)
+        exchange_lines = exchange.english(db)
+        kitchen_lines = kitchen.english(db)
+        ship_lines = ship.english(db)
+        ending_lines = tavern_end.english(db)
+    trial = combined.build(rom, layout, study, room_layout, lines, face=lettering.BOLD,
+                           ride_lines=ride_lines, arrival_lines=arrival_lines,
+                           exchange_lines=exchange_lines, kitchen_lines=kitchen_lines,
+                           ship_lines=ship_lines, ending_lines=ending_lines,
+                           **combined.VARIANTS["integrated"])
+    return rom, trial
+
+
+def build_latest():
+    rom, (image, _, _, report) = pilot()
     export(rom, image, report)
     print(DEST/ROM, report["sha256"])
     print(DEST/PATCH, "verified against the combined ROM")

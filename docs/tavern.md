@@ -1,4 +1,47 @@
-# One tavern exchange across six routes
+# The Sinon tavern across six routes
+
+[View 19 original screenshots with Steam captions](../work/sinon.html) · [Play the four-event pilot](playtest.md)
+
+The Japanese event `84A` starts when the party arrives. It ends when Sarah or Thomas takes the kitchen branch to `84B`, or when Julian and Ellen finish talking and continue to `84C`. The gallery includes the first kitchen frame to show the handoff. The playable pilot translates [the greeting and Julian’s weather report](arrival.md), [Julian’s request and Thomas’s reply](exchange.md), [the kitchen invitation](kitchen.md), [the news about the ship](ship.md) and [the final five pages](tavern-end.md). Japanese resumes in the next event on both branches.
+
+## Full event map
+
+```sh
+python3 -m tools.build
+python3 -m tools.review --event 84A --instructions
+python3 -m tools.sinon_check --jobs 6
+```
+
+The [reader and writer](../tools/sinon.py) rebuild 94 instructions covering all 567 bytes and the two cumulative pointer words. Fourteen text fragments occupy 337 bytes. Together they correspond to 12 Steam records, including the separate pause at 59701. The listing gives file offsets. The table below uses CPU addresses in bank FC, inclusive.
+
+| Range | Steam lines | What happens |
+|---|---|---|
+| 192C–1951 | 59681 | The innkeeper greets Julian. The English greeting measures 124 pixels in Bold in a 144-pixel text area. |
+| 1952–199C | 59695, 59701 | Ellen, Thomas and Sarah enter. Julian comments on the rain. Wait `2B 08` precedes the input pause. |
+| 199D–19E4 | 59720, 59783 | Julian asks Thomas to speak with Ellen. Two possible openings join a shared ending. Thomas answers in a second window. |
+| 19E5–1A31 | 59793, 59803 | Thomas calls Sarah by name. Three actors turn between the name and the invitation. Two pauses share a window. |
+| 1A32–1A6C | 59818 | Thomas addresses the innkeeper. His window follows him during movement with no button pause. |
+| 1A6D–1A76 | 59832, 59834 | Sarah and Thomas each have a conditional transfer to the kitchen. |
+| 1A77–1AA2 | 59844 | Julian names Ellen, Yarmouth and Myules. Two place commands use the same temporary RAM buffer as the character names. |
+| 1AA3–1ABA | 59864 | Ellen answers above Julian’s window. |
+| 1ABB–1AED | 59872 | The game returns to Julian’s window and scrolls his invitation. |
+| 1AEE–1B62 | 59891 | Ellen’s larger window opens. Both windows close before the transfer to `84C`. |
+
+The original stores place commands as `3B` and the slot number. The generic matcher cannot establish all these links. In particular its four-byte hit for line 70160 is inside Julian’s invitation. The complete instruction listing and route traces resolve that fragment to 59872. The general candidate counts stay unchanged.
+
+### Differences to preserve during translation
+
+- At 59872 the SFC inserts Loanne with `3B 08` and pauses twice. Steam’s English drops the place and pauses three times. Its Japanese has a leading newline that the SFC omits when switching back to the lower window.
+- At 59891 the SFC inserts Julian’s name with `4A 00`. Steam’s English omits the address. Its Japanese has an extra line break where the SFC wraps automatically. Keep the live name and review the English sentence in context.
+- The local decoder reads `22 D8` as 港 and `22 D6` as 頃. The Japanese game reuses the glyphs for ベ in 食べる and ー in 一緒. These allowances apply only to the reviewed text. They do not change the general character table.
+
+### Evidence from Mesen
+
+The [paired replay](../tools/sinon_check.py) runs Japanese Rev 1 and the three-event Bold pilot from the same power-on fixture. It checks 74 windows per image, including one moving window on every route. Each capture occurs six frames after a pause or the kitchen wait. The moving window’s left edge ranges from x=81 to 85 in the observed frames. The check bounds that position and aligns the complete white text and yellow outline mask. All other masks retain absolute coordinates.
+
+The [observer](../tests/mesen/sinon.lua) records dispatch addresses, name sources, substituted bytes, window selection, dimensions, cursor and tile map. Every decoded instruction runs on at least one route. Julian, Sarah, Ellen and Thomas enter after two extra reading pauses in the translated opening. Their arrival offsets of 121 or 119 frames settle to 120 at the first close. Khalid and Monika keep the original timing. The run directory contains a report and each replay’s raw evidence under `sinon/`. This checks the Japanese tavern on both cartridges. The [English replay suite](tavern-end.md) covers the later windows. The rest of the kitchen event and hardware testing remain open.
+
+## Julian’s request
 
 **Translation decision.** Julian asks Thomas for a moment to speak with Ellen. Five remaster routes use “Tom” at the start. Thomas’s route substitutes his chosen name. All six use the name command for Ellen. One English sentence can serve all six routes if it preserves both name decisions. Thomas’s reply can use the same wording on every route. The next conversation still depends on the protagonist.
 

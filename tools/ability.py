@@ -37,7 +37,8 @@ def verify_db(db):
 def axe_pattern(image):
     """Compare the three sprite colors near the fairy, allowing quarter turns."""
     colors = ((173, 99, 33), (247, 247, 214), (49, 49, 49))
-    points = [(x, y) for x in range(88, 144) for y in range(125, 182)
+    # The last handle pixels reach scanline 182 on the descending rotation.
+    points = [(x, y) for x in range(88, 144) for y in range(125, 183)
               if image.getpixel((x, y)) == colors[0]]
     check(len(points) == 27, "Missing or changed Tomahawk handle")
     left = min(x for x, _ in points) - 1

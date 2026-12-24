@@ -1,25 +1,17 @@
 """Capture the same two pilot scenes in four fonts without changing the export."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from dataclasses import dataclass, field
 import json
 import sqlite3
 import tempfile
 from pathlib import Path
 
 from . import cartridge, combined, finale, font, latin, lettering, name_window
-from . import opening_english, opening_fit, regression as r, relocation
+from .combined import markers, normalized, reletter
+from . import opening_fit, regression as r, relocation
 from .remaster import check
 
 ROUTES = {"finale-julian":0, "finale-renamed":4, "english-wait":7, "english-prepare":7}
-
-
-@dataclass(frozen=True)
-class ReviewPage(opening_english.Page):
-    glyphs: dict = field(default_factory=dict,repr=False)
-
-    def ink(self, line):
-        return latin.compose(line,self.glyphs)[0] if line else set()
 
 
 def source():
@@ -33,31 +25,6 @@ def source():
     return image,layout,room,lines,records,pages,tuple(order)
 
 
-def reletter(page, glyphs):
-    # Each boundary repeats one glyph. Keeping each row's block count preserves
-    # its byte length, but the individual markers can move within that row.
-    tokens = list(page.tokens)
-    original = {c:latin.OPENING[c] for c in glyphs}
-    def payload(token):
-        return 0x50 <= token[0] <= 0x5F and len(token)>1
-
-    cursor = 0
-    for line in page.lines:
-        if not line or line == opening_fit.SLOT:
-            continue
-        blocks = (opening_fit.width(line)+15)//16
-        while cursor<len(tokens) and not payload(tokens[cursor]):
-            cursor += 1
-        old = tokens[cursor:cursor+blocks]
-        check(old == list(cartridge.encode_blocks(line,blocks,original)), "Changed opening row")
-        new = list(cartridge.encode_blocks(line,blocks,glyphs))
-        check(len(b"".join(new)) == len(b"".join(old)), "Opening row changed length")
-        tokens[cursor:cursor+blocks] = new
-        cursor += blocks
-    check(not any(map(payload,tokens[cursor:])), "Unmapped opening letters")
-    return ReviewPage(page.lines,tuple(tokens),page.start,glyphs)
-
-
 def build(src, face):
     image,_,room,lines,original,pages,order = src
     check(set(face)==set(order),"Incomplete alphabet")
@@ -68,10 +35,7 @@ def build(src, face):
     changed = tuple(reletter(p,glyphs) for p in pages)
     for page in changed:
         edits.append((page.start,b"".join(page.tokens)))
-    menu = []
-    for text,_,_ in lines:
-        ink,width = latin.compose(text,glyphs)
-        menu.append((text,width,font.tiles(ink,font.PREVIEW_BLOCKS)))
+    menu = combined.menu_lines(lines,glyphs)
     text,records = cartridge.program(room,menu,glyphs)
     check([(p,n,i.op) for p,n,i in records]==[(p,n,i.op) for p,n,i in original],
           "Room command moved")
@@ -108,43 +72,6 @@ def capture(jobs=6):
                 futures[name,label] = pool.submit(run,root/name,src,trial,label)
     paths = {key:f.result() for key,f in futures.items()}
     return root,trials,paths
-
-
-def markers(trial, opening):
-    """Ordered block locations for comparing traces when individual letters move."""
-    _,records,pages,_,_ = trial
-    if opening:
-        for page in pages:
-            for pos,token in page.dispatches():
-                if 0x50 <= token[0] <= 0x5f:
-                    yield pos+relocation.BUS,token[0]
-    else:
-        for pos,_,ins in records:
-            if ins.op == "latin":
-                for token in ins.args[:font.PREVIEW_BLOCKS]:
-                    yield pos+relocation.BUS,token[0]
-                    pos += len(token)
-
-
-def normalized(rows, trial, opening):
-    # Keep every frame and all non-letter instructions, including name lookups.
-    blocks = list(markers(trial,opening))
-    by_address = {pc:(index,opcode) for index,(pc,opcode) in enumerate(blocks)}
-    seen = []
-    for frame,kind,value in rows:
-        if kind in ("fetch","step"):
-            addr,_,arg = value.partition(" ")
-            pc = int(addr,16)
-            if opening and len(addr)==4:
-                pc += 0xFC0000
-            if pc in by_address:
-                index,opcode = by_address[pc]
-                check(arg == (f"{opcode:02X}" if kind=="step" else ""), "Wrong block marker")
-                if kind == ("step" if opening else "fetch"):
-                    seen.append(index)
-                value = f"block {index}"
-        yield frame,kind,value
-    check(seen==list(range(len(blocks))), "Missing or reordered draws")
 
 
 def verify(root,trials,paths):

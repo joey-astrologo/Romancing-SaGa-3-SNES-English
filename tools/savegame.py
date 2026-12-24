@@ -8,6 +8,7 @@ from .core_room import CORES
 from .remaster import check
 
 LANGUAGES = ("japanese", "english")
+PILOTS = ("ride","arrival","exchange","kitchen","ship","ending","multibank")
 BLANK = b"\xff" * 8192
 WRITE = {"9415": "before", "9625": "menu", "9740": "slots", "9850": "saved"}
 READ = {"295": "load", "680": "restored", "1450": "hall", "1670": "prompt", "1755": "options"}
@@ -102,7 +103,7 @@ def run(root, images, refs, launch, jobs, cases, errors):
         source = f"{writer}-save-{src}"
         route = "load" if writer else "save"
         key = f"{core}-load-{writer}-{src}-{dst}" if writer else f"{core}-save-{dst}"
-        language = "english" if dst in VARIANTS else dst
+        language = "english" if dst in VARIANTS or dst in PILOTS else dst
         item = dict(rom=digest(images[dst]), language=language, operation=route)
         folder = root/key
         folder.mkdir()
@@ -124,7 +125,8 @@ def run(root, images, refs, launch, jobs, cases, errors):
             verify_state(worker, core, language, route)
             samples = worker["sram"] if not writer and core != "bsnes" else None
             verify_bytes(seed, final, route, refs[writer or core]["save"]["sram"], samples)
-            item["comparisons"] = verify_screens(folder, worker["captures"], refs[core][route], language)
+            face = "bold" if dst in ("bold", *PILOTS) else language
+            item["comparisons"] = verify_screens(folder, worker["captures"], refs[core][route], face)
         except Exception as exc:
             item["error"] = str(exc)
         return key, item
@@ -142,6 +144,18 @@ def run(root, images, refs, launch, jobs, cases, errors):
         return keys
 
     with ThreadPoolExecutor(jobs) as pool:
+        if any(name in images for name in PILOTS):
+            # The two Bold builds share the same room pixels and save format.
+            new, previous = ("arrival","ride") if "arrival" in images else ("ride","bold")
+            if "exchange" in images:
+                new, previous = ("kitchen","exchange") if "kitchen" in images else ("exchange","arrival")
+            if "ship" in images:
+                new, previous = ("ending","ship") if "ending" in images else ("ship","kitchen")
+            if "multibank" in images:
+                new, previous = "multibank","ending"
+            check(set(images) == {"japanese", previous, new}, "Wrong pilot save sources")
+            writers = batch(pool, [(c, None, None, lang) for c in CORES for lang in images])
+            return {"writes": writers, "reads": batch(pool, combined_loads(new, previous))}
         writes = batch(pool, [(c, None, None, lang) for c in CORES for lang in LANGUAGES])
         extra = {name: batch(pool, [(c, None, None, name) for c in CORES])
                  for name in VARIANTS if name in images}

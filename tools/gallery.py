@@ -303,7 +303,8 @@ def opening_cores(root, report, route):
         parts.append(f'<input id="{group}{i}" type="radio" name="{group}"{checked}>'
                      f'<label for="{group}{i}">{title}</label><article><p>{caption}</p><section>')
         for core,label in zip(("mesen",*core_room.CORES), EMULATORS):
-            path = "finale-"+route+("/first/" if core=="mesen" else "/")+key
+            prefix = "bold-" if "bold" in report else ""
+            path = prefix+"finale-"+route+("/first/" if core=="mesen" else "/")+key
             img = capture(root, report, path, f"{label} · {title}", core)
             parts.append(f'<figure><figcaption>{label}</figcaption>{img}</figure>')
         parts.append('</section></article>')
@@ -382,13 +383,14 @@ def storm_pairs(root, report):
     return speech_pairs(root,report,STORM,"storm",intro)
 
 
-def speech_pairs(root, report, section, prefix, intro, emulator="mesen"):
+def speech_pairs(root, report, section, prefix, intro, emulator="mesen", variant="combined"):
     parts = [f'<p>{intro}</p><div class="pairs {prefix}">']
     for i,(title,caption,a,left,b,right) in enumerate(section[1]):
         checked = " checked" if i == 0 else ""
         parts.append(f'<input id="{prefix}{i}" type="radio" name="{prefix}"{checked}>'
                      f'<label for="{prefix}{i}">{title}</label><article><p>{caption}</p><section>')
         for path,label in ((a,left),(b,right)):
+            path = path.replace("combined", variant)
             img = capture(root, report, path, f"{title} · {label}", emulator)
             parts.append(f'<figure><figcaption>{label}</figcaption>{img}</figure>')
         parts.append('</section></article>')
@@ -455,15 +457,16 @@ def opening_pairs(root, report):
     return "".join(parts + ["</div>"])
 
 
-def verify_combined_saves(report):
-    extra = report["saves"]["combined"]
-    writes = {f"{core}-save-combined" for core in core_room.CORES}
+def verify_combined_saves(report, variant="combined"):
+    previous = "combined" if variant == "bold" else "english"
+    extra = report["saves"][variant]
+    writes = {f"{core}-save-{variant}" for core in core_room.CORES}
     reads = {f"{reader}-load-{writer}-{src}-{dst}": f"{writer}-save-{src}"
-             for reader,writer,src,dst in savegame.combined_loads()}
+             for reader,writer,src,dst in savegame.combined_loads(variant, previous)}
     check(set(extra["writes"]) == writes and set(extra["reads"]) == reads.keys(),
           "Missing combined saves or restarts")
-    digests = {"japanese": SHA256, "english": report["english"]["sha256"],
-               "combined": report["combined"]["sha256"]}
+    digests = {"japanese": SHA256, previous: report[previous]["sha256"],
+               variant: report[variant]["sha256"]}
     for key in writes | reads.keys():
         case = report["cases"][key]
         check(case["rom"] == digests[key.rsplit("-",1)[1]]
@@ -589,17 +592,23 @@ def gallery(root):
     sections = []
     if "combined" in report:
         cores = core_room.CORES if "cores" in report["finale"] else ()
-        expected = {core+"-combined-"+label: core+"-"+label
-                    for core,label in combined.pair_keys(cores, ("FF","00","60","random"))}
-        check(set(report["combined"]["pairs"]) == expected.keys(), "Missing combined replays")
-        for key,ref in expected.items():
-            case = report["cases"][key]
-            check(case["rom"] == report["combined"]["sha256"] and case["reference"] == ref
-                  and case["comparisons"] == report["cases"][ref]["comparisons"],
-                  "Wrong combined cartridge or reference")
+        variant = "bold" if "bold" in report else "combined"
+        for build in ("combined", "bold"):
+            if build not in report:
+                continue
+            base = "-combined-" if build == "bold" else "-"
+            expected = {f"{core}-{build}-{label}": core+base+label
+                        for core,label in combined.pair_keys(cores, ("FF","00","60","random"))}
+            check(set(report[build]["pairs"]) == expected.keys(), "Missing combined replays")
+            for key,ref in expected.items():
+                case = report["cases"][key]
+                check(case["rom"] == report[build]["sha256"] and case["reference"] == ref
+                      and case["comparisons"] == report["cases"][ref]["comparisons"],
+                      "Wrong combined cartridge or reference")
+            if "saves" in report:
+                verify_combined_saves(report, build)
         sections.append(COMBINED)
         if "saves" in report:
-            verify_combined_saves(report)
             sections.append(COMBINED_SAVES)
     if "cores" in report.get("finale", {}):
         trial = report["finale"]
@@ -661,12 +670,14 @@ def gallery(root):
         name, images = section
         parts.append(f'<h2 id="part{i}">{name}</h2>')
         if section is COMBINED:
-            parts.append(speech_pairs(root, report, section, "combined",
-                "Both English scenes use one font. The tests compare each route with its separate build."))
+            intro = ("The playable build uses Bold for dialogue, Sarah’s default name and both choices. "
+                     "Earlier experiments below retain their original lettering." if variant == "bold" else
+                     "Both English scenes use one font. The tests compare each route with its separate build.")
+            parts.append(speech_pairs(root, report, section, "combined", intro, variant=variant))
             continue
         if section is COMBINED_SAVES:
             parts.append(speech_pairs(root, report, section, "resume",
-                "Snes9x captures from the three combined cartridge saves and 27 additional restarts.", "snes9x"))
+                "Snes9x captures from the three combined cartridge saves and 27 additional restarts.", "snes9x", variant))
             continue
         if section in OPENING_CORES:
             parts.append(opening_cores(root, report, images))

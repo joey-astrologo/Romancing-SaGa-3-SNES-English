@@ -1,0 +1,45 @@
+{
+  "image": "f95bbbeb925f9752858bc00c557c83d8b046b211beebebe609ad7f3d9a415dc6",
+  "cases": {
+    "tornado": {
+      "calls": "353e04a7cf928d58c4d9e3cc7f5db1add99eae7bfe933493246a4ebd00a3f1b7",
+      "trace": "097cb3c510210b6c3d78683c698df0e292c75a6085516a6d8c28737ac3932cc2",
+      "tiles": "a863bb42162433f099eb04f003e7c9428a3d64c4b81902bdd518c616866053c7",
+      "foreground": "490df9ef28e1fad0aebc8f94fa47c2504ce392d8afd52f3bd5929d22c9f8b07d"
+    },
+    "english": {
+      "calls": "3ba9a11e97b0b36fa73784aebbb9a6b692aff6a698693359d960869806a44a7c",
+      "trace": "9d85d1c1e26e43553a6ec593c24f5a7c68c0c0d91d926b267fceca3151442757",
+      "tiles": "1e10ca63aad630e567ebea002e600f24b2bc3f65e2c2f5e6469135a8f884210e",
+      "foreground": "049657a26c8df6e11ffbb5c72c1a9b1ad033728d2a3d39530f416e18d6600029"
+    },
+    "kit": {
+      "calls": "c6d56cd4579fcd026b263a8366eaa8e01686bddd52057d722f05aba35da5f1be",
+      "trace": "17cae4a08ace2628c69c3a9ec27641a6dd37fe0461d8152b02d2d88833ec4de6"
+    },
+    "jp-alt": {
+      "calls": "51267ce8b35295768896db30c3c8ea11a70215740028b6b147bd675c6dadd7cd",
+      "trace": "3a0350e8fdf33a6260a5d15f863bd704e88adc8876343b501669577876c6846c"
+    },
+    "en-alt": {
+      "calls": "c4cce610bdf2eccd29a56da6c70b0987f65e2bc72257ef5c0b72fab1f0e3cdc6",
+      "trace": "0166fd574de2131f390fc897c8444475240dabc9e6dcc97d9074f6cb0bdc51a4"
+    },
+    "packed": {
+      "calls": "a5a101d48348bb4ac2f82dcc2a127391e68a8f809762ea689aad6569dc05ced8",
+      "trace": "83c8d94cd6947d32641ac0b7733c7ce101dd3ee0b78d8bf9ade9f3126194bc5e"
+    },
+    "capped": {
+      "calls": "0608f38c63ad7172f4b8f7dc87cdccf7bab86fd6ef608cfb99ee84a26c921a60",
+      "trace": "f9ba93999887a10904d9cf770b9ab400f99a18ad1684c6ab13eed5c31ea37ed0"
+    },
+    "plan": {
+      "calls": "e3cece8ab42222650c0d23a314427be8dff47eef3cfb3f9db478023bb5ffffd3",
+      "trace": "58dfc14fc504d0ec73cb135c71329fcf3c330aab7ccb03e675e3b599b1e9f430"
+    },
+    "newline": {
+      "calls": "37fb016f7a88b9e01ec691060457fdaa529352c2ae69fd9285ce1a6a9e68e303",
+      "trace": "b8b36a9b5f237338485e8340a06fc2821caa41c92938ac41c8efda5e509af998"
+    }
+  }
+}

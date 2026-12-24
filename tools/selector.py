@@ -60,10 +60,12 @@ def install(rom, edits, rows, *, reserved=()):
     return len(code)
 
 
-def verify(rom, image, rows):
+def verify(rom, image, rows, *, table=None):
     """Resolve every ID independently from the serialized table and original pointers."""
+    if table is None:
+        table = TABLE
     expected = {number:(start,end) for number,start,end in rows}
-    data = image[TABLE:TABLE+ROW.size*len(rows)]
+    data = image[table:table+ROW.size*len(rows)]
     decoded = {}
     previous = -1
     for number, low, bank, high in ROW.iter_unpack(data):
@@ -78,5 +80,5 @@ def verify(rom, image, rows):
     check(ranges == [(number,*expected.get(number,(start,end)))
                      for number,_,start,end in sfc.event_ranges(rom)] and len(ranges)==COUNT,
           "Incorrect event resolution")
-    return dict(address=f"{relocation.BUS+TABLE:06X}", size=len(data), entries=len(rows),
+    return dict(address=f"{relocation.BUS+table:06X}", size=len(data), entries=len(rows),
                 lookups=len(ranges), unchanged=len(ranges)-len(decoded))

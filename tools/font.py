@@ -28,15 +28,15 @@ def glyph(rom, code):
                 yield x+1, y+1
 
 
-def tiles(pixels, blocks):
+def tiles(pixels, blocks, *, limit=SLOTS, transparent=False):
     """Build two rows of SNES 2bpp tiles in display order."""
-    check(1 <= blocks <= SLOTS, "Invalid row width")
+    check(1 <= blocks <= limit <= 14, "Invalid row width")
     edge = {(x+dx,y+dy) for x,y in pixels for dx,dy in ((0,-1),(0,1),(-1,0),(1,0))}
     check(all(0 <= x < blocks*16 and 0 <= y < 16 for x,y in edge), "Clipped outline")
     data = bytearray(blocks*64)
     for y in range(16):
         for x in range(blocks*16):
-            level = 3 if (x,y) in pixels else 1 if (x,y) in edge else 2 if (x+y)%2 == 0 else 0
+            level = 3 if (x,y) in pixels else 1 if (x,y) in edge else 2 if not transparent and (x+y)%2 == 0 else 0
             a = (y//8)*blocks*32 + x//8*16 + y%8*2
             data[a] |= (level & 1) << (7-x%8)
             data[a+1] |= (level >> 1) << (7-x%8)

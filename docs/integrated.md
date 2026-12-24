@@ -1,10 +1,10 @@
 # Event lookup and expanded font storage on one cartridge
 
-The integrated trial uses the [event table](selector.md) and the [relocated font](storage.md) together. It runs the same two English scenes as the [playable pilot](playtest.md). The letters and dialogue are unchanged. The trial runs in temporary ROM copies and leaves `build/latest-build/` alone.
+The integrated trial uses the [event table](selector.md) and the [relocated font](storage.md) together. It runs the same two English scenes as the [playable pilot](playtest.md). The reference measurements below use the original combined lettering from before the Bold update. The trial runs in temporary ROM copies and leaves `build/latest-build/` alone.
 
 ## Reproduce the tests
 
-Follow the [regression setup](regression.md#run-locally). Use these commands for the integrated trial and the playable reference.
+Follow the [regression setup](regression.md#run-locally). Use these commands for the integrated trial and the original combined reference.
 
 ```sh
 python3 -m tools.build
@@ -42,16 +42,16 @@ The [unit tests](../tests/test_integrated.py) independently merge the changes fr
 
 The two real table entries redirect only `401` and `846`. Mesen checks each of the 3,072 event numbers on that image and again with 593 dummy entries. The old synthetic table at `ED:C400` would overlap 1,079 bytes of the new font. It now resides at `ED:6000` for both stress tests. This placement applies only to a disposable lookup test. The dummy destinations are never executed.
 
-The report stores the two CPU sweeps in `integrated.sweeps` and the raw logs under `integrated/selector-pilot/` and `integrated/selector-stress/`. The ordinary replays in `integrated.pairs` compare against the playable build. With all three cores enabled, they cover 15 Mesen cases and 24 libretro cases. The Mesen observer verifies the new selector entry as well as each sequential 64-byte mask read, including the order of the letters.
+The report stores the two CPU sweeps in `integrated.sweeps` and the raw logs under `integrated/selector-pilot/` and `integrated/selector-stress/`. The ordinary replays in `integrated.pairs` compare against the original combined build. With all three cores enabled, they cover 15 Mesen cases and 24 libretro cases. The Mesen observer verifies the new selector entry as well as each sequential 64-byte mask read, including the order of the letters.
 
-The integrated trial matched 39 paired replays, including 91 event selections and 3,546 mask reads in Mesen. Of 268 visual checks, 266 matched the playable build exactly. The locked door and the outcome after Wait each matched a different animation phase already approved in the [Japanese references](../tests/mesen/dialogue.json). Differences were confined to areas of 6×7 and 5×7 pixels respectively.
+The integrated trial matched 39 paired replays, including 91 event selections and 3,546 mask reads in Mesen. Of 268 visual checks, 266 matched the original combined build exactly. The locked door and the outcome after Wait each matched a different animation phase already approved in the [Japanese references](../tests/mesen/dialogue.json). Differences were confined to areas of 6×7 and 5×7 pixels respectively.
 
-The additional `saves.integrated` cases cover three writers and 27 restarts after Katarina chooses Continue preparations. Each core exchanges saves with the Japanese game across all core pairs and with the playable pilot on the same core. Each core also reloads its own integrated save. This covers slot one at a single point in the story.
+The additional `saves.integrated` cases cover three writers and 27 restarts after Katarina chooses Continue preparations. Each core exchanges saves with the Japanese game across all core pairs and with the original combined pilot on the same core. Each core also reloads its own integrated save. This covers slot one at a single point in the story.
 
 ## Testing all 128 slots
 
 The ordinary build contains 36 distinct characters. The [capacity test](../tools/font_slots.py) copies 92 repeated letters and their widths into the unused slots in a temporary image. It changes only the corresponding letter indices in Julian’s script and refreshes the checksum. Each new slot must produce exactly the same ink as its source. No new letter designs are approved by this test.
 
-Julian’s opening uses 125 distinct slots in this copy. Katarina’s choice uses the remaining three for C, N and W. Mesen checks all 507 glyph reads across the two scenes, including the last mask at `ED:EFC0` and the width read spanning `FA:5AFF–5B00`. All 30 screen comparisons and both event traces matched the playable pilot. Clearing one ink pixel in the final slot in a separate negative test caused the opening tile check to fail at row 2, column 10.
+Julian’s opening uses 125 distinct slots in this copy. Katarina’s choice uses the remaining three for C, N and W. Mesen checks all 507 glyph reads across the two scenes, including the last mask at `ED:EFC0` and the width read spanning `FA:5AFF–5B00`. All 30 screen comparisons and both event traces matched the original combined pilot. Clearing one ink pixel in the final slot in a separate negative test caused the opening tile check to fail at row 2, column 10.
 
 The larger font still needs design and visual review. Additional events may use other parts of the ROM, and hardware compatibility remains unverified.

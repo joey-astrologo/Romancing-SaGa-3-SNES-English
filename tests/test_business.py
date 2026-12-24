@@ -5,7 +5,7 @@ import unittest
 from contextlib import closing
 from unittest.mock import patch
 
-from tools import business as b, regression as reg
+from tools import business as b, latin, lettering, regression as reg
 
 
 class BusinessTests(unittest.TestCase):
@@ -17,6 +17,28 @@ class BusinessTests(unittest.TestCase):
         for group in refs.values():
             self.assertEqual(set(group), set(b.SHOTS.values()))
             self.assertEqual(len(set(group.values())), 9)
+
+    def test_bold_in_mode_five_company_slots(self):
+        # Eight 16-pixel cells per name. Menu text has no dialogue outline.
+        face = lettering.DIALOGUE
+        with closing(sqlite3.connect((reg.WORK/"rs3.sqlite").as_uri()+"?mode=ro", uri=True)) as db:
+            rows = db.execute("""SELECT slot, archive_en FROM slots
+                                 WHERE category='companies' AND status='consistent'""").fetchall()
+            label, = db.execute("SELECT en FROM strings WHERE category='system' AND id=960").fetchone()
+        self.assertEqual(len(rows), 159)
+        widths = {}
+        for slot, text in rows:
+            self.assertTrue(set(text)<=face.keys(),text)
+            widths[slot] = latin.compose(text, face)[1] - 2
+            self.assertLessEqual(widths[slot], 128, slot)
+        self.assertEqual(len(widths),159)
+        self.assertEqual(max(widths.items(),key=lambda item:item[1]),(105,110))
+        self.assertEqual(widths[18], 105)
+        self.assertEqual(widths[19], 98)
+        self.assertEqual(widths[142], 104)
+        self.assertEqual(widths[29], 103)
+        self.assertEqual(latin.compose(label, face)[1] - 2, 44)
+        self.assertLessEqual(latin.compose(label, face)[1] - 2, 80)
 
     def test_wrong_bank_slot_or_length_fails(self):
         rom = reg.rom_bytes()

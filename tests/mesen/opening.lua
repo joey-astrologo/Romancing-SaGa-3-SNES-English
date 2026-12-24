@@ -3,11 +3,12 @@ local root = assert(os.getenv("RS_OUT")) .. "/"
 local log = assert(io.open(root .. "trace.tsv", "w"))
 local business = os.getenv("RS_BUSINESS")
 local battle = os.getenv("RS_BATTLE") == "1"
+local syncOpening = battle and os.getenv("RS_SYNC_OPENING") == "1"
 local ability = os.getenv("RS_ABILITY") == "1"
 local scenario = os.getenv("RS_DIALOGUE") or ""
 local dialogue = scenario ~= ""
 local tavern = scenario:match("^tavern%-")
-local rename = scenario == "renamed" or scenario == "tavern-thomas" or scenario == "tavern-ellen"
+local rename = os.getenv("RS_CUSTOM_JULIAN") or os.getenv("RS_CUSTOM_SARAH") or not os.getenv("RS_KEEP_NAME") and (scenario == "renamed" or scenario == "tavern-thomas" or scenario == "tavern-ellen")
 local inRequest, captureAt, captureName = false, nil, nil
 local npc = ({town=0, victory=1, defeat=2})[scenario]
 local names = scenario == "renamed" or scenario == "fixed"
@@ -45,6 +46,21 @@ local function hook(address, fn)
 end
 local function read(addr) return emu.read(addr, emu.memType.snesWorkRam) end
 local function word(addr) return read(addr) + 256 * read(addr+1) end
+local branch = os.getenv("RS_BRANCH")
+local afterReturn = os.getenv("RS_RETURN")
+local menus = os.getenv("RS_MENUS")
+local linked = scenario=="linked" and dofile(assert(os.getenv("RS_LINKED")))(root,hook,read,word,function() return frame end,entry)
+local windows = os.getenv("RS_WINDOWS")
+if windows then dofile(windows)(root,hook,read,word,function() return frame end) end
+local ride = os.getenv("RS_RIDE")
+if ride then ride = dofile(ride)(root,hook,read,word,function() return frame end) end
+local arrival = tonumber(os.getenv("RS_ARRIVAL"))
+local exchange = tonumber(os.getenv("RS_EXCHANGE"))
+local kitchen = tonumber(os.getenv("RS_KITCHEN"))
+local ship = tonumber(os.getenv("RS_SHIP"))
+local ending = tonumber(os.getenv("RS_ENDING"))
+local sinon = os.getenv("RS_SINON")
+if sinon then sinon = dofile(sinon)(root,hook,read,word,function() return frame end,arrival,exchange,kitchen,ship,ending) end
 local fit = os.getenv("RS_OPENING_FIT")
 if fit then fit = dofile(fit)(root, hook, read, word) end
 local font
@@ -73,12 +89,16 @@ if storage then
     local slots = storage == "slots"
     assert(combined and (storage == "base" or storage == "trial" or slots))
     local trialFont = storage ~= "base"
-    local populated = slots and 128 or 36
+    local populated = slots and 128 or ending and 44 or ship and 43 or exchange and 42 or arrival and 40 or ride and 38 or 36
     local origin = trialFont and 0xEDD000 or 0xFCE400
     local expected
     maskLog = assert(io.open(root.."masks.bin","wb"))
     remaining = 0
     local function observe(addr)
+        if arrival and word(0xD51B)==0x84A then
+            if addr >= 0xFCE400 and addr < 0xFC1B63+(ending or ship or kitchen or exchange or arrival) then return end
+            if not ending and exchange and addr>=(ship and 0xFCE8C0 or 0xFCEB80) and addr<0xFCED40 and read(0x7A)==0x7E then return end
+        end
         local offset = addr - origin
         if offset < 0 or offset >= populated*64 or
            (remaining == 0 and offset%64 ~= 0) or (remaining ~= 0 and addr ~= expected) then
@@ -93,7 +113,7 @@ if storage then
     for _,bank in ipairs({0x2D,0x6D,0xAD,0xED,0x3C,0x7C,0xBC,0xFC}) do
         local new = bank%64 == 0x2D
         local first = bank*65536 + (new and 0xD000 or 0xE400)
-        local stop = first + (new and 8192 or 2304)-1
+        local stop = first + (new and 8192 or exchange and 2368 or 2304)-1
         emu.addMemoryCallback(observe,emu.callbackType.read,first,stop,emu.cpuType.snes,emu.memType.snesMemory)
         emu.addMemoryCallback(function() fail("executed font data") end,emu.callbackType.exec,
                               first,stop,emu.cpuType.snes,emu.memType.snesMemory)
@@ -213,12 +233,27 @@ hook(0xC01BC6, function()
     end
     if tavern and (id == 0x84A or id == 0x84B) then
         local bank = read(0x7A)
+        local actual = pc
+        if arrival and bank == 0xFC and id == 0x84A then
+            if ending and pc>=0x1B5D+ending then pc = pc-ending
+            elseif ending and pc>=0x1ABC+ship then pc = 0
+            elseif ship and pc>=0x1ABA+ship then pc = pc-ship
+            elseif ship and pc==0xE6E7 then pc = 0x1AA2
+            elseif ship and pc==0xE6E8 then pc = 0x1AA3
+            elseif ship and pc>=0x1A84+kitchen then pc = 0
+            elseif kitchen and pc >= 0x1A53+kitchen then pc = pc-kitchen
+            -- Expanded text is not a later stock branch or follow-up pause.
+            elseif kitchen and pc >= 0x19F9+exchange then pc = 0
+            elseif exchange and pc >= 0x19E2+exchange then pc = pc-exchange
+            elseif exchange and pc == 0xE55E then pc = 0x19CC
+            else pc = pc-arrival end
+        end
         if bank == 0xFC and pc == 0x19A7 then inRequest = true end
         if inRequest or (bank == 0xFC and
            (pc == 0x1A6D or pc == 0x1A72 or pc == 0x1A77 or pc == 0x1B60 or
             pc == 0x1AA2 or pc == 0x1AA3 or pc == 0x1B92 or pc == 0x1B93)) then
-            local value = emu.read(bank*65536+pc, emu.memType.snesMemory, false)
-            entry("read", string.format("%02X%04X %02X", bank, pc, value))
+            local value = emu.read(bank*65536+actual, emu.memType.snesMemory, false)
+            entry("read", string.format("%02X%04X %02X", bank, actual, value))
         end
         if bank == 0xFC then
             if pc == 0x19E5 then inRequest = false end
@@ -339,9 +374,14 @@ emu.addEventCallback(function()
         elseif frame < 960 and frame%60 < 4 then press("right")
         elseif frame >= 960 and frame < 1020 then press("start")
         else press("a") end
-    elseif (door or npc) and frame >= 7800 then
+    elseif (door or npc or linked) and frame >= 7800 then
         if frame < 7840 then press("up")
-        elseif frame == 7860 or frame == 7861 or frame == 8030 or frame == 8031 then press("a") end
+        elseif menus and frame>=7862 then return
+        elseif afterReturn and frame>=8260 and (frame-8260)%180<2 then press("a")
+        elseif branch=="raise" and frame>=8210 and frame<8214 then press("down")
+        elseif branch and ((frame>=8260 and frame<8262) or (frame>=8360 and frame<8362) or
+                           (frame>=8460 and frame<8462) or (frame>=8580 and frame<8582)) then press("a")
+        elseif frame == 7860 or frame == 7861 or frame == 8030 or frame == 8031 or linked and (frame==8140 or frame==8141) then press("a") end
     elseif choice and frame >= 7800 then
         -- Walk downstairs, leave Monika's room, speak to the chancellor and return.
         if frame < 7824 then press("down")
@@ -358,6 +398,9 @@ emu.addEventCallback(function()
     elseif frame >= 300 and frame < 304 and route >= 4 then press("down")
     elseif frame >= 330 and frame < 334 then press("a")
     elseif frame >= 375 and frame < 375+(route%4)*30 and (frame-375)%30 < 4 then press("down")
+    elseif syncOpening and frame>=1200 and frame<1650 then
+        -- Close Julian's translated pages in time for the same battle input clock.
+        if frame%4==0 then press("a") end
     elseif frame >= 540 and frame%30 < 4 and (battle or dialogue or ability or frame < 1200 or frame%60 < 4) then
         press(frame >= 600 and frame < 690 and "start" or "a")
     end
@@ -376,7 +419,7 @@ elseif ability then
     shots = {[10680]="hand_axe", [10700]="tomahawk", [10730]="wolf", [10750]="fairy",
              [11485]="call", [11570]="throw", [11650]="damage", [12360]="remaining",
              [16740]="technique"}
-elseif tavern then
+elseif tavern or linked then
     shots = {}
 elseif names then
     -- The narrow panel at the left changes brightness near frame 1590.
@@ -395,6 +438,9 @@ end
 emu.addEventCallback(function()
     frame = frame + 1
     if not initialized then return fail("reset hook missing") end
+    if linked then linked(frame) end
+    if ride then ride(frame) end
+    if sinon then sinon(frame) end
     if font then font(frame) end
     if frame == clouds then
         if word(0xD51B) ~= 0x848 or word(0x78) ~= 0x183E or read(0x7A) ~= 0xFC then

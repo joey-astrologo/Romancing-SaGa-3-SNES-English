@@ -1,0 +1,86 @@
+{
+  "images": {
+    "40D": "ad6ae760f03849d0f42d41bc11e5337871650d9385d240e3f2d34f7b9fa630a4",
+    "8CF": "7c8f3408e61a73c2f09a178873c3888b142bc526d86fcf866315ff6e9a9348e7"
+  },
+  "cases": {
+    "arrest": {
+      "calls": "3dfec219a7a4dd83e6187dbe0190368ee583ba12f6b39351f8cc8670a022a122",
+      "trace": "8e9e89fc3f5ed51777d265d528cd8f8279380b78ebd6edcdafd3773cfba525a9",
+      "pages": {
+        "jp-arrest": {
+          "tiles": "41b5b645c512f9143c5a1b757e65cbccce796cacc89f0cee60bef610e87360fe",
+          "foreground": "d143f1a45d98b9d9d418d6bc02add5d8dead3fcab88269d768e47fa1f47bbe6b"
+        },
+        "en-arrest": {
+          "tiles": "9cf92c8ecbdeba0703f76461a2d17b4d1ab4a57c42b1699f67017b7cf05a717b",
+          "foreground": "de0210894427d76b6bd289925858e11f0ecfe55e9843e9648674b83af35cc624"
+        }
+      }
+    },
+    "protected": {
+      "calls": "3dfec219a7a4dd83e6187dbe0190368ee583ba12f6b39351f8cc8670a022a122",
+      "trace": "6401fbf6c24cca4f945224f8bf21e145e8a98f1dd8a553808cb9c17b096c8f68",
+      "pages": {
+        "jp-protected": {
+          "tiles": "41b5b645c512f9143c5a1b757e65cbccce796cacc89f0cee60bef610e87360fe",
+          "foreground": "d143f1a45d98b9d9d418d6bc02add5d8dead3fcab88269d768e47fa1f47bbe6b"
+        },
+        "en-protected": {
+          "tiles": "9cf92c8ecbdeba0703f76461a2d17b4d1ab4a57c42b1699f67017b7cf05a717b",
+          "foreground": "de0210894427d76b6bd289925858e11f0ecfe55e9843e9648674b83af35cc624"
+        }
+      }
+    },
+    "wait": {
+      "calls": "d817e9737f2b45817ef28ff6d9b3c4f7abff1548a35552c65e8d5af531d5d1da",
+      "trace": "ed14db80e35ed3b90a33852a4302c302b18af94e33d3b17f1f1a2e135a8c8029"
+    },
+    "carry": {
+      "calls": "344f9664f38a9f1d260cab23545bbad6957e4d8fa16a4f8bc2fc581cb1fb0a2b",
+      "trace": "ae34be9a256ab458e6657a240dc2502df7bfc392a949a9fad2e5dd02151a21a0"
+    },
+    "name": {
+      "calls": "cade6e2d832175010624b9db718344593c0e408f571a86d487a9c627fab8daaf",
+      "trace": "8fca1d59d932284bef1b40d51c49d3950e9111d892e0eb4d8fec130759d8bae7",
+      "pages": {
+        "jp-name": {
+          "tiles": "31c7025331e7e22bf4abe46aacaaab539b27c8ac964aa59bc0a61b98f20accee",
+          "foreground": "fbea75119c3980787a52aaedf43e05f1ca0f7f602a7f41cc4bc42671098f9d58"
+        },
+        "en-name": {
+          "tiles": "1e3d752663a1db17ae10178a1ff0bfca3edf10223a31fbdda9e1e50bd3152a40",
+          "foreground": "815d155e6d239975575e8404265f0dddde9ed118bc4461a0ec4405eee20b446a"
+        }
+      }
+    },
+    "custom": {
+      "calls": "7f93440f05e10eafb44938c8ab9d59c3ee24ae668c23ba712cd9b9801f0cf9aa",
+      "trace": "0ca8fabea9c437773f9fe814fb4217676d909580821661623106b9c3e43c58a2",
+      "pages": {
+        "jp-custom": {
+          "tiles": "27ae69336acff0a6cca03e4b50caa9e89872d3b1f5aca3178ecfa0302e6769cb",
+          "foreground": "1801a2b23f06f0a4abc305698e7d27ea0650068f221af0d3996d718b23c3c928"
+        },
+        "en-custom": {
+          "tiles": "2e6f97088916f3a6ee84b0ee50e83ae1b178460258c420c8530b415cb51bb7e2",
+          "foreground": "aadbd73ea9d93136079e8b5666ac9911afe6b55cb472c3b94eb94f75fd66fe9f"
+        }
+      }
+    },
+    "empty": {
+      "calls": "07d5457641cd217ab21d9ac38cea98faecc31176dfa5bd5b942fe88940e8f849",
+      "trace": "3ed6292abe436df3ea71f62de4c0705ab680fd5e02699d854c1cbcb593520f75",
+      "pages": {
+        "jp-empty": {
+          "tiles": "adeb06082b172cf1a17e87b872aff5f2678b3af74759237b0852e83164f7f506",
+          "foreground": "0f18d1119dd7458903277bfd1d1360c451e79421477c59425842c40f27d8934c"
+        },
+        "en-empty": {
+          "tiles": "49e9d23328179dcce53720e40fa9ba075d08aeec19a1d94806c9c7f4204c65f6",
+          "foreground": "f4eeb836e999933be8bb7a9bd4c1e4f4080596c28264094d5addb4876e240fe6"
+        }
+      }
+    }
+  }
+}

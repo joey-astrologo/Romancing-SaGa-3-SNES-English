@@ -12,6 +12,7 @@ HOOK = 0x3F1FF7
 CODE = 0x3A58E0
 NAME_CODE = 0x3A5880
 COMBINED_CODE = 0x3A5AC0
+EXCHANGE_CODE = 0x3A5B10
 TRIAL_CODE = 0x3A5C80
 TRIAL_MASKS = 0x2DD000
 FONT_SLOTS = 128
@@ -22,15 +23,40 @@ STORM_LETTERS = 0x3CE400
 ALPHABET = tuple(latin.GLYPHS)
 
 
-def assemble(opening_span=None, storm_span=None, name_span=None, upper_spans=(), final_spans=(), combined=False, storage=False):
+def span_table(start,limit,spans):
+    """Encode sorted FC marker ranges as post-fetch cursor comparisons."""
+    check(0xFC0000<=start<limit<0xFD0000 and spans,"Invalid FC script")
+    check(len(spans)<=8192 and limit+4*len(spans)<=0xFD0000,"Span table exceeds signed index or bank")
+    previous = start
+    data = bytearray()
+    for first,stop in spans:
+        check(previous<=first<stop<=limit,"Invalid or overlapping text span")
+        data.extend(struct.pack("<HH",(first&65535)+1,(stop&65535)+1))
+        previous = stop
+    return bytes(data)
+
+
+def assemble(opening_span=None, storm_span=None, name_span=None, upper_spans=(), final_spans=(), combined=False, storage=False, ride=False, arrival_span=None, resumes=None, *, batch_event=None, script_ranges=None):
     source = Path(__file__).resolve().parents[1]/"asm"/"room.asm"
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
         (path/"link").write_text("[objects]\nroom.o\n")
         flags = []
+        if script_ranges is not None:
+            check(batch_event is None and not any((opening_span,storm_span,name_span,upper_spans,
+                                                  final_spans,combined,storage,ride,arrival_span,resumes)),
+                  "Address ranges require a separate trial")
+            start,limit,spans = script_ranges
+            table = span_table(start,limit,spans)
+            flags.extend(["-D",f"SpanTable={limit}","-D",f"SpanLimit={limit&65535}",
+                          "-D",f"LastSpan={len(table)-4}","-D",f"Letters={relocation.BUS+TRIAL_MASKS}"])
         if opening_span:
             first, pause = opening_span
             flags = ["-D", f"OpeningStart={first}", "-D", f"OpeningPause={pause}"]
+        if batch_event is not None:
+            check(opening_span and not storm_span and not combined and 0<=batch_event<3072,
+                  "Invalid single-event batch trial")
+            flags.extend(["-D",f"BatchEvent={batch_event}","-D",f"Letters={relocation.BUS+TRIAL_MASKS}"])
         if storm_span:
             check(opening_span and pause < storm_span[0] < storm_span[1] < 65535, "Bad storm span")
             flags.extend(["-D", f"StormStart={storm_span[0]}", "-D", f"StormPause={storm_span[1]}"])
@@ -53,8 +79,27 @@ def assemble(opening_span=None, storm_span=None, name_span=None, upper_spans=(),
                 flags.extend(["-D", f"{speaker}Start={begin}", "-D", f"{speaker}Pause={end}"])
         if combined:
             check(final_spans, "Combined renderer requires all speeches")
-            code = TRIAL_CODE if storage else COMBINED_CODE
+            code = EXCHANGE_CODE if resumes else TRIAL_CODE if storage else COMBINED_CODE
             flags.extend(["-D", f"Combined={code & 65535}"])
+        if ride:
+            check(storage and combined, "Horse event requires the integrated font")
+            flags.extend(["-D", "Ride=1"])
+        if arrival_span:
+            first, last = arrival_span
+            check(ride and final_spans[-1][1] < first < last < 65535, "Bad arrival span")
+            flags.extend(["-D", f"ArrivalStart={first}", "-D", f"ArrivalEnd={last}"])
+        if resumes:
+            check(arrival_span and first < resumes[0]&65535 < resumes[1]&65535 < last,"Wrong name resumes")
+            check(len(resumes) in (2,3,6,8),"Wrong name count")
+            if len(resumes)>=6:
+                check(all(a<b for a,b in zip(resumes,resumes[1:])) and resumes[-1]&65535<last,
+                      "Wrong ship returns")
+                for key,address in zip(("ShipEllen","Yarmouth","Myules","Loanne","Julian"),resumes[3:]):
+                    flags.extend(["-D",f"{key}Resume={address&65535}"])
+            if len(resumes)>=3:
+                check(resumes[1]<resumes[2] and resumes[2]&65535<last,"Wrong kitchen resume")
+                flags.extend(["-D", f"KitchenResume={resumes[2]&65535}"])
+            flags.extend(["-D", f"TomResume={resumes[0]&65535}", "-D", f"EllenResume={resumes[1]&65535}"])
         if storage:
             check(combined, "Storage trial requires combined cartridge")
             flags.extend(["-D", f"Letters={relocation.BUS+TRIAL_MASKS}"])
@@ -82,9 +127,9 @@ def encode(text):
     yield from encode_blocks(text, font.PREVIEW_BLOCKS, latin.GLYPHS)
 
 
-def encode_blocks(text, blocks, glyphs):
+def encode_blocks(text, blocks, glyphs, *, limit=font.SLOTS):
     """Mark each block and repeat a straddling letter at a negative offset."""
-    check(1 <= blocks <= font.SLOTS and len(glyphs) <= 128, "Invalid block layout")
+    check(1 <= blocks <= limit <= 14 and len(glyphs) <= 128, "Invalid block layout")
     alphabet = tuple(glyphs)
     positions = []
     x = 0
@@ -121,10 +166,10 @@ def program(layout, lines, glyphs=latin.GLYPHS):
     return bytes(data), records
 
 
-def renderer(rom, planned, glyphs=latin.GLYPHS, opening_span=None, storm_span=None, name_span=None, upper_spans=(), final_spans=(), combined=False, storage=False):
+def renderer(rom, planned, glyphs=latin.GLYPHS, opening_span=None, storm_span=None, name_span=None, upper_spans=(), final_spans=(), combined=False, storage=False, ride=False, arrival_span=None, resumes=None):
     check(rom[HOOK:HOOK+5] == bytes.fromhex("C2 20 9C 3F D3"), "Unexpected font entry")
-    code = TRIAL_CODE if storage else COMBINED_CODE if combined else NAME_CODE if name_span else CODE
-    routine = assemble(opening_span, storm_span, name_span, upper_spans, final_spans, combined, storage)
+    code = EXCHANGE_CODE if resumes else TRIAL_CODE if storage else COMBINED_CODE if combined else NAME_CODE if name_span else CODE
+    routine = assemble(opening_span, storm_span, name_span, upper_spans, final_spans, combined, storage, ride, arrival_span, resumes)
     widths, masks = alphabet(glyphs)
     pools = relocation.banks(rom)
     code_pool = pools["3A"]

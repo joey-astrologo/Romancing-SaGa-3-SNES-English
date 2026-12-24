@@ -35,6 +35,7 @@ return function(root, hook, read, word, frame, storm, named, upper)
             names:flush()
         end)
         emu.addMemoryCallback(function(addr)
+            if word(0xD51B) == 0x84A and os.getenv("RS_KITCHEN") then return end
             names:write(string.format("%d %04X %06X\n",frame(),word(0x78),addr))
             names:flush()
         end, emu.callbackType.read,0xFA5A00,0xFA5A7F,emu.cpuType.snes,emu.memType.snesMemory)
@@ -55,6 +56,8 @@ return function(root, hook, read, word, frame, storm, named, upper)
                  w,word(0xD5C0+w),word(0xD5C2+w),word(0xD5BA+w))}
     end)
     emu.addMemoryCallback(function(addr)
+        if os.getenv("RS_ARRIVAL") and word(0xD51B) == 0x84A then return end
+        if os.getenv("RS_RIDE") and word(0xD51B) == 0x849 then return end
         assert(block, "Opening widths read outside a Latin block")
         block[#block+1] = string.format("%06X",addr)
     end, emu.callbackType.read,finale and 0xFA5A80 or 0xFA59E0,

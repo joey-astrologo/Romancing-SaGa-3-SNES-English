@@ -1,0 +1,889 @@
+{
+  "image": "52fc92eada87e7d6327b180bc4206a150440cc83ad3bf85422b6cbb9a506d707",
+  "scenes": {
+    "42461": {
+      "event": "00E",
+      "route": "passages00E",
+      "start": 7864,
+      "jp": 7871,
+      "en": 7873,
+      "close": 8032,
+      "retained": "00E"
+    },
+    "74999": {
+      "event": "057",
+      "route": "follow057",
+      "start": 9887,
+      "jp": 9915,
+      "en": 9915,
+      "close": 10062,
+      "retained": "BB6"
+    },
+    "71035": {
+      "event": "097",
+      "route": "passages097",
+      "start": 8270,
+      "jp": 8284,
+      "en": 8284,
+      "close": 8442,
+      "retained": "097"
+    },
+    "71042": {
+      "event": "097",
+      "route": "passages097",
+      "start": 8448,
+      "jp": 8463,
+      "en": 8465,
+      "close": 8622,
+      "retained": "097"
+    },
+    "29879": {
+      "event": "0E7",
+      "route": "extra0E7",
+      "start": 8034,
+      "jp": 8048,
+      "en": 8048,
+      "close": 8142,
+      "retained": "0E7"
+    },
+    "62742": {
+      "event": "40D",
+      "route": "extra40D",
+      "start": 11144,
+      "jp": 11152,
+      "en": 11152,
+      "close": 11322,
+      "retained": "40D"
+    },
+    "51245": {
+      "event": "424",
+      "route": "passages424",
+      "start": 8146,
+      "jp": 8155,
+      "en": 8162,
+      "close": 8262,
+      "retained": "424"
+    },
+    "50333": {
+      "event": "487",
+      "route": "extra487",
+      "start": 10066,
+      "jp": 10079,
+      "en": 10079,
+      "close": 10242,
+      "retained": "487"
+    },
+    "47065": {
+      "event": "49F",
+      "route": "deep49F",
+      "start": 8264,
+      "jp": 8283,
+      "en": 8283,
+      "close": 8442,
+      "retained": "49F"
+    },
+    "47074": {
+      "event": "49F",
+      "route": "deep49F",
+      "start": 8451,
+      "jp": 8454,
+      "en": 8456,
+      "close": 8521,
+      "retained": "49F"
+    },
+    "47087": {
+      "event": "49F",
+      "route": "deep49F",
+      "start": 8791,
+      "jp": 8796,
+      "en": 8796,
+      "close": 8927,
+      "retained": "49F"
+    },
+    "47145": {
+      "event": "4A0",
+      "route": "extra4A0",
+      "start": 8264,
+      "jp": 8268,
+      "en": 8268,
+      "close": 8442,
+      "retained": "4A0"
+    },
+    "47547": {
+      "event": "4AB",
+      "route": "extra4AB",
+      "start": 8887,
+      "jp": 8901,
+      "en": 8901,
+      "close": 8982,
+      "retained": "4AB"
+    },
+    "47564": {
+      "event": "4AB",
+      "route": "extra4AB",
+      "start": 9065,
+      "jp": 9070,
+      "en": 9070,
+      "close": 9137,
+      "retained": "4AB"
+    },
+    "47883": {
+      "event": "4AC",
+      "route": "extra4AC",
+      "start": 12047,
+      "jp": 12055,
+      "en": 12055,
+      "close": 12222,
+      "retained": "4AC"
+    },
+    "47909": {
+      "event": "4AC",
+      "route": "extra4AC",
+      "start": 12587,
+      "jp": 12604,
+      "en": 12604,
+      "close": 12762,
+      "retained": "4AC"
+    },
+    "47961": {
+      "event": "4AC",
+      "route": "extra4AC",
+      "start": 13514,
+      "jp": 13526,
+      "en": 13526,
+      "close": 13662,
+      "retained": "4AC"
+    },
+    "48149": {
+      "event": "4B3",
+      "route": "extra4B3",
+      "start": 7864,
+      "jp": 7876,
+      "en": 7876,
+      "close": 8032,
+      "retained": "4B3"
+    },
+    "48156": {
+      "event": "4B3",
+      "route": "extra4B3",
+      "start": 8048,
+      "jp": 8055,
+      "en": 8055,
+      "close": 8142,
+      "retained": "4B3"
+    },
+    "48224": {
+      "event": "4B5",
+      "route": "later4B5",
+      "start": 8146,
+      "jp": 8153,
+      "en": 8153,
+      "close": 8188,
+      "retained": "4B5"
+    },
+    "48365": {
+      "event": "4BA",
+      "route": "extra4BA",
+      "start": 8923,
+      "jp": 8927,
+      "en": 8927,
+      "close": 8994,
+      "retained": "4BA"
+    },
+    "48529": {
+      "event": "4C0",
+      "route": "passages4C0",
+      "start": 8098,
+      "jp": 8110,
+      "en": 8110,
+      "close": 8142,
+      "retained": "4C0"
+    },
+    "48575": {
+      "event": "4C0",
+      "route": "passages4C0",
+      "start": 9452,
+      "jp": 9458,
+      "en": 9458,
+      "close": 9522,
+      "retained": "4C0"
+    },
+    "48595": {
+      "event": "4C0",
+      "route": "passages4C0",
+      "start": 9709,
+      "jp": 9755,
+      "en": 9755,
+      "close": 9882,
+      "retained": "4C0"
+    },
+    "48606": {
+      "event": "4C0",
+      "route": "passages4C0",
+      "start": 9889,
+      "jp": 9894,
+      "en": 9895,
+      "close": 10062,
+      "retained": "4C0"
+    },
+    "45937": {
+      "event": "4DD",
+      "route": "passages4DD",
+      "start": 8555,
+      "jp": 8561,
+      "en": 8566,
+      "close": 8622,
+      "retained": "4DD"
+    },
+    "45942": {
+      "event": "4DD",
+      "route": "passages4DD",
+      "start": 8628,
+      "jp": 8633,
+      "en": 8633,
+      "close": 8802,
+      "retained": "4DD"
+    },
+    "45965": {
+      "event": "4DD",
+      "route": "passages4DD",
+      "start": 9083,
+      "jp": 9087,
+      "en": 9088,
+      "close": 9162,
+      "retained": "4DD"
+    },
+    "46173": {
+      "event": "4E3",
+      "route": "extra4E3",
+      "start": 8414,
+      "jp": 8424,
+      "en": 8424,
+      "close": 8442,
+      "retained": "4E5"
+    },
+    "46204": {
+      "event": "4E6",
+      "route": "extra4E6",
+      "start": 7865,
+      "jp": 7874,
+      "en": 7874,
+      "close": 8032,
+      "retained": "4E6"
+    },
+    "64550": {
+      "event": "510",
+      "route": "follow510",
+      "start": 13669,
+      "jp": 13683,
+      "en": 13683,
+      "close": 13842,
+      "retained": "511"
+    },
+    "65575": {
+      "event": "531",
+      "route": "later531",
+      "start": 7867,
+      "jp": 7891,
+      "en": 7891,
+      "close": 8032,
+      "retained": "531"
+    },
+    "65600": {
+      "event": "531",
+      "route": "later531",
+      "start": 8278,
+      "jp": 8311,
+      "en": 8311,
+      "close": 8442,
+      "retained": "531"
+    },
+    "66266": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 8268,
+      "jp": 8274,
+      "en": 8274,
+      "close": 8442,
+      "retained": "552"
+    },
+    "66272": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 8460,
+      "jp": 8473,
+      "en": 8473,
+      "close": 8622,
+      "retained": "552"
+    },
+    "66282": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 8641,
+      "jp": 8653,
+      "en": 8653,
+      "close": 8802,
+      "retained": "552"
+    },
+    "66431": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 11689,
+      "jp": 11700,
+      "en": 11702,
+      "close": 11862,
+      "retained": "552"
+    },
+    "66483": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 13134,
+      "jp": 13141,
+      "en": 13141,
+      "close": 13302,
+      "retained": "552"
+    },
+    "66490": {
+      "event": "54E",
+      "route": "follow54E",
+      "start": 13310,
+      "jp": 13319,
+      "en": 13321,
+      "close": 13482,
+      "retained": "552"
+    },
+    "66873": {
+      "event": "554",
+      "route": "follow554",
+      "start": 9171,
+      "jp": 9184,
+      "en": 9186,
+      "close": 9342,
+      "retained": "BE5"
+    },
+    "66879": {
+      "event": "554",
+      "route": "follow554",
+      "start": 9348,
+      "jp": 9360,
+      "en": 9360,
+      "close": 9522,
+      "retained": "BE5"
+    },
+    "67402": {
+      "event": "561",
+      "route": "extra561",
+      "start": 8190,
+      "jp": 8204,
+      "en": 8204,
+      "close": 8262,
+      "retained": "561"
+    },
+    "81971": {
+      "event": "5B8",
+      "route": "passages5B8",
+      "start": 12766,
+      "jp": 12774,
+      "en": 12777,
+      "close": 12942,
+      "retained": "5B8"
+    },
+    "82273": {
+      "event": "5C5",
+      "route": "extra5C5",
+      "start": 8446,
+      "jp": 8456,
+      "en": 8456,
+      "close": 8622,
+      "retained": "BC7"
+    },
+    "77735": {
+      "event": "5F4",
+      "route": "follow5F4",
+      "start": 8746,
+      "jp": 8755,
+      "en": 8755,
+      "close": 8802,
+      "retained": "5FF"
+    },
+    "79295": {
+      "event": "631",
+      "route": "deep631",
+      "start": 7940,
+      "jp": 7954,
+      "en": 7961,
+      "close": 8032,
+      "retained": "631"
+    },
+    "79305": {
+      "event": "631",
+      "route": "deep631",
+      "start": 8040,
+      "jp": 8053,
+      "en": 8057,
+      "close": 8142,
+      "retained": "631"
+    },
+    "79321": {
+      "event": "631",
+      "route": "deep631",
+      "start": 8162,
+      "jp": 8169,
+      "en": 8169,
+      "close": 8262,
+      "retained": "B4C"
+    },
+    "79348": {
+      "event": "631",
+      "route": "deep631",
+      "start": 8808,
+      "jp": 8824,
+      "en": 8824,
+      "close": 8982,
+      "retained": "B4C"
+    },
+    "79830": {
+      "event": "636",
+      "route": "follow636",
+      "start": 8883,
+      "jp": 8891,
+      "en": 8897,
+      "close": 8982,
+      "retained": "B4C"
+    },
+    "79835": {
+      "event": "636",
+      "route": "follow636",
+      "start": 8988,
+      "jp": 9010,
+      "en": 9013,
+      "close": 9162,
+      "retained": "B4C"
+    },
+    "79912": {
+      "event": "636",
+      "route": "follow636",
+      "start": 9742,
+      "jp": 9752,
+      "en": 9753,
+      "close": 9882,
+      "retained": "B4C"
+    },
+    "79917": {
+      "event": "636",
+      "route": "follow636",
+      "start": 9888,
+      "jp": 9898,
+      "en": 9899,
+      "close": 10062,
+      "retained": "B4C"
+    },
+    "79928": {
+      "event": "636",
+      "route": "follow636",
+      "start": 10140,
+      "jp": 10154,
+      "en": 10155,
+      "close": 10242,
+      "retained": "B4C"
+    },
+    "80126": {
+      "event": "636",
+      "route": "follow636",
+      "start": 13507,
+      "jp": 13516,
+      "en": 13516,
+      "close": 13662,
+      "retained": "B4C"
+    },
+    "80215": {
+      "event": "637",
+      "route": "follow636",
+      "start": 14719,
+      "jp": 14733,
+      "en": 14735,
+      "close": 14922,
+      "retained": "B4C"
+    },
+    "39447": {
+      "event": "6E6",
+      "route": "follow6E6",
+      "start": 9523,
+      "jp": 9561,
+      "en": 9561,
+      "close": 9702,
+      "retained": "B47"
+    },
+    "39513": {
+      "event": "6E7",
+      "route": "passages6E7",
+      "start": 8146,
+      "jp": 8164,
+      "en": 8167,
+      "close": 8262,
+      "retained": "6E7"
+    },
+    "63418": {
+      "event": "722",
+      "route": "passages722",
+      "start": 7871,
+      "jp": 7894,
+      "en": 7894,
+      "close": 8032,
+      "retained": "722"
+    },
+    "63460": {
+      "event": "722",
+      "route": "passages722",
+      "start": 8631,
+      "jp": 8640,
+      "en": 8644,
+      "close": 8802,
+      "retained": "722"
+    },
+    "63464": {
+      "event": "722",
+      "route": "passages722",
+      "start": 8807,
+      "jp": 8821,
+      "en": 8822,
+      "close": 8982,
+      "retained": "722"
+    },
+    "35685": {
+      "event": "75D",
+      "route": "extra75D",
+      "start": 8035,
+      "jp": 8040,
+      "en": 8040,
+      "close": 8142,
+      "retained": "75D"
+    },
+    "58427": {
+      "event": "840",
+      "route": "passages840",
+      "start": 1439,
+      "jp": 1463,
+      "en": 1463,
+      "close": 1562,
+      "retained": "840"
+    },
+    "58455": {
+      "event": "840",
+      "route": "passages840",
+      "start": 1744,
+      "jp": 1764,
+      "en": 1766,
+      "close": 1772,
+      "retained": "840"
+    },
+    "59399": {
+      "event": "847",
+      "route": "passages847",
+      "start": 9909,
+      "jp": 9913,
+      "en": 9913,
+      "close": 10028,
+      "retained": "847"
+    },
+    "59412": {
+      "event": "847",
+      "route": "passages847",
+      "start": 10099,
+      "jp": 10103,
+      "en": 10103,
+      "close": 10138,
+      "retained": "847"
+    },
+    "59425": {
+      "event": "847",
+      "route": "passages847",
+      "start": 10277,
+      "jp": 10281,
+      "en": 10281,
+      "close": 10316,
+      "retained": "847"
+    },
+    "59430": {
+      "event": "847",
+      "route": "passages847",
+      "start": 10332,
+      "jp": 10337,
+      "en": 10337,
+      "close": 10404,
+      "retained": "847"
+    },
+    "59437": {
+      "event": "847",
+      "route": "passages847",
+      "start": 10479,
+      "jp": 10492,
+      "en": 10498,
+      "close": 10559,
+      "retained": "847"
+    },
+    "59526": {
+      "event": "847",
+      "route": "passages847",
+      "start": 12586,
+      "jp": 12589,
+      "en": 12590,
+      "close": 12762,
+      "retained": "847"
+    },
+    "60052": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 7946,
+      "jp": 7964,
+      "en": 7964,
+      "close": 8032,
+      "retained": "84C"
+    },
+    "60073": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 8148,
+      "jp": 8160,
+      "en": 8160,
+      "close": 8262,
+      "retained": "84C"
+    },
+    "60177": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 9891,
+      "jp": 9905,
+      "en": 9905,
+      "close": 10062,
+      "retained": "84C"
+    },
+    "60185": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 10069,
+      "jp": 10106,
+      "en": 10111,
+      "close": 10242,
+      "retained": "84C"
+    },
+    "60198": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 10248,
+      "jp": 10270,
+      "en": 10270,
+      "close": 10422,
+      "retained": "84C"
+    },
+    "60214": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 10609,
+      "jp": 10614,
+      "en": 10614,
+      "close": 10782,
+      "retained": "84C"
+    },
+    "60434": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 14029,
+      "jp": 14042,
+      "en": 14042,
+      "close": 14202,
+      "retained": "84C"
+    },
+    "60443": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 14210,
+      "jp": 14229,
+      "en": 14229,
+      "close": 14382,
+      "retained": "84C"
+    },
+    "60487": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 15109,
+      "jp": 15118,
+      "en": 15118,
+      "close": 15282,
+      "retained": "84C"
+    },
+    "60639": {
+      "event": "84C",
+      "route": "deep84C",
+      "start": 17629,
+      "jp": 17648,
+      "en": 17648,
+      "close": 17802,
+      "retained": "84C"
+    },
+    "61063": {
+      "event": "852",
+      "route": "deep852",
+      "start": 12227,
+      "jp": 12241,
+      "en": 12241,
+      "close": 12402,
+      "retained": "852"
+    },
+    "61089": {
+      "event": "852",
+      "route": "deep852",
+      "start": 13127,
+      "jp": 13150,
+      "en": 13150,
+      "close": 13302,
+      "retained": "852"
+    },
+    "61192": {
+      "event": "853",
+      "route": "passages853",
+      "start": 8048,
+      "jp": 8063,
+      "en": 8064,
+      "close": 8142,
+      "retained": "853"
+    },
+    "61288": {
+      "event": "853",
+      "route": "passages853",
+      "start": 9172,
+      "jp": 9182,
+      "en": 9188,
+      "close": 9342,
+      "retained": "853"
+    },
+    "61709": {
+      "event": "859",
+      "route": "passages859",
+      "start": 10789,
+      "jp": 10799,
+      "en": 10805,
+      "close": 10962,
+      "retained": "85A"
+    },
+    "61751": {
+      "event": "859",
+      "route": "passages859",
+      "start": 11688,
+      "jp": 11700,
+      "en": 11701,
+      "close": 11862,
+      "retained": "85A"
+    },
+    "61876": {
+      "event": "85A",
+      "route": "passages85A",
+      "start": 9708,
+      "jp": 9722,
+      "en": 9726,
+      "close": 9882,
+      "retained": "85A"
+    },
+    "18331": {
+      "event": "8F1",
+      "route": "extra8F1",
+      "start": 7990,
+      "jp": 8007,
+      "en": 8007,
+      "close": 8032,
+      "retained": "8F1"
+    },
+    "18339": {
+      "event": "8F1",
+      "route": "extra8F1",
+      "start": 8039,
+      "jp": 8053,
+      "en": 8053,
+      "close": 8142,
+      "retained": "8F1"
+    },
+    "18378": {
+      "event": "8F2",
+      "route": "extra8F2",
+      "start": 7985,
+      "jp": 7992,
+      "en": 7992,
+      "close": 8032,
+      "retained": "8F2"
+    },
+    "30931": {
+      "event": "9FF",
+      "route": "extra9FF",
+      "start": 8821,
+      "jp": 8866,
+      "en": 8866,
+      "close": 8982,
+      "retained": "9FF"
+    },
+    "30970": {
+      "event": "9FF",
+      "route": "extra9FF",
+      "start": 9484,
+      "jp": 9499,
+      "en": 9499,
+      "close": 9522,
+      "retained": "9FF"
+    },
+    "31616": {
+      "event": "A16",
+      "route": "followA16",
+      "start": 9954,
+      "jp": 9959,
+      "en": 9959,
+      "close": 10010,
+      "retained": "B47"
+    },
+    "44431": {
+      "event": "A22",
+      "route": "passagesA22",
+      "start": 8005,
+      "jp": 8012,
+      "en": 8012,
+      "close": 8032,
+      "retained": "B4B"
+    },
+    "44444": {
+      "event": "A22",
+      "route": "passagesA22",
+      "start": 8143,
+      "jp": 8176,
+      "en": 8182,
+      "close": 8262,
+      "retained": "B4B"
+    },
+    "32328": {
+      "event": "AF3",
+      "route": "extraAF3",
+      "start": 8253,
+      "jp": 8290,
+      "en": 8290,
+      "close": 8485,
+      "retained": "AF3"
+    },
+    "32449": {
+      "event": "AF5",
+      "route": "passagesAF5",
+      "start": 8284,
+      "jp": 8290,
+      "en": 8302,
+      "close": 8357,
+      "retained": "AF5"
+    },
+    "71620": {
+      "event": "B59",
+      "route": "extraB59",
+      "start": 8759,
+      "jp": 8772,
+      "en": 8772,
+      "close": 8903,
+      "retained": "B59"
+    }
+  },
+  "screen_checks": 45,
+  "visited": 1131
+}

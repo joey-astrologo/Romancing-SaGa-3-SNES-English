@@ -1,5 +1,204 @@
 # Regression testing
 
+## Willow preview
+
+Use the verified Maple recording in `work/maple1` or pass its equivalent with `--reference`. Keep the Japanese battle recordings in `work/grove3/boss`. The first replay command records a new directory. The second rechecks the archived Willow run and exports the ROM and patch after verification.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.willow_preview --jobs 6
+python3 -B -m tools.willow_preview --recheck work/willow5 --preview
+```
+
+The [release log](../work/willow/release.log) counts the union of the [main suite](../work/willow/suite.log) and [Willow tests](../work/willow/fresh.log) against test discovery. All 758 distinct tests passed. The saved [replays](../work/willow5/results.json) used matching Maple, Japanese and pilot controls, including the original camp and battle comparisons and the read watch on Maple. The optional `--cached-controls` reuses matching earlier recordings. All candidate captures use the final Willow ROM.
+
+- [Battle panels](action-willow.md) cover ten attacking enemy labels, four translated action appearances, eight target draws and seven Doppelslasher announcements. Compare 126 action and HP records with Maple and Japanese Rev 1. Check 98 pairs of complete video RAM snapshots for the three Gwayne turns.
+- [Rewards](reward-willow.md) cover the two WP increases, Dragon Scale and the 76-aurum award. Use the separate checkpoint test for one through five digits. Check every digit, outline, background and neighboring tile.
+- [Camp](camp-willow.md) covers four controller routes and three assisted name cases. Keep the full Khalid trace through the destination. A change to actor dispatch exposed a regression on frame 21283 even though both boss fights passed.
+- The [Maple coverage](#maple-preview) continues for keyboard input, saves, party screens, battle effects, Skills and Spells. The main matrix covers 49 routes and 1,566 markers. The [separate expansion run](willow-expansion.md) checks 16 relocated events, a full directory and 57 field and file screens.
+- The unmodified Maple read watch covers 65 candidate regions. After exclusions, 9,557 bytes were available there. Willow uses 3,525 bytes, leaving 6,032 scattered bytes. This excludes the script gaps and establishes coverage only for the watched routes.
+
+## Maple preview
+
+Use the verified Cedar recording under `work/cedar1` or pass its equivalent with `--reference`. Keep the original Japanese boss recordings in `work/grove3/boss`. The release command rebuilds from the project inputs and checks the replays before exporting.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.maple_preview --jobs 6
+python3 -B -m tools.maple_preview --recheck work/maple1 --preview
+```
+
+The [verification log](../work/maple/verified.log) counts the union of the [main suite](../work/maple/base-tests.log) and [Maple tests](../work/maple/added-tests.log). All 732 distinct tests passed. The [replay results](../work/maple1/results.json) describe the exact combined cartridge. The recorded run reused matching Cedar, Japanese and pilot controls, including the keyboard input and camp baselines and the Cedar storage watch. The optional `--cached-controls` reuses the earlier matrix, natural forest and effect controls.
+
+- [Names](creation-maple.md) cover eight defaults and startup seeds, 15 edit frames, 41 setup screens and five MM fields. Ten controller runs enter five spellings as Julian and Sarah. Check the live colored preview, full name pixels and the name read by the dialogue renderer. Compare five additional assisted battle headers. ABC still reaches the first battle via controller input.
+- [Save and restart](../tools/maple_names.py) checks five game-written files against Cedar byte for byte and restarts each on three cores. The interrupt trace catches a partially published palette. The standard suite checks nine writes, 27 reloads, 171 screenshots, three-file overwrites and mixed English and Japanese slots.
+- [Party and menus](../tools/skill_strips.py) verify both versions of the name field, the reused actor graphics in memory, 539 skill and spell draws, 264 list screens, ten natural menu screenshots and six party switches.
+- [Combat](battle-maple.md) compares 126 action and HP records with Japanese Rev 1 and Cedar, seven speech timings, eight target draws and the two victory replies. Earlier command, actor and enemy checks still run, including 31 animation frames each for Stun, Miss and Blind.
+- [Camp](camp-maple.md) verifies 71,020 frame samples and 127 screenshot pairs on four controller routes plus three assisted cases. The full matrix checks 49 event routes and 1,541 dialogue markers.
+- The storage watch scans 69 candidate spans at least 96 bytes long. It reserves three additional observed bytes at FF:F760, F9:9E48 and FD:DFA0. Of 11,026 candidate bytes, 1,436 are allocated and 9,590 remain scattered. They require further checks on other maps. The script budget is separate.
+- The [expanded trials](maple-expansion.md) check both the two-event direct table and a complete indexed pool. Only the 4 MiB cartridge is eligible for export.
+
+## Cedar preview
+
+Use the verified Grove recordings under `work/grove3` or supply an equivalent directory with `--reference`. Rebuild from the clean Japanese Rev 1 inputs. Add `--preview` to export only after the replay checks pass.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.cedar_preview --jobs 6
+python3 -B -m tools.cedar_preview --recheck work/cedar1
+```
+
+The [combined recording](../work/cedar1/results.json) uses fresh Cedar runs. The optional `--cached-controls` reuses matching Japanese, pilot, Grove forest and battle effect controls. The recorded run also reused the seven Grove camp cases and two instrumented Grove boss fights. The [verification log](../work/cedar/verified.log) checks that the [main run](../work/cedar/base-tests.log) and [Cedar tests](../work/cedar/added-tests.log) together cover every discovered test. Count each test once.
+
+- [Keyboard](creation-cedar.md) checks eight displayed defaults, 15 edit frames, 41 setup screens, eight startup seeds and five fields for MM across a save and reload. In party switches both cartridges use the updated high-resolution alphabet. The separate Grove forest comparison checks every letter in Monika and allows changes only in the two outer columns of M. All other surrounding pixels must match.
+- [Commands](battle-cedar.md) and [boss targets](target-cedar.md) check the enlarged list, eight selection draws, seven unchanged announcements, both replies and the complete Grove event traces. Compare 126 action and HP records with Japanese Rev 1 as well. Keep the ten earlier action traces, 11 earlier enemy draws, 32 actor headers and the 31 frames each for Stun, Miss and Blind.
+- [Mikhail’s promise](camp-cedar.md) checks four controller routes and three assisted cases. The previous script prefix moved by 210 bytes. The verifier shifts the previous ROM addresses while keeping WRAM references fixed. Check all 58 new dialogue markers and the live Loanne lookup. The full suite covers 36 core starts, nine Mesen openings, 49 event routes and 1,527 markers.
+- Also compare 539 Skills and Spells draws, 264 screens, 18 heading views and six party switches. Test nine save writes, 27 reloads, six mixed-file restarts, six custom or legacy imports and the forest save.
+
+### Short castle capture on Cedar
+
+The [first screenshot](../work/cedar/early/0/passages840/cue1771.png) again showed a partial word at 1771. Unlike the [earliest Brook runs](#short-castle-pause), all four video-memory records were available. They matched every byte of the complete runs. Keep the same three-frame screenshot requirement. The [recorder](../tests/mesen/linked.lua) now pauses the host briefly on frames 1768–1773 to give Mesen time to deliver video during fast-forward. All [three fresh runs](../work/cedar/pace.log) passed with unchanged script calls, window logs, input and frame numbers, 12 complete tile samples and nine complete screenshots.
+
+### Two discarded bytes at setup
+
+In addition to 591 protected startup reads and the room read, the [Grove watch](../work/cedar1/space/watch4C0/access.tsv) caught F9:9E48 at frame 605 and E6:ED08 at frame 693. These are the high bytes of the last indexed 16-bit loads from the [star and weapon tables](../asm/creation_grove.asm). Both instructions immediately mask off the high byte before the store. The second byte also starts Cedar’s keyboard routine.
+
+The [Grove](../work/cedar1/space/grove/edges.tsv) and [Cedar](../work/cedar1/space/cedar/edges.tsv) probes record the accumulator before and after each AND. The last star word is FF00 on both. The last weapon word changes from FF00 to A000. Both stores still receive 0000. The [verifier](../tools/cedar_storage.py) checks both instruction sequences, registers, addresses, input bytes and stored values. The full watch requires exactly 594 reads in order. Any additional read still fails.
+
+## Grove preview
+
+Use the clean Japanese Rev 1 image and the verified Brook recording in `work/brook1`. The checks compare menu screens, combat records and storage traces against that build. Supply an equivalent recording with `--reference` if needed.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.grove_preview --jobs 6
+python3 -B -m tools.grove_preview --recheck work/grove3
+```
+
+Add `--preview` to export after verification. A fresh run with `--cached-controls` reuses verified Japanese and pilot recordings and the Brook forest menu. The [combined replay](../work/grove3/results.json) also reused the seven Brook camp controls. It recorded both the Japanese and Brook battle effects again. All candidate recordings use the final cartridge. See the [unit test log](../work/grove/full-tests.log) and [final verification](../work/grove/verified.log).
+
+- [Character creation](creation-grove.md) covers 20 default, declined and custom setup screens plus 21 selection changes, eight startup seeds and the three walking poses for each actor. Retain the six party switches and 18 heading screens.
+- [Battle names](battle-grove.md) checks 32 header draws, 78 command transfers and 29 screenshots. The ABC route retains the original keyboard name. Its new Snes9x reference differs only at Khalid’s name, within x31–85 and y7–21. All ten battle actions must match Brook, including the intermediate damage on Punch. The [assisted victories](battle-grove.md#victory-routes) compare 126 HP and action samples with Japanese Rev 1. The [enemy target test](target-grove.md) checks 11 target draws and nine combat samples.
+- [Battle effects](../tools/grove_effects.py) compares 202 sprite, palette and VRAM samples directly to Brook. Also check the original Japanese image, with the expected English tiles loaded. On frames 11095–11097, after Stun, four background palette entries in Brook differ from Japanese. Both sets of values are checked explicitly. The sprite palette stays identical. Use the separate assisted Eye Gouge route for Blind. All three labels have 31 verified sprite frames each.
+- [Mikhail’s reply](camp-grove.md) covers four normal input schedules and three assisted cases. Confirm the three pauses, both scrolls and live names. Check the 77 draw markers for the warning and reply on Mikhail’s opening, plus the greeting, Sinon response and departure. The overall replay covers 36 core starts, nine Mesen starts and 49 event routes with 1,469 markers. Repeat the [short castle pause](#short-castle-pause) three times.
+- Compare 539 earlier Skills and Spells draws and 264 screenshots. Retest nine writes, 27 reloads, six mixed-file restarts, six custom or legacy name imports and the forest save. The [storage watch](../tools/brook_storage.py) protects 22 candidate regions on Brook and requires 591 startup reads plus one room read in the reserved areas.
+
+## Brook preview
+
+Use the original Japanese inputs and the verified Vale recording under `work/vale2`. The replay uses that recording for the earlier Skills screens and storage comparison. An alternate recording can be supplied with `--reference`.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.brook_preview --jobs 6
+python3 -B -m tools.brook_preview --recheck work/brook1
+```
+
+Add `--preview` to export after verification. A fresh run with `--cached-controls` reuses matching Japanese and pilot traces and the Vale forest menu capture. The [recorded comparison](../work/brook1/results.json) also used the seven Vale controls from the standalone [camp replay](camp-brook.md). All candidate routes ran on Brook. The [650 existing tests](../work/brook/base-tests.log) and [15 Brook tests](../work/brook/added-tests.log) together cover every discovered test.
+
+- [Opening roster](creation-brook.md) covers 31 screen pairs, 68 roster transfers, eight startup seeds, a declined confirmation and the eight-W name case. Keep the six party switches, ABC battle and Japanese name imports.
+- [Battle comparisons](battle-brook.md) cover 876 paired samples on six new branches, 27 command transfers and five speech bubbles. The older techniques add 447 samples. Four sword tests replace one active battle skill after loading a checkpoint. The other six actions use normal input.
+- [War camp](camp-brook.md) checks four controller routes and three assisted pairs. Track the 31 additional draws in Mikhail’s opening separately from the greeting, Sinon lookup and departure. The matrix covers 36 core starts, nine Mesen openings, 49 event routes and all 1,423 dialogue markers.
+- Compare 539 earlier Skills and Spells draws and 264 screenshots with Vale. Repeat nine save writes, 27 reloads, six mixed-file restarts and the forest save.
+- [Storage](../tools/brook_storage.py) checks 24 candidate regions on Vale. Require the 591 startup reads and one room read previously observed, then compare page 9 and the script traces with the ordinary Vale recording. Do not treat a clear watch on one route as proof of safety on every map.
+
+### Short castle pause
+
+Two early captures on line 58455 ended with part of “again” at [frame 1771](../work/brook1/first-840/cue1771.png). The complete word appeared on the [following frame](../work/brook1/first-840/cue1772.png). The [Names build](preview-names.md) previously showed similar variation. We did not collect tile records on those first two runs, so the cause remains unknown.
+
+Brook now records three separate replays before the main group of workers. Each must reproduce the exact letter patterns in video memory on frames 1770–1773, including the final block, and the exact foreground in all three screenshots from 1771–1773. The first full recording supplies the event 840 comparison. All twelve tile samples and all nine screenshots passed on the [instrumented runs](../work/brook1/castle/0/passages840/cue1771.png). The interpreter advances on frame 1772 in every recording. Retain the early failures in `work/brook1/first-840` and `work/brook1/repeat` for comparison.
+
+## Vale preview
+
+Run the full offline suite and the emulator replay from the project root. The last command verifies the existing [Vale captures](../work/vale2/results.json) without launching new games.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.vale_preview --jobs 6
+python3 -B -m tools.vale_preview --recheck work/vale2
+```
+
+The [recorded checks](../work/vale2/confirmed.log) cover 650 distinct offline tests. The [full run](../work/vale2/tests.log) passed 648. Two tests added during that run passed in the [startup watch](../work/vale2/watch-tests.log) and [replay timing](../work/vale2/linked.log) suites. The first deep852 replay reached the wall timeout under load. The [rerun](../work/vale2/retry.log) completed all 16,500 frames with the original inputs and checks. Long replays now scale the timeout with their frame count. The six [branch checks](../work/vale2/branch.log) also passed after isolating the branch frame limit from the optional override.
+
+Add `--preview` to export the ROM and IPS after verification. A fresh run uses the prior Skills recordings in `work/ridge2`. Supply `--reference` for another verified Ridge run. The recorded run reused matching Japanese and pilot comparisons, Ridge camp captures and the Ridge forest menu control. The candidate side ran on the final Vale image.
+
+- [Character selection](creation-vale.md) checks all eight startup seeds, 68 transfers, a declined confirmation and a custom eight-W name. Compare six party switches, the forest save and all nine Skills headings.
+- [Martial arts and wards](tech-final.md) check 98 draws and 63 screenshot pairs. The older Skills and Spells lists check another 441 draws and 201 screens against Ridge. Keep the unmodified Squall and Sweep test as a separate comparison.
+- [Monika’s introduction](camp-vale.md) checks 99 pairs of field screenshots and three assisted room scenarios. The ordinary opening replay checks 19 translated draws in this speech separately from the greeting and departure. Check all 1,392 markers across the 49 event routes.
+- The [storage check](skill-strips.md#vale-layout) expects 592 reads in the expanded watch on the route through event 4C0. Compare the trace, window timings, call log and page 9 buffer with the ordinary replay. Reject any extra access or missing startup read.
+- Verify 36 core starts and nine Mesen openings. Repeat nine save writes, 27 reloads and the six mixed-file restarts. Keep imported Japanese names and custom English names in the same test.
+
+## Ridge preview
+
+Run the unit tests and the combined emulator comparison from the project root.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.ridge_preview --jobs 6
+python3 -B -m tools.ridge_preview --recheck work/ridge2
+```
+
+The last command rechecks the recorded [Ridge run](../work/ridge2/results.json). Add `--preview` to a successful replay or recheck to refresh the private image and IPS. The original run reused the Japanese and pilot references, the matching Summit camp controls and the identical menu controls from the first candidate. The two-event expansion experiment uses the verified [Harbor recordings](../work/harbor3/results.json) independently of the Ridge cartridge.
+
+- The [menu tests](tech-next.md) compare staging buffers before and after every draw. They cover all 42 spells and 17 pages of equipped techniques. Category headings use a separate route with Khalid’s original techniques. The [profile checks](creation-lower.md) compare video memory, the default starts, a declined confirmation and the eight-W name case.
+- The short Mikhail opening capture includes seven draws of the departure speech. Check those exact frames separately from the 11 greeting draws. The full [camp checks](camp-north.md) use 95 pairs of controller screenshots, with additional assisted tests for changed names.
+- Verify the original pixel comparison for line 48606. The second replay of event 4C0 watches the 39 new Skills regions, including HiROM aliases. It requires exactly one read of FC:F279 at frame 9,385 and no accesses to the new regions. It compares the interpreter logs and tile buffer with the uninstrumented run.
+- The [direct directory trial](event-direct.md) checks both native fallback and a fully populated directory. The independent [strip reader](skill-strips.md) is tested separately from playable export.
+
+## Summit preview
+
+Run `python3 -B -m unittest discover -s tests -v` and `python3 -B -m tools.summit_preview --jobs 6` from the project root. The [runner](../tools/summit_preview.py) records fresh captures and compares the separate bank experiment with the verified [Harbor recordings](../work/harbor3/results.json). To check the original [Summit results](../work/summit1/results.json) again, use `python3 -B -m tools.summit_preview --recheck work/summit1`. Add `--preview` to either runner invocation to export the verified 4 MiB ROM and IPS. The exporter checks an application to clean Rev 1 and preserves older files.
+
+The first run used matching Japanese and pilot references and checked Harbor camp controls. The profile and skill controls remove the corresponding feature from the new image. The comparison for party switching also removes the new creation call, which depends on the direct redraw routine. The new five-list test is accompanied by the earlier seven weapon lists and six spell schools, including checks of both staging buffers at every draw. [Character creation](creation-stats.md) checks all eight default seeds, rejection and a maximum-length name. The separate ABC encounter and save tests retain their original references.
+
+The [escort test](camp-request.md) checks 83 paired controller screens and three assisted name cases. In the deep 852 replay the full 14-block row scrolls on the final block. The verifier checks the exact frame, cursor, window and return two frames later. Other blocks retain their same-frame check. The [event bank test](event-bank.md) runs independently on Harbor, with the old script locations erased and the directory in bank 41. Its report appears alongside the combined results.
+
+## Harbor preview
+
+Run the unit tests and combined emulator replay from the project root.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+python3 -B -m tools.harbor_preview --jobs 6
+```
+
+The [runner](../tools/harbor_preview.py) prints a fresh capture directory. For the original run use `python3 -B -m tools.harbor_preview --recheck work/harbor3`. Add `--preview` to either runner command to export the verified ROM and IPS. The export leaves earlier previews and save files in place. The [results](../work/harbor3/results.json) include hashes, paired checks and both experimental storage reports.
+
+The initial run reused the matching Japanese and pilot recordings plus checked Relay controls for the camp. Fresh runs record both sides. The [name test](creation-profile.md) compares all eight choices and cancellation, Snes9x startup seeds, an eight-letter name and the established four-frame ABC encounter references. The [Skills test](tech-list.md) equips seven lists temporarily. A second test replays all 42 spells through the same dispatcher, with exact staging buffers on both images. The controller-only party replay checks Squall and Sweep without changing the lists. Thomas’s walking poses on the wrap and confirmation screens must match previously observed portraits. The rest of the screen retains the normal comparison.
+
+The [camp test](camp-podorui.md) checks the timed pause, automatic line break, wait for input, script return and live name. Mikhail’s opening references the greeting relative to the validated start of event 852. Preserve the separate 49-scenario dialogue matrix and the three-core save suite. The [temporary storage cartridges](harbor-storage.md) check decoded bytes in Mesen and a directory at 41:0000 in Mesen, bsnes, bsnes 2014 Accuracy and Snes9x. Only the 4 MiB combined test image is exported.
+
+## Relay preview
+
+Run `python3 -B -m unittest discover -s tests -v` and `python3 -B -m tools.relay_preview --jobs 6`. The [runner](../tools/relay_preview.py) uses a fresh directory for a new run. Use `python3 -B -m tools.relay_preview --recheck work/relay1` to validate the first [Relay](preview-relay.md) captures again. Add `--preview` to either runner invocation to write the verified ROM and IPS beside Atlas.
+
+The original run used the matching Japanese and pilot reference recordings and hash-checked Atlas camp controls. The normal runner captures both sides from scratch. Each component comparison restores its original call sites and data while retaining the other changes. The creation test covers all eight default choices and a rejection. The switch test compares the English header at every intermediate frame. The spell sweep selects all 42 rows and wraps in each school. A second run follows the controller path without granting spells. The save tests include an independent Snes9x restart in Sinon Woodlands.
+
+The opening verifier checks the full new confirmation trace before normal event dispatch. In Mikhail’s opening it checks the new greeting and first wait separately from the 19 static opening passages. The [camp comparisons](camp-advance.md) include three assisted name substitutions and four controller runs. The [capacity check](../tools/relay_build.py) compares both marker maps and the event directory against the cartridge and checks each free script interval.
+
+## Atlas preview
+
+Run `python3 -B -m unittest discover -s tests -v` and `python3 -B -m tools.atlas_preview --jobs 6`. The [runner](../tools/atlas_preview.py) prints a fresh work directory. To check the original captures again, run `python3 -B -m tools.atlas_preview --recheck work/atlas3`. Add `--preview` to either invocation of the runner to export the ROM and IPS after verification. This leaves the previous builds and saves in place.
+
+The initial [Atlas run](preview-atlas.md) reused hash-matched pilot and Japanese references and the Field control captures for the camp. Atlas ran fresh. A normal run generates both sides. It checks nine Mesen openings, 36 core comparisons, 49 scripted routes, the entire 3,072-entry event directory and all 1,253 translated drawing markers. Four controller paths cover the camp with 71,020 frame samples. Three assisted comparisons exercise live names. The Japanese, Field and Atlas save checks cover nine writes and 27 reloads across three cores. The unchanged Loanne Palace screens retain their Field references.
+
+The paired menu tests remove one component at a time. The [location sweep](../tools/place_check.py) covers both callers and all 256 indices. An independent [forest save](../tools/forest_save.py) compares unmodified controller runs on Snes9x through a restart. The status test checks all 28 titles, opening profile and transition into equipment. An additional six-member test steps through the entire party and checks intermediate title frames. The spell test opens each party member’s list and checks Thomas’s fallback to Sweep. His first frame can show either of two known portrait poses.
+
+## Field preview
+
+Run `python3 -B -m unittest discover -s tests -v` and `python3 -B -m tools.field_preview --jobs 6` for the [Field preview](preview-field.md). The [runner](../tools/field_preview.py) prints its working directory. Add `--preview` to export the checked files. Use `python3 -B -m tools.field_preview --recheck work/field3` for the initial Field recordings, or supply another complete run directory. The command reconstructs the ROM, checks its identity, verifies the captures and writes the report and galleries.
+
+The menu comparisons isolate the changed calls. The Skills control retains the equipment reader, and the equipment control retains the Skills graphics transfer. The [field replay](../tools/field_check.py) checks 54 screen pairs and all 32 formation records. The [save comparisons](../tools/slot_check.py) keep Roster as the previous version and require the file screens to match exactly. The [custom-name replay](../tools/player_check.py) has a separate extended Field schedule. The earlier Names and Roster checks keep their original frames.
+
+## Roster preview
+
+Run `python3 -B -m unittest discover -s tests -v` and `python3 -B -m tools.roster_preview --jobs 6` for the [Roster preview](preview-roster.md). The [runner](../tools/roster_preview.py) prints its working directory. Use `--recheck work/roster1` to verify existing recordings from the first run or substitute the new directory. Add `--preview` to publish the named ROM and IPS after verification. The runner writes a JSON report in that directory and a [self-contained gallery](../work/roster-preview.html).
+
+The [save checks](../tools/slot_check.py) reuse the original screen hashes outside four edited screens per core. The [new references](../tests/mesen/roster-slots.json) cover menu, slots, saved and load. Additional controller checks compare exact Bold pixels, both highlight colors, unchanged data on cancellation and all three file choices. The custom-name compatibility tests and the three-file Snes9x tests use separate temporary saves.
+
+## Names preview
+
+Run `python3 -B -m tools.names_preview --jobs 6` for the [combined keyboard and battle checks](preview-names.md). Add `--preview` to publish after verification. The [runner](../tools/names_preview.py) supports `--recheck "<run directory>"`. The keyboard-to-battle path uses only controller inputs. The seven additional battle widths and the post-load dialogue command use assisted fixtures. The [slot tests](../tools/player_check.py) also check six imports of English and Japanese custom saves on three cores.
+
 Keep a verified Japanese playthrough for each translated feature. Run the same player actions on the English build, allowing extra time for text. Compare the important game state at each checkpoint and review the English layout separately. The main suite uses a byte-identical Japanese Rev 1 image with [event 846](opening.md) and [event 401](dialogue.md#the-choice-in-monikas-room) reassembled from SQLite. Optional fan ROM comparisons cover the business interface.
 
 ## Run locally
@@ -15,10 +214,10 @@ python3 -m tools.regression --combined --saves --relocation --font --battle --bu
 
 Both regression commands run the unit tests first. The shorter command runs 11 Mesen sessions. The longer command runs 233 sessions. The separate builds add 16 dialogue cases, five English room cartridge replays, nine first-line replays, ten storm replays, ten live name replays, ten upper window replays, ten complete opening replays, five room relocation replays, 11 opening relocation sessions, two room font previews, two opening layout replays, two combat replays, one isolated business replay and 60 libretro sessions. The [combined cartridge](combined.md) adds 15 Mesen and 54 libretro sessions. The `--combined` option includes `--finale` and `--english`. The `--finale` option includes `--upper`. The `--upper` option includes `--name-window`. The `--name-window` option includes `--storm`. The `--storm` option includes `--first-line`. The `--first-line` option includes `--layout` and `--opening-relocation`. The `--saves` option includes `--english` and `--cores`. Each of `--english`, `--font`, `--layout`, `--opening-relocation` and `--relocation` includes `--dialogue`. Add `--references` to include the English v0.30 and Spanish v1.0 business replays for 235 sessions in total. This flag implies `--business`. A missing emulator, a skipped unit test, a modified source ROM or a missing comparison fails the requested run.
 
-For all 442 gameplay, boot and save runs plus four exhaustive Mesen lookup tests, run
+For all 511 gameplay, boot and save runs plus four exhaustive Mesen lookup tests, run
 
 ```sh
-python3 -m tools.regression --integrated --directory --storage --saves --references --font --relocation --battle --jobs 8
+python3 -m tools.regression --bold --integrated --directory --storage --saves --references --font --relocation --battle --jobs 8
 ```
 
 - Set `MESEN_BIN` to the Mesen executable if it differs from `/Applications/Mesen.app/Contents/MacOS/Mesen`. The runner uses the Lua test runner.
@@ -39,7 +238,7 @@ python3 -m tools.regression --integrated --directory --storage --saves --referen
 | Business | [Pidona Fisheries](business.md), company and prompt addresses, fee, rival bid, estimate and funds raised | Normal unlock, cancellation, final payments, ownership, persistence and English layout |
 | Story and release | Opening milestones only | Route and quest matrix, outcomes, endings, credits, proofread English, SNES and FXPak Pro playthrough |
 
-The 233-session command compares 1,447 images or regions. The separate builds account for 1,032 comparisons across 98 Mesen opening checks, 40 first-line checks, 87 storm checks, 119 live name checks, 127 upper window checks, 145 complete Mesen opening checks, 60 full opening frames on the three cores, 48 checks in the bank FC relocation sessions, 26 checks in the two opening layout replays, 34 additional dialogue checks, nine English cartridge checks, six checks during the font preview runs, nine relocated scenes or regions, 72 core boot frames, 18 full English room frames on those cores, 24 save and 90 restart screens, two battle labels, nine Tomahawk checks and nine business screens. The combined build adds 154 Mesen checks, 114 core boot and scene checks and 147 save and restart checks. The optional English reference adds nine more for 1,456. The storage, directory and integrated trials each add another 415, bringing the full count to 2,701. Spanish checks the renderer calls and game state. Its screenshots are diagnostic only. Some checkpoints repeat with different SRAM fills. These totals count comparisons. Some scenes appear more than once.
+The 233-session command compares 1,447 images or regions. The separate builds account for 1,032 comparisons across 98 Mesen opening checks, 40 first-line checks, 87 storm checks, 119 live name checks, 127 upper window checks, 145 complete Mesen opening checks, 60 full opening frames on the three cores, 48 checks in the bank FC relocation sessions, 26 checks in the two opening layout replays, 34 additional dialogue checks, nine English cartridge checks, six checks during the font preview runs, nine relocated scenes or regions, 72 core boot frames, 18 full English room frames on those cores, 24 save and 90 restart screens, two battle labels, nine Tomahawk checks and nine business screens. The combined build adds 154 Mesen checks, 114 core boot and scene checks and 147 save and restart checks. The optional English reference adds nine more for 1,456. The Bold build and the storage, directory and integrated trials each add another 415, bringing the full count to 3,116. Spanish checks the renderer calls and game state. Its screenshots are diagnostic only. Some checkpoints repeat with different SRAM fills. These totals count comparisons. Some scenes appear more than once.
 
 Mesen writes and reads back 8 KiB of SRAM before the first instruction. The bsnes2014 and Snes9x workers check the injected memory buffer. Standard bsnes uses a private SRAM file and checks the resulting size. Its in-memory contents are not observable through this worker. The separate `--saves` cases verify persistence through an actual restart.
 
@@ -113,11 +312,137 @@ Combining `--english` and `--cores` adds the [English compatibility tests](engli
 
 `--combined` builds [both translated events](combined.md) from the same verified input. The runner compares all 15 Mesen traces and the captured tiles with the corresponding separate cartridges. With `--cores` it checks 24 more paired sessions, including both name paths, the transition to `848`, both room choices and all four SRAM fills. See `combined.pairs` and the `*-combined-*` cases. The combined cartridge uses the original visual references for each scene.
 
+## Three-event build
+
+Run `python3 -m tools.ride_check "<passing Bold directory>" --jobs 8` after the two-event `--bold --saves` run. This [separate suite](ride.md) exercises the three-event reference in 47 gameplay and startup sessions, 36 save sessions and two CPU sweeps. Its report and [gallery](../work/monika-ride.html) are separate from the earlier tests.
+
+## Four-event build
+
+Run `python3 -m tools.arrival_check "<passing ride directory>" --jobs 8` with the output of the three-event suite. The [arrival suite](arrival.md) checks the first two tavern speeches against the preceding build. It includes six fresh tavern references, 41 paired cases, six additional libretro runs, 36 save sessions and two selector sweeps. Open [the comparison](../work/arrival.html) for the two arrival windows.
+
+Run `python3 -m tools.exchange_check "<passing arrival directory>" --jobs 8` to check the [exchange reference](exchange.md). The suite compares the 41 existing cases, adds two pairs for Thomas and Ellen with unedited names, and runs six additional core sessions, 36 save sessions and two selector sweeps. The [gallery](../work/exchange.html) shows the overlapping windows and the handoff to Japanese.
+
+Run `python3 -m tools.kitchen_check "<passing exchange directory>" --jobs 8` for the [kitchen reference](kitchen.md). It checks 44 paired cases, including an eight-character Sarah, plus six additional core sessions, 36 save sessions and two selector sweeps. The [gallery](../work/kitchen.html) shows both pauses, the window in motion and both branches.
+
+Run `python3 -m tools.ship_check "<passing kitchen directory>" --jobs 8` for the [ship reference](ship.md). The 44 paired cases cover both exits and include default and edited names. Six further runs check Julian on three libretro cores. The suite also repeats 36 save sessions and two selector sweeps. The [gallery](../work/ship.html) shows the ports, both answers and the transition to Japanese.
+
+Run `python3 -m tools.ending_check "<passing ship directory>" --jobs 8` for the [current playable build](tavern-end.md). The 45 paired cases add an eight-character Julian and check the final five pauses. Six additional core runs continue into event `84C`. The suite repeats 36 save sessions and two selector sweeps. The [gallery](../work/tavern-end.html) includes both versions of Julian’s name.
+
+Run `python3 -m tools.batch` for the [offline dialogue measurements](batch.md). Row encoding and pixel checks do not require an emulator.
+
+Run `python3 -m tools.window_batch` to generate the [window analysis](batch.md#using-the-sfc-window-table). Run `python3 -m tools.window_check --jobs 6` to replay ten Japanese sessions and two castle trials in Mesen. The [gallery](../work/window-review.html) contains four screenshots and the proposed English rows. The [pinned checks](../tests/mesen/windows.json) cover the replay counts and screenshot masks. Neither command exports a build.
+
+Run `python3 -m tools.linked_check --jobs 4` for the [linked event checks](batch.md#linked-events). Four separate Mesen sessions share a 528-step room trace. Two follow Japanese calls through the first returned pause. Two compare Japanese and English crew dialogue through the end of the event. The [reference](../tests/mesen/linked.json) pins the trial image, event traces, stack records, tile dumps and the lower 128 rows of each screenshot. The light above the text animates independently. The [gallery](../work/linked-review.html) embeds all six full captures. These sessions use the room interaction to trigger the scripts and run separately from the release matrix.
+
+Run `python3 -m tools.branch_check --jobs 6` for the [inline branch checks](batch.md#inline-branches). Two Japanese runs verify the word selected by flag A9, the return address and the resumed cursor. Four runs pair the original bargaining menu with a temporary English counteroffer on both choices. The checker compares command addresses, frames, selected rows, amounts, all 108 English tiles and the handoff to event `046`. The [references](../tests/mesen/branches.json) cover the event and stack traces, screenshots below the animated room light and tile dumps. Menu comparisons normalize only the brightness of the red selection while checking its shape and row. The [gallery](../work/branch-review.html) embeds eight full screenshots.
+
+Run `python3 -m tools.alphabet_check --jobs 4` for the [expanded Bold checks](batch.md#expanded-bold). Four Mesen sessions verify 432 sample tiles and 224 tiles for the timed Masquerade speech. The checker compares 202 dispatch and return records per language, including saved script addresses and limits. The [references](../tests/mesen/alphabet.json) pin the images, screenshots below the animated light, tile dumps and traces. The [gallery](../work/alphabet-review.html) includes a searchable Mode 5 preview. Unit tests check each character at 16 block offsets, preserve the playable width and mask tables and check 159 name widths against the business menu budget.
+
+## English after a call
+
+Run `python3 -m tools.return_check --jobs 6` for the [script address checks](batch.md#english-after-a-call). The [references](../tests/mesen/returns.json) cover 14 temporary cartridge hashes, eight Mesen sessions, 44 screen and tile captures and all call records. The screen checks omit only the independently flickering 6 × 7 room light. The [gallery](../work/return-review.html) includes 12 screenshots and four complete text layers from video memory.
+
+Each pair must agree on transfers, frame numbers, stack depth, saved addresses, script limits and window selection after accounting for the relocated commands. The observer checks each entry into the Japanese renderer at `FF:1FFC` against the glyph trace. The tests require all 57 English blocks to take the custom path and all 363 other draws in the trials to use the Japanese path. The Masquerade pair must also reproduce the existing alphabet references. [Unit tests](../tests/test_returns.py) cover interval boundaries, invalid tables, dispatch padding, the gaps between replacements and RAM names.
+
+## Voices in the dark
+
+Run `python3 -m tools.rescue_check --jobs 6` for the [rescue branches](batch.md#voices-in-the-dark). Four Mesen sessions pair each Japanese route with a temporary English trial. The [references](../tests/mesen/rescue.json) cover both trial images, the interpreter and event traces, and 86 full screenshots with matching tile captures. The checker verifies all 460 tile positions across the five English passages, including unused space. It checks every other captured page against Japanese. The [gallery](../work/rescue-review.html) embeds ten full frames.
+
+Four more Japanese runs start `48F` from the room interaction and vary the input at `7E:F300` for the indirect reader. They check the live cursor, RAM buffer length and return to `FB:334C`. The [unit tests](../tests/test_rescue.py) check pointer byte order, empty input, malformed commands, both outgoing jumps and the timed one-row window. The checks stop before playing through the following events.
+
+## Items and equipment
+
+Run `python3 -m tools.party_check --jobs 5` for the [inventory and equipment checks](batch.md#items-and-equipment). Nine Mesen runs cover two paired Eraticator paths and five Japanese controls. The [references](../tests/mesen/party.json) pin the temporary cartridge, call and event traces, inventory snapshots, and seven pages per language on the reward path. The checker compares all 108 tile positions for the English reply and retains the six surrounding Japanese pages. The screenshot comparison excludes the room’s small flickering light. The [gallery](../work/party-review.html) embeds four captures.
+
+The [unit tests](../tests/test_party.py) check branch destinations, truncated operands, command boundaries, a duplicate or missing reward, unexpected inventory writes and the storage limit. The equipment fixtures seed a single party member in temporary emulator memory. Natural party recruitment, full quest routes and hardware remain open.
+
+## Dialogue choices
+
+Run `python3 -m tools.menu_check --jobs 7` for the [six menu events](batch.md#dialogue-choices). The [controller script](../tests/mesen/menus.lua) starts at the room interaction with controlled flags. Sixteen Mesen sessions pair every battle and training selection in Japanese and English. Ten Japanese sessions cover three choices each in `033` and `447` and both queued actions in `478` and `528`.
+
+The [references](../tests/mesen/menus.json) cover both trial images, event transfers, Japanese dispatches and menu video memory. Each pair must agree on dispatch timing, destinations, saved returns and window selection through the first command after selection, accounting for relocation. The checker compares the 224 tile patterns on each English screen against Bold, checks the tile indices and palettes of the drawn blocks and verifies the visible letters and highlight. The [gallery](../work/menu-review.html) embeds all 16 paired captures. [Unit tests](../tests/test_menus.py) cover original bytes, table lengths, inherited windows and trial edits.
+
+## The Tornado
+
+Run `python3 -m tools.grant_check --jobs 7` for [the Tornado scenes](batch.md#the-tornado). Nine Mesen sessions use the room interaction. Two Japanese and English pairs exercise the call to `853` and the jump to `858`. The [gallery](../work/tornado-review.html) shows the two replies side by side and includes the Japanese pages before and after them.
+
+The [references](../tests/mesen/grants.json) pin the trial image, event transfers, inventory snapshots, interpreter dispatches and the 28 supply-route captures in each language. The checker compares 808 interpreter records on the supply route and 776 on the alternate route after accounting for relocation. It verifies all 108 tile positions on each of the two English pages, including unused space. White foreground masks across the full frames exclude the changing lamp colors. Only pages 21 and 25 may change. All 27 pre-branch tile captures on the alternate route must match their respective supply runs.
+
+Five more Japanese runs cover the clear in `858`, ordinary grants in `853`, a packed bag, a capped stack and a capped grant in `859` that leaves a newline without an active window. The [fixture](../tests/mesen/grants.lua) changes the bag just before the last grant in the three stress cases. The [unit tests](../tests/test_grants.py) check window states, jump destinations, malformed grant paths, inventory changes and the draw budget. The replays stop at specific interpreter checkpoints. Full playthroughs and hardware checks remain open.
+
+## The arrest and a changing name
+
+Run `python3 -m tools.extended_check --jobs 7` for [the three extended commands](batch.md#the-arrest-and-a-changing-name). The [room fixture](../tests/mesen/extended.lua) sets the flags for the tested paths and varies the inputs to the original handlers. The [references](../tests/mesen/extended.json) cover two temporary images, Japanese command and event traces, memory snapshots, white foreground pixels and video memory. The [gallery](../work/extended-review.html) embeds ten full frames.
+
+- Four arrest runs pair Japanese and English with the usual inventory and a second case with protected equipment and nearly full storage. Each pair compares 460 interpreter records, 17 screens, all eight worn slots, 32 bag slots and 256 storage counts.
+- Two Japanese runs check the transfer from `412` through `B59` into `B60` and an addition with a carry across the low word.
+- Six runs pair both languages with a table name, an eight-byte RAM name and an empty name. The checker compares ten pages per run and verifies the name buffer, glyph addresses, return address and cursor. Each English span has its own expected event ID because a call separates the speeches.
+
+[Unit tests](../tests/test_extended.py) cover command boundaries, protected items, storage saturation, carry, empty names and both speaker switches. The tests start at the room interaction. Natural routes, other party compositions and English name entry remain open.
+
+## Bank and ending
+
+Run `python3 -m tools.bank_check --jobs 8` for 16 Mesen sessions covering [the last two sample events](batch.md#bank-and-ending). The [fixture](../tests/mesen/bank.lua) enters the original script from the room interaction and seeds the wallet and savings or the test name. [Controller input](../tests/mesen/menus.lua) selects the bank rows. The [gallery](../work/bank-review.html) hides the ending behind a spoiler toggle.
+
+The [references](../tests/mesen/bank.json) cover both temporary images, event and command traces, bank balances, menu tiles and the six timed snapshots per ending. The bank checker validates the initial comparison, both selected rows, the wallet plus savings before the cap, the destination event and the final balances. It checks the prompt, both labels and the selected palette. The full-wallet run bypasses all three replacements.
+
+The ending checker models every original Japanese draw. The paired replays verify the original name bytes and draw times with the name cursor adjusted for the English lead-in. They compare all 148 English block visits, the 4 or 8 stock name glyphs, the saved return to the narration and the six waits. For each timed screen, the checker builds the expected English foreground, Japanese name, outlines and tile numbers for all rows drawn so far. The final pause must keep row twelve visible. [Unit tests](../tests/test_bank.py) cover both gate targets, invalid templates, wallet conservation, drawing budgets and name space.
+
+## Longer dialogue
+
+Run `python3 -m tools.window_batch` to refresh the local candidates. Run `python3 -m tools.longer_check --jobs 8` for [44 Mesen replays](../tools/longer_check.py) and the [gallery](../work/longer-review.html). The [unit tests](../tests/test_longer.py) compare the 29 additional replacements against the exact timing baseline, Steam wording, window limits, unchanged prior payloads and [reference cartridges](../tests/mesen/longer.json). The castle and return suites request the exact timing baseline to keep their earlier trials reproducible.
+
+Two sample runs show all 29 passages with matching slot, size, implicit opening behavior, wait or input pause and close. They check visible pixels, tile data, marker visits and controller timing. Another 42 sessions run the Japanese and English event scripts in pairs. Event `840` runs during startup and must enter `841` on frame 3474. The room interaction starts the other 20. The [fixture](../tests/mesen/linked.lua) sets flags for `54E`, `5B8`, `636` and `722`. Each pair checks the actual text addresses, retained event ID, window state, wait and close through the last target line. See [timing changes and placement limits](batch.md#longer-dialogue). The suite leaves the playable pilot unchanged.
+
+## Combined dialogue, inventory and sprites
+
+Run `python3 -m tools.command_preview --jobs 6 --preview` for the [Commands cartridge](preview-commands.md). The [runner](../tools/command_preview.py) checks 99 passages beyond the pilot, including one window clear before a name. It compares 259 equipment and inventory frames, 16 shop pairs, three equipment core frames and 18 battle rows. The [camp check](camp-trial.md) covers 3,072 selector lookups, 24,576 routing addresses and 224 speech tiles plus four controller schedules. The two assisted boss victories, status effects, map windows, opening routes and slot-one saves remain required. The [offline checks](../tests/test_item_stats.py) include clipping on shields, the profile timing regression, the rotating Tomahawk handle at scanline 182 and patch reconstruction.
+
+Use `python3 -m tools.keyboard_preview` for [the keyboard ROM and IPS](name-entry.md). It replays the six custom names with fixed and proportional widths, verifies default Sarah, restarts Snes9x and checks the restored slot through a separate Mesen name lookup. It writes to `build/keyboard-trial` to keep its saves and images separate.
+
+Use `python3 -m tools.plus_check --menus --jobs 6` for the [shop and battle preview](preview-menus.md). It runs the expanded matrix and 12 additional Mesen sessions. Six shop sessions compare 16 pairs of screens, quantities, prices, wallet and item state. Two opening battles compare the expanded and menu cartridges through Tomahawk. Four assisted victories verify both boss fights and replies against Japanese Rev 1. Add `--preview` to write the Menus ROM and IPS alongside the pilot in `build/latest-build`. [Offline tests](../tests/test_shop_prompts.py) guard the shared labels, price rejection, selection colors, unchanged readers, audited image and export checks.
+
+Run `python3 -m tools.field_dialogue` for the [forest and war camp comparison](../work/field-dialogue-review.html). The [nine Snes9x sessions](field-dialogue.md) cover three heroes on the four-event pilot, expanded preview and menus preview. The checker verifies the event and map changes, the player coordinates, six lines at 11 pauses and the later scene. A separate offline test assembles a candidate line with a clear after its pause. The preview leaves that candidate unchanged.
+
+Use `python3 -m tools.name_entry` for the [separate keyboard trial](name-entry.md). Check the 52 letter masks, both case tabs, the eighth and ninth keystrokes, the unchanged Sarah path, dialogue substitution and a new Snes9x process loading a renamed save. Earlier readers and other player name screens need more coverage.
+
+Use `python3 -m tools.plus_check --expanded --jobs 6` for the [expanded preview](preview-expanded.md). This adds the reviewed inventory records, covers all 255 bag IDs and checks BLIND from a separate checkpoint on each cartridge. Use `--preview` to export into `build/preview-expanded`. [Offline tests](../tests/test_expanded.py) verify the full strip allocation, all rendered names, bounds, exact ROM and IPS and the graphics tile changes.
+
+Run `python3 -m tools.item_fields` for the [shop and battle fields](../work/item-fields.html) and `python3 -m tools.popup_outcomes` for the [battle status and evasion comparisons](../work/popup-outcomes.html). These use assisted setups and separate fixtures. The item review checks optional comparison-patch evidence with `python3 -m tools.item_review`. The expanded builder uses the reviewed SFC and remaster records.
+
+Run `python3 -m tools.plus_check --jobs 6` for the [combined preview matrix](preview-plus.md#reproduce-the-checks). This includes the dialogue trials, original-map checks, boot routes, private save transfers, equipment on three cores, the full inventory and the two moving battle labels. Add `--preview` to export the verified SFC and IPS in `build/preview-plus`. The [integration tests](../tests/test_plus.py) guard the generic reader, monitored storage, IPS reconstruction and equipment rendering.
+
+For the individual checks, use `python3 -m tools.inventory_english --sweep` for 32 inventory pages and `python3 -m tools.map_windows` for [14 windows](map-windows.md). Run `python3 -m tools.popup_status` for the [controlled Blind, Confuse and Miss cases](popup-status.md).
+
+Use `python3 -m tools.multibank_check --jobs 6` for the [52-event trial](multibank.md). This runs two CPU probes and 49 paired Mesen routes with isolated saves, including failed item grants and returns across banks. The [offline timing audit](dialogue-timing.md) checks the script bytes independently. Run `python3 -m tools.compatibility --jobs 6` for the [indexed preview matrix](compatibility.md), including the Snes9x tavern transition, 19 original-map lines and slot-one transfers.
+
+Use `python3 -m tools.inventory_check` for the [three item fields](inventory.md) with a seeded inventory. Use `python3 -m tools.popup_oam` for the [hardware sprite trace](popup-oam.md). Both use Japanese Rev 1.
+
+For the isolated prototypes, run `python3 -m tools.inventory_english`, then repeat with `--fallback`. Run `python3 -m tools.popup_english` for both sprite assignments and the animated lettering. Run `python3 -m tools.original_map` for the moving rooftop window. See [items](inventory.md), [battle graphics](popup-english.md) and [map setup](original-map.md) for scope.
+
+## Dialogue after script calls
+
+Use `python3 -m tools.post_combat` to exercise [the two post-battle replies](post-combat.md). The [gallery](../work/post-combat-review.html) compares the winning routes. The runner checks the battle results, action timeline, HP, window contents and exit frames. The two defeat controls must take the opposite branch. This is separate from the older direct flag tests below.
+
+Run `python3 -m tools.after_call_check --jobs 7` with the private database, Japanese Rev 1 ROM and Mesen available. The [checker](../tools/after_call_check.py) runs ten temporary English images and nine Japanese recordings. The Japanese route through `636` continues into `637`, so the two comparisons use the same Japanese recording. Each English trial replaces a single event.
+
+The [16 passages](after-call-routes.md) start from a room interaction. The checker verifies return state, drawing steps, window contents, waits and close frames against the [recorded results](../tests/mesen/after-call.json). It writes `results.json` in the new replay folder and updates the [comparison gallery](../work/after-call-review.html). Check the timed `A16` text in video memory because it crosses the test camera boundary. Natural routes, combat and original map placement still need separate checks.
+
+Run `python3 -m unittest discover -s tests -p 'test_after_call*.py' -v` for the offline checks, including command boundaries, changed return state and passage coverage.
+
+## Playable Bold font
+
+Run `python3 -m tools.regression --bold --saves --references --font --relocation --battle --jobs 8` to include the two-event Bold reference, the original pilot and the separate scene references. This runs 304 sessions and 1,871 visual comparisons. For the two-event Bold image, `bold.pairs` covers 15 Mesen and 24 libretro sessions and `saves.bold` covers three writes and 27 fresh restarts. Use `--bold` alone for the Mesen subset and unit tests.
+
+`--bold` includes `--combined`. The two builds use the same script addresses, inputs and draw schedule. Each has its own expected letter widths, mask indices and tile patterns. The runner checks the draw markers in compiled order, then compares every frame and the rest of the trace. It also checks the name lookup log byte for byte. [Bold references](../tests/mesen/bold.json) replace the expected hashes only for changed English text. All three libretro cores use the same full-frame references after color and resolution conversion. [Save references](../tests/mesen/savegame.json) keep separate prompt and choice hashes for the Bold build. Other screenshots and SRAM checks remain shared.
+
+The [export tests](../tests/test_latest.py) pin both playable files and the integrated review cartridge. They compare the two scripts, name masks and glyphs against the selected design. The [business spacing test](business.md#english-spacing) covers the subset of company names that can be measured with the available alphabet. This test does not exercise a translated business interface.
+
 ## Experimental font placement
 
 `--integrated` includes `--combined` and runs the [relocated font and event directory together](integrated.md). It adds the same 15 Mesen pairs, 24 core pairs and 30 save sessions as the directory trial, plus two CPU sweeps under `integrated.sweeps`. Including `--directory` also compares both sets of lookup logs byte for byte. After a successful combined run, use `python3 -m tools.font_slots "<run directory>"` to exercise all 128 font slots. Those two extra Mesen replays and 30 visual comparisons are counted separately.
 
-`--directory` includes `--combined`. The [table selector](selector.md) adds two exhaustive CPU tests covering every event number with the two pilot entries and 593 synthetic entries. These tests appear under `directory.sweeps` outside the gameplay case count. It also adds 15 paired Mesen replays, 24 more on the three cores with `--cores`, and 30 save sessions with `--saves`. See `directory.pairs` and `saves.directory`. Running both trials in one command compares each separately with the playable image.
+`--directory` includes `--combined`. The [table selector](selector.md) adds two exhaustive CPU tests covering every event number with the two pilot entries and 593 synthetic entries. These tests appear under `directory.sweeps` outside the gameplay case count. It also adds 15 paired Mesen replays, 24 more on the three cores with `--cores`, and 30 save sessions with `--saves`. See `directory.pairs` and `saves.directory`. Running both trials in one command compares each separately with the original combined image.
 
 `--storage` includes `--combined`. It compares the relocated renderer and glyph data with the playable layout on 15 Mesen replays. Add `--cores` for 24 paired libretro replays. Add `--saves` for those replays plus three writers and 27 restarts. These options add 69 runs and 415 visual checks to the full combined suite. See [placement, estimated space and limits](storage.md). The storage experiment never overwrites the [playable files](playtest.md).
 
@@ -146,6 +471,8 @@ The ordinary Wait and Prepare replays verify the original font codes, cursor, 75
 The star selection masks only the animated portrait. The inn comparison uses its upper 80 rows. The seven opening dialogue comparisons use individual window regions. The extra dialogue tests compare full name and outcome screens, with crops for the choice prompt, options and townsman windows. Highlighted letters pulse red. The comparison normalizes the red intensity within the option rows while retaining each colored pixel and checking the selection index independently. Combat compares all opaque label pixels at known coordinates across consecutive samples. Animation outside these regions and extra pixels in transparent areas still need review.
 
 
+Run `python3 -m tools.sinon_check --jobs 6` to compare all 94 instructions of [the Sinon tavern](tavern.md) across six paired routes and regenerate the [captioned gallery](../work/sinon.html). All tavern scenarios also check the `sinon/` captures against [the Japanese reference masks](../tests/mesen/sinon.json). These checks have their own counts separate from the original three frames per route.
+
 The six tavern replays each check Julian’s request, Thomas’s answer and a later conversation. They compare white lettering and pale yellow window outlines across the full frame. This retains the speaker tails while excluding the moving background behind the translucent boxes. The trace independently checks names, flags and branch destinations.
 
 For Tomahawk the test checks opaque battle menu pixels against moving scenery, the cursor row whenever the glove is visible, target labels, the full call and damage frames, and the two-line help panel. The axe comparison checks the 133 colored pixels near the fairy in any of four quarter-turn orientations. Separate combat samples verify the selected target, the single WP spent and both enemies’ HP before and after the attack.
@@ -154,12 +481,12 @@ Business comparisons mask the blinking scroll arrow on the picker. During biddin
 
 ## Local gallery
 
-After a successful run with `--combined`, `--finale`, `--upper`, `--name-window`, `--storm`, `--first-line`, `--opening-relocation`, `--layout`, `--english`, `--font` or with both `--battle` and `--dialogue`, pass the run directory printed on the first line to `python3 -m tools.gallery`. The command rebuilds `work/screenshots.html` with embedded copies of the original PNGs and English captions. Include `--business` for six Japanese business screens or `--references` for those screens and the two fan patch comparisons. With `--english` the gallery includes eight comparisons between the Japanese and English cartridges. Add `--cores` for five moments shown on all four emulators. With `--saves` it shows a Japanese save being resumed on both cartridges. With `--combined` the first section shows both translated scenes, and `--saves` adds comparisons from the combined save tests. With `--finale --cores` two sections compare both name paths on four emulators. The `--finale` section shows both closing pages and nine numbered comparisons with the original Japanese. With `--upper` five comparisons show Sarah’s question, Thomas’s answer and both name paths. With `--name-window` five comparisons cover Sarah’s name, the original name screen and the continuation. With `--storm` five comparisons cover Ellen’s two English pages and the later scenes. With `--first-line` the gallery includes five comparisons from Julian’s cartridge test. With `--layout` it includes ten Japanese and English comparisons from the seven opening windows. With `--opening-relocation` it shows 16 paired views of the opening, the two name sources and the neighboring routes. With `--font` it includes two separate preview comparisons and the width of each line. With `--relocation` it includes eight selectable relocation comparisons. With `--dialogue` alone it shows the original room, choices, outcomes and an isolated blocked case. Julian’s opening and one tavern frame per tested route follow. Keep it with the private test outputs.
+After a successful run with `--bold`, `--combined`, `--finale`, `--upper`, `--name-window`, `--storm`, `--first-line`, `--opening-relocation`, `--layout`, `--english`, `--font` or with both `--battle` and `--dialogue`, pass the run directory printed on the first line to `python3 -m tools.gallery`. The command rebuilds `work/screenshots.html` with embedded copies of the original PNGs and English captions. Include `--business` for six Japanese business screens or `--references` for those screens and the two fan patch comparisons. With `--english` the gallery includes eight comparisons between the Japanese and English cartridges. Add `--cores` for five moments shown on all four emulators. With `--saves` it shows a Japanese save being resumed on both cartridges. With `--bold` the combined scenes, save comparisons and four-emulator opening panels use the playable lettering. Earlier experiments retain their original fonts. With `--combined` the first section shows both translated scenes, and `--saves` adds comparisons from the combined save tests. With `--finale --cores` two sections compare both name paths on four emulators. The `--finale` section shows both closing pages and nine numbered comparisons with the original Japanese. With `--upper` five comparisons show Sarah’s question, Thomas’s answer and both name paths. With `--name-window` five comparisons cover Sarah’s name, the original name screen and the continuation. With `--storm` five comparisons cover Ellen’s two English pages and the later scenes. With `--first-line` the gallery includes five comparisons from Julian’s cartridge test. With `--layout` it includes ten Japanese and English comparisons from the seven opening windows. With `--opening-relocation` it shows 16 paired views of the opening, the two name sources and the neighboring routes. With `--font` it includes two separate preview comparisons and the width of each line. With `--relocation` it includes eight selectable relocation comparisons. With `--dialogue` alone it shows the original room, choices, outcomes and an isolated blocked case. Julian’s opening and one tavern frame per tested route follow. Keep it with the private test outputs.
 
 ## Font comparison
 
-Run `python3 -m tools.font_review --jobs 8` after the normal database build to regenerate [work/font-review.html](../work/font-review.html). It embeds 52 original 256×224 Mesen captures. The browser changes the visible window and zoom. It never redraws the text. The [four alphabets](../tools/lettering.py) cover the 36 characters used by the pilot. Full alphabet design awaits visual review.
+Run `python3 -m tools.font_review --jobs 8` after the normal database build to regenerate [work/font-review.html](../work/font-review.html). It embeds 52 original 256×224 Mesen captures. The browser changes the visible window and zoom. It never redraws the text. The [four alphabets](../tools/lettering.py) cover the 36 characters used by the pilot. D · Bold is the approved design for both resolutions. More characters still need to be drawn.
 
 The [comparison builder](../tools/font_review.py) starts with the integrated image. For each face it repacks the opening and room lettering, widths, glyph masks and the two default name blocks. The pilot must repack byte for byte. The new shapes have their own pixel references derived from the source glyphs. Existing screenshots and reviewed hashes stay intact.
 
-The 16 additional Mesen runs replay Julian, renamed Sarah, Wait and Continue preparations for each face. Each draw must match its expected width addresses, sequential mask reads and tile data. The trace comparison maps the variable-length lettering blocks by position in the draw sequence and checks each marker against the compiled bytes. It then compares every recorded frame and the remaining commands against the pilot. The comparison also checks both name logs byte for byte. The temporary run directory contains `results.json` with measured widths, checksums, hashes and read counts. These tests cover the pilot scenes on Mesen. Approval and wider compatibility checks are separate.
+The 16 additional Mesen runs replay Julian, renamed Sarah, Wait and Continue preparations for each face. Each draw must match its expected width addresses, sequential mask reads and tile data. The trace comparison maps the variable-length lettering blocks by position in the draw sequence and checks each marker against the compiled bytes. It then compares every recorded frame and the remaining commands against the pilot. The comparison also checks both name logs byte for byte. The temporary run directory contains `results.json` with measured widths, checksums, hashes and read counts. These tests cover the pilot scenes on Mesen. The [playable build tests](#playable-bold-font) cover the chosen lettering on all four emulators.

@@ -67,12 +67,12 @@ Romancing SaGa 3 &nbsp; / &nbsp; Super Famicom</div>
 </div>
 <p id="hint" aria-live="polite"></p>
 <div id="grid"></div>
-<footer><span>Use <kbd>←</kbd> and <kbd>→</kbd> to change scenes.</span><span>Choose A, B, C or D, or mix features from several fonts.</span></footer>
+<footer><span>Use <kbd>←</kbd> and <kbd>→</kbd> to change scenes.</span><span>The playable build uses D · Bold at its original width.</span></footer>
 </main>
 <script>
 const data=/*REVIEW_DATA*/;
 const $=id=>document.getElementById(id), select=$('scene'), scenes=data.scenes;
-const notes=['Current build','Light, rounded strokes','Shorter letters with serifs','Tall, heavy strokes'];
+const notes=['First pilot','Light, rounded strokes','Shorter letters with serifs','Current build'];
 const buttons=[...document.querySelectorAll('[data-zoom]')];
 let scene=0, zoom=0;
 for (const [i,s] of scenes.entries())select.add(new Option(s.title,i));

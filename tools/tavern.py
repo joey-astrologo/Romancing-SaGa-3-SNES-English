@@ -149,8 +149,11 @@ def expected_trace(label, rom):
     return want
 
 
-def verify(label, rows, rom):
+def verify(label, rows, rom, *, controls_only=False):
     want = expected_trace(label, rom)
+    if controls_only:
+        # The complete 84A dispatch and name stream is checked by sinon.verify_trace.
+        want = [(k,v) for k,v in want if k not in ("read","source")]
     actual = [(k, v.split()[0] if k == "event" else v) for _, k, v in rows[1:-1]]
     for i, (seen, expected) in enumerate(zip(actual, want)):
         check(seen == expected, f"{label} trace entry {i} expected {expected}, saw {seen}")

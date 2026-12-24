@@ -1,0 +1,342 @@
+{
+  "images": {
+    "00E": "9e0b09d32e66670273c4d4f971a4b7db7e0fae721f0d960b370ab115835c0e69",
+    "097": "72be9c1d256c246c0dc157969b89c31867c8ae9039ccc50b4a63cd45ca9de25b",
+    "424": "5036010902292636f1587c114b684fc06e4997a72a7a7c9b967ac544aa660c90",
+    "49F": "22fdb34d7e0e4aca9708bb3bc8cbe485ac17700e00494a3072f05959f27c0be7",
+    "4C0": "3a8b4a3c147c7d1a00f1518eee80d7628ed4226d68418bdf09d7fa82461d0af3",
+    "4DD": "570ee42f1521d27685aef6eb25229b6c7f60fc93b37fb236953d4beef06036de",
+    "54E": "5784e2822f4098ef000c5c466aa6f10dbeaf67abda7ec4ad98737c1dc36b6fd9",
+    "554": "1b944ad8979e4582832e640cc9f3acc960feaae12933c17cb4042773fb7aa373",
+    "5B8": "fefe36710babe1188fb3f71e85cd4f88874e6f3a08030df68dfd0f70ea3416eb",
+    "631": "95a7a391bc16571570f3f2c7dc248d1515ccb8d899ab103b9ca3543bc1eace10",
+    "636": "d79d169586c3595ccc64b5aaac7103f98b608bcb72063203be270f5d38c44ad0",
+    "6E7": "ceee2603b07fbd38396eb418bdc1efc5f7504075c166019d62d1a4449a0cc698",
+    "722": "9f83758e1789b6f2fe03a2e5295d501ca2ceff749c1ababaf2def07023110743",
+    "840": "172ea6e98946e90476e68490eeb977571a5c782a9a03808736ae0b106349d237",
+    "847": "c498a2a0d7db2e150ed5c1c733e4d951c34579c99e967eb81c3b11dd4433d4e1",
+    "84C": "a544c73143cfaedb39eaf8b21094ed44eb6301e4c2bb61969d013a6eb35a3407",
+    "853": "c09e8f31133d5f1f0e3d8e8731375e3435d8606bf2fff036c3d203f8f916367b",
+    "859": "1a93a17a02e5235f382c01c531138186937688adf83b830f7c46d0b576513afc",
+    "85A": "a0ca70be6b38eda8c26ac66d2abf60df07b9be3ce2adb769a923f522fc7c8bb9",
+    "A22": "02a991dff7553336f391df7813ffa2a757031b9d705900640877f59a328ad6bd",
+    "AF5": "4f67d78a76f90af4406ef1eb1666bc767a9679bf9559f4d4a6298ab725c6e39c"
+  },
+  "samples": {
+    "jp": {
+      "image": "3554b61eb51a16da26b4e5c6578dc6c7f916013cc379e80789803ad937f8c243",
+      "calls": "4793244c5d6a978897850f2d964a7509c7046d4279bc41e192dcc3b21f81ba42",
+      "tiles": "7fbdd9299def3dffc24ffb280b4832f28c3521d6daa90e07269087f2a2b84749"
+    },
+    "en": {
+      "image": "9b4833c0de2093f15b097375c78143c01ae462e88c154611895c1582c48e49e3",
+      "calls": "c76a223c3c21e6538084cd3dba3b467c870a394e1be319bf853ab86bd84bcf44",
+      "tiles": "f3565425fd5a583584c94266f9c36001730273cebe30cfddcfa83cd1ff59488f"
+    }
+  },
+  "scenes": {
+    "00E": {
+      "42461": {
+        "start": 7864,
+        "jp": 7871,
+        "en": 7873,
+        "close": 8032,
+        "retained": "00E",
+        "jp_page": "page1",
+        "en_page": "page1"
+      }
+    },
+    "097": {
+      "71042": {
+        "start": 8448,
+        "jp": 8463,
+        "en": 8465,
+        "close": 8622,
+        "retained": "097",
+        "jp_page": "page4",
+        "en_page": "page4"
+      }
+    },
+    "424": {
+      "51245": {
+        "start": 8146,
+        "jp": 8155,
+        "en": 8162,
+        "close": 8262,
+        "retained": "424",
+        "jp_page": "page2",
+        "en_page": "page2"
+      }
+    },
+    "49F": {
+      "47074": {
+        "start": 8451,
+        "jp": 8454,
+        "en": 8456,
+        "close": 8521,
+        "retained": "49F",
+        "jp_page": "cue8466",
+        "en_page": "cue8468"
+      }
+    },
+    "4C0": {
+      "48606": {
+        "start": 9889,
+        "jp": 9894,
+        "en": 9895,
+        "close": 10062,
+        "retained": "4C0",
+        "jp_page": "page9",
+        "en_page": "page9"
+      }
+    },
+    "4DD": {
+      "45937": {
+        "start": 8555,
+        "jp": 8561,
+        "en": 8566,
+        "close": 8622,
+        "retained": "4DD",
+        "jp_page": "page1",
+        "en_page": "page1"
+      },
+      "45965": {
+        "start": 9083,
+        "jp": 9087,
+        "en": 9088,
+        "close": 9162,
+        "retained": "4DD",
+        "jp_page": "page3",
+        "en_page": "page3"
+      }
+    },
+    "54E": {
+      "66431": {
+        "start": 11689,
+        "jp": 11700,
+        "en": 11702,
+        "close": 11862,
+        "retained": "552",
+        "jp_page": "page21",
+        "en_page": "page21"
+      },
+      "66490": {
+        "start": 13310,
+        "jp": 13319,
+        "en": 13321,
+        "close": 13482,
+        "retained": "552",
+        "jp_page": "page29",
+        "en_page": "page29"
+      }
+    },
+    "554": {
+      "66873": {
+        "start": 9171,
+        "jp": 9184,
+        "en": 9186,
+        "close": 9342,
+        "retained": "BE5",
+        "jp_page": "page9",
+        "en_page": "page9"
+      }
+    },
+    "5B8": {
+      "81971": {
+        "start": 12766,
+        "jp": 12774,
+        "en": 12777,
+        "close": 12942,
+        "retained": "5B8",
+        "jp_page": "page10",
+        "en_page": "page10"
+      }
+    },
+    "631": {
+      "79295": {
+        "start": 7940,
+        "jp": 7954,
+        "en": 7961,
+        "close": 8032,
+        "retained": "631",
+        "jp_page": "page1",
+        "en_page": "page1"
+      },
+      "79305": {
+        "start": 8040,
+        "jp": 8053,
+        "en": 8057,
+        "close": 8142,
+        "retained": "631",
+        "jp_page": "page2",
+        "en_page": "page2"
+      }
+    },
+    "636": {
+      "79830": {
+        "start": 8883,
+        "jp": 8891,
+        "en": 8897,
+        "close": 8982,
+        "retained": "B4C",
+        "jp_page": "page4",
+        "en_page": "page4"
+      },
+      "79917": {
+        "start": 9888,
+        "jp": 9898,
+        "en": 9899,
+        "close": 10062,
+        "retained": "B4C",
+        "jp_page": "page8",
+        "en_page": "page8"
+      }
+    },
+    "6E7": {
+      "39513": {
+        "start": 8146,
+        "jp": 8164,
+        "en": 8167,
+        "close": 8262,
+        "retained": "6E7",
+        "jp_page": "page3",
+        "en_page": "page3"
+      }
+    },
+    "722": {
+      "63460": {
+        "start": 8631,
+        "jp": 8640,
+        "en": 8644,
+        "close": 8802,
+        "retained": "722",
+        "jp_page": "page6",
+        "en_page": "page6"
+      },
+      "63464": {
+        "start": 8807,
+        "jp": 8821,
+        "en": 8822,
+        "close": 8982,
+        "retained": "722",
+        "jp_page": "page7",
+        "en_page": "page7"
+      }
+    },
+    "840": {
+      "58455": {
+        "start": 1744,
+        "jp": 1764,
+        "en": 1766,
+        "close": 1772,
+        "retained": "840",
+        "jp_page": "cue1769",
+        "en_page": "cue1771"
+      }
+    },
+    "847": {
+      "59437": {
+        "start": 10479,
+        "jp": 10492,
+        "en": 10498,
+        "close": 10559,
+        "retained": "847",
+        "jp_page": "cue10504",
+        "en_page": "cue10510"
+      },
+      "59526": {
+        "start": 12586,
+        "jp": 12589,
+        "en": 12590,
+        "close": 12762,
+        "retained": "847",
+        "jp_page": "page21",
+        "en_page": "page21"
+      }
+    },
+    "84C": {
+      "60185": {
+        "start": 10069,
+        "jp": 10106,
+        "en": 10111,
+        "close": 10242,
+        "retained": "84C",
+        "jp_page": "page14",
+        "en_page": "page14"
+      }
+    },
+    "853": {
+      "61192": {
+        "start": 8048,
+        "jp": 8063,
+        "en": 8064,
+        "close": 8142,
+        "retained": "853",
+        "jp_page": "page2",
+        "en_page": "page2"
+      },
+      "61288": {
+        "start": 9172,
+        "jp": 9182,
+        "en": 9188,
+        "close": 9342,
+        "retained": "853",
+        "jp_page": "page8",
+        "en_page": "page8"
+      }
+    },
+    "859": {
+      "61709": {
+        "start": 10789,
+        "jp": 10799,
+        "en": 10805,
+        "close": 10962,
+        "retained": "85A",
+        "jp_page": "page16",
+        "en_page": "page16"
+      },
+      "61751": {
+        "start": 11688,
+        "jp": 11700,
+        "en": 11701,
+        "close": 11862,
+        "retained": "85A",
+        "jp_page": "page21",
+        "en_page": "page21"
+      }
+    },
+    "85A": {
+      "61876": {
+        "start": 9708,
+        "jp": 9722,
+        "en": 9726,
+        "close": 9882,
+        "retained": "85A",
+        "jp_page": "page11",
+        "en_page": "page11"
+      }
+    },
+    "A22": {
+      "44444": {
+        "start": 8143,
+        "jp": 8176,
+        "en": 8182,
+        "close": 8262,
+        "retained": "B4B",
+        "jp_page": "page3",
+        "en_page": "page3"
+      }
+    },
+    "AF5": {
+      "32449": {
+        "start": 8284,
+        "jp": 8290,
+        "en": 8302,
+        "close": 8357,
+        "retained": "AF5",
+        "jp_page": "cue8302",
+        "en_page": "cue8314"
+      }
+    }
+  }
+}

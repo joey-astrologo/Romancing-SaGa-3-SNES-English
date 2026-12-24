@@ -65,19 +65,22 @@ class SaveTests(unittest.TestCase):
             for digest in pins["save"]["sram"]:
                 self.assertRegex(digest, r"^[a-f0-9]{64}$")
             for field in ("prompt", "options"):
-                self.assertNotEqual(pins["load"][field+"-j"], pins["load"][field+"-e"])
+                self.assertEqual(len({pins["load"][field+"-"+suffix] for suffix in ("j","e","b")}), 3)
 
     def test_wrong_language_or_changed_pixel_fails(self):
         with tempfile.TemporaryDirectory() as path:
             root = Path(path)
             image = Image.new("RGB", (256, 224))
             image.save(root/"options.png")
-            refs = {"options-j": "256x224 "+saves.digest(image.tobytes()), "options-e": "other"}
+            refs = {"options-j": "256x224 "+saves.digest(image.tobytes()), "options-e": "other",
+                    "options-b": "bold"}
             def verify(lang):
                 return saves.verify_screens(root, {"1755": "options"}, refs, lang)
             self.assertEqual(verify("japanese"), 1)
             with self.assertRaisesRegex(ValueError, "options"):
                 verify("english")
+            with self.assertRaisesRegex(ValueError, "options"):
+                verify("bold")
             image.putpixel((255, 223), (0, 0, 1))
             image.save(root/"options.png")
             with self.assertRaisesRegex(ValueError, "options"):

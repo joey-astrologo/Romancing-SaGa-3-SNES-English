@@ -97,12 +97,43 @@ def opening_button(frame, route):
     return START if 600 <= frame < 690 else A
 
 
+# Controller-only routes through the combined events. The numbers are Steam
+# line IDs, paired with frames in the input schedule used by compatibility.lua.
+NATURAL = {
+    "field-julian": {6118:"60052",6266:"60073",6720:"60177",6778:"60185",6822:"60198",
+                     6923:"60214",7978:"60434",8023:"60443",8216:"60487",8791:"60639"},
+    "field-khalid": {1950:"59399",2135:"59412",2310:"59425",2370:"59430",2530:"59437",3110:"59526"},
+    "field-katarina": {1490:"58427",1770:"58455",10522:"62742"},
+}
+
+
+def natural_shots(route,core):
+    # Snes9x reaches 84C one controller period later on both cartridges
+    # with this input schedule. Shift captures only, never controller input.
+    offset = 30 if route=="field-julian" and core=="snes9x" else 0
+    return {tick+offset:line for tick,line in NATURAL[route].items()}
+
+
 def button(frame, route):
     """Controller 1, following the Katarina schedule in tests/mesen/opening.lua."""
     if not route:
         return None
     if route in OPENING:
         return opening_button(frame, route)
+    if route=="equipment" and frame>=7800:
+        return {7860:SELECT,7980:A,8070:A}.get(frame-frame%30) if frame%30<4 else None
+    if route=="field-katarina":
+        return button(frame,"wait")
+    if route in NATURAL:
+        if frame<300:
+            return START if frame>=120 and frame%30<4 else None
+        if 330<=frame<334:
+            return A
+        if route=="field-khalid" and 375<=frame<465 and (frame-375)%30<4:
+            return DOWN
+        if frame>=540 and frame%30<4:
+            return START if 600<=frame<690 else A
+        return None
     if route == "save":
         if frame < 9300:
             return button(frame, "prepare")
@@ -163,11 +194,34 @@ def save_state(ram):
                 hp=int.from_bytes(c.string_at(ram+0xF014, 2), "little"))
 
 
-def run(core, rom, data, route=""):
-    if route not in ("", "wait", "prepare", "save", "load", *OPENING):
+def run(core, rom, data, route="", *, extra_save_shots=None):
+    if route not in ("", "wait", "prepare", "save", "load", "ride", "arrival", "exchange", "kitchen", "ship", "ending", "equipment", *OPENING, *NATURAL):
         raise ValueError("Unknown replay route")
     persistence = route in ("save", "load")
-    if route in OPENING:
+    if route=="equipment":
+        checkpoints = {8160:"equipped"}
+        frames = max(checkpoints)
+    elif route in NATURAL:
+        checkpoints = natural_shots(route,core.name.split("_libretro")[0])
+        samples = set(checkpoints)
+        frames = max(samples)
+    elif route in ("arrival","exchange","kitchen","ship","ending"):
+        checkpoints = {5300:"welcome",5442:"weather",5550:"request"}
+        if route in ("exchange","kitchen","ship","ending"):
+            checkpoints[5610] = "answer"
+        if route in ("kitchen","ship","ending"):
+            checkpoints.update({5699:"invite",5724:"meal",5797:"kitchen",5820:"walk"})
+        if route in ("ship","ending"):
+            checkpoints.update({5980:"ship",6018:"okay",6072:"what",6155:"follow"})
+        if route=="ending":
+            checkpoints.update({6214:"cargo_invite",6268:"go",6354:"friends",6411:"past",6500:"exit"})
+        samples = set(checkpoints)
+        frames = max(checkpoints)
+    elif route == "ride":
+        checkpoints = {3352:"window", 5200:"tavern"}
+        samples = {3312, 3313, 3352, 3470, 5191, 5192, 5200}
+        frames = max(checkpoints)
+    elif route in OPENING:
         checkpoints = opening_shots(route)
         samples = opening_samples(route)
         frames = max(checkpoints)
@@ -177,6 +231,11 @@ def run(core, rom, data, route=""):
                        if route else {f: f"boot_{f:04d}" for f in (100, 400, 1000)})
         if persistence:
             checkpoints = SAVE_SHOTS if route == "save" else LOAD_SHOTS
+            if extra_save_shots:
+                if route!="save" or min(extra_save_shots)<=frames:
+                    raise ValueError("Extra captures must follow the first save")
+                checkpoints = {**checkpoints,**extra_save_shots}
+                frames = max(checkpoints)
     lib = c.CDLL(str(core))
     directory = os.fsencode(Path.cwd())
     fmt = frame = 0
@@ -258,15 +317,15 @@ def run(core, rom, data, route=""):
     hashes = set()
     for frame in range(1, frames+1):
         capture = None
-        pressed = button(frame, route)
+        pressed = button(frame, "julian" if route in ("ride","arrival","exchange","kitchen","ship","ending") else route)
         lib.retro_run()
-        if ram and route in OPENING:
+        if ram and (route in NATURAL or route in OPENING or route in ("ride","arrival","exchange","kitchen","ship","ending")):
             if frame in samples:
                 report["state"][frame] = opening_state(ram)
         elif ram and persistence:
             if (route == "save" and frame in (9415, 9850)) or (route == "load" and frame in (680, 1450, 1670, 1755)):
                 report["state"][frame] = save_state(ram)
-            if route == "save" and frame in (9740, 9850):
+            if route == "save" and (frame in (9740, 9850) or extra_save_shots and frame in extra_save_shots):
                 report.setdefault("sram", {})[frame] = hashlib.sha256(c.string_at(ptr, size)).hexdigest()
         elif ram and (frame in checkpoints or frame in (4060, 9276, frames)):
             report["state"][frame] = room_state(ram)

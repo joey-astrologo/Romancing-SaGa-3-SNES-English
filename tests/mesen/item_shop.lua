@@ -1,0 +1,44 @@
+-- Katarina's Select opens C5:3000. Supply the shop dispatcher arguments once.
+return function(root,hook,entry,read,word,fail,tick)
+    local frame = 0
+    local keys = {[7860]="select",[7980]="a",[8160]="down",[8340]="b",
+                  [8520]="down",[8700]="a",[8880]="a"}
+    local shots = {[7950]="shop",[8100]="list",[8310]="second",[8640]="sell",
+                   [8820]="bag",[9000]="offer"}
+    hook(0xC53000,function()
+        if frame<7800 then return end
+        entry("menu",string.format("%02X %02X",read(0x600),read(0x601)))
+        emu.write(0x600,8,emu.memType.snesWorkRam)
+        emu.write(0x601,2,emu.memType.snesWorkRam)
+        for i,id in ipairs({86,17,106,147,167,172,194,64}) do
+            local pos = 0xF32A+(i-1)*2
+            emu.write(pos,id,emu.memType.snesWorkRam)
+            emu.write(pos+1,i+1,emu.memType.snesWorkRam)
+        end
+    end)
+    hook(0xC5D748,function()
+        if frame<7800 then return end
+        local s = emu.getState()
+        entry("item",string.format("%04X %02X %04X",word(s["cpu.sp"]+1)-2,read(s["cpu.d"]+6),word(s["cpu.d"]+10)))
+    end)
+    emu.addEventCallback(function()
+        local key = keys[frame-frame%30]
+        if frame>=120 and frame<300 and frame%30<4 then key="start"
+        elseif frame>=300 and frame<304 then key="down"
+        elseif frame>=330 and frame<334 then key="a"
+        elseif frame>=375 and frame<465 and (frame-375)%30<4 then key="down"
+        elseif frame>=540 and frame<7800 and frame%30<4 then key=frame>=600 and frame<690 and "start" or "a"
+        elseif frame%30>=4 then key=nil end
+        if key then emu.setInput({[key]=true},0) end
+    end,emu.eventType.inputPolled)
+    emu.addEventCallback(function()
+        frame=tick()
+        if shots[frame] then
+            local png = assert(io.open(root..shots[frame]..".png","wb"))
+            png:write(emu.takeScreenshot())
+            png:close()
+            entry("screen",shots[frame])
+        end
+        if frame==9010 then entry("done",frame) emu.stop(0) end
+    end,emu.eventType.endFrame)
+end

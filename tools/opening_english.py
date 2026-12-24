@@ -114,20 +114,23 @@ def block_reads(page, origin=0x2A2C, window=0):
                 row, col = row+1, 0
 
 
-def verify_tiles(data, page, blocks=BLOCKS, *, starts=None, name_ink=None):
-    check(len(data) == 2+108*18, "Missing opening tiles")
-    for row, line in enumerate(page.lines + ("",)*(3-len(page.lines))):
+def verify_tiles(data, page, blocks=BLOCKS, *, starts=None, name_ink=None, slots=font.SLOTS, height=3, tile_ids=None, transparent=False):
+    stride = 4*slots
+    check(len(data) == 2+stride*height*18 and len(page.lines) <= height, "Missing opening tiles")
+    for row, line in enumerate(page.lines + ("",)*(height-len(page.lines))):
         if line == opening_fit.SLOT:
             check(name_ink, "Missing name pixels")
             ink = name_ink
         else:
             ink = page.ink(line)
-        expected = font.tiles(ink, font.SLOTS)
-        for i in range(36):
-            half, col = divmod(i,18)
-            tile, pattern = struct.unpack_from("<H16s",data,2+(row*36+i)*18)
+        expected = font.tiles(ink, slots, limit=slots, transparent=transparent)
+        for i in range(stride):
+            half, col = divmod(i,2*slots)
+            tile, pattern = struct.unpack_from("<H16s",data,2+(row*stride+i)*18)
             if row < len(blocks) and col//2 < blocks[row]:
                 index = (starts[row] if starts else sum(blocks[:row])) + col//2
+                if tile_ids is not None:
+                    index = tile_ids[row][col//2]
                 check(tile == 0x2400+font.block_tile(index)+col%2+16*half, "Wrong opening tile map")
             check(pattern == expected[i*16:i*16+16], f"Wrong opening pattern at {row},{i}")
     return int.from_bytes(data[:2],"little")

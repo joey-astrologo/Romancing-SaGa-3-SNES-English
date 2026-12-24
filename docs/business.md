@@ -50,6 +50,16 @@ The screen checks support 11 new glyph mappings in [the decoder](../tools/sfc.py
 
 The trace records capital at `7E:FA8B`, the list cursor at `7E:0A26`, company at `7E:0B01` and a binary value at `7E:0B06`. Treat the last field cautiously. For the winery it reads 2,060,000 while the screen shows 2,040,000. The fee at `7E:0B0C`, rival and player bids at `7E:AA47` and `7E:AAA2`, and funding estimate at `7E:0A00` use packed decimal in these windows. For example, fee bytes `00 04 02 00` mean 20,400. Japanese displays this as 2万400. Test full decimal digits with thousands separators when fitting English labels. The old patch retains the ten-thousand grouping with a small m, which can be mistaken for millions.
 
+## English spacing
+
+The [Mode 5 preview](../work/high-res-font.html) uses the selected Bold font at its original width on the left. The wider sample on the right was a comparison only. In the company picker, each of the three columns has eight 16-pixel cells for the name and two cells of separation. The text budget is 128 horizontal pixels. The first command on the business board has five cells, or 80 pixels. The selected palette changes at the next command.
+
+The [width test](../tests/test_business.py) measures the original Bold ink without the dialogue outline. The playable font covered 60 of 159 aligned names. With [expanded Bold](batch.md#expanded-bold), all 159 fit at the original spacing. The widest, Messana-Bent Farms, uses 110 of 128 pixels. Sinon Gold Exchange and Settlers Association each use 107. “See Info” uses 44 of its 80 pixels. The other 44 SFC company slots still lack a confirmed English name.
+
+[Browse the company names](../work/alphabet-review.html#companies) in descending width order. The preview draws unoutlined Bold pixels at Mode 5 proportions. Expand the list to search by slot or name. These are layout measurements and simulated fields. The English interface still needs an in-game check.
+
+The exported game still shows Japanese here. Check all labels together with the moving cursor, selection colors, full decimal amounts and longest substitutions when the English interface is implemented.
+
 ## Fan ROM comparisons
 
 The English and Spanish runs select the same company, fee and opening bids. The English run raises 92,532. In the Spanish run another rival bid increases the opposing amount to 151,516 before the funding list appears. The replay advances once more, checks the list at frame 2220 and records 93,208 raised at frame 2340. These amounts belong to these specific replays. They do not establish a change to the game’s rules.

@@ -44,7 +44,7 @@ def main():
     parser.add_argument("--status", help="message status, e.g. ambiguous")
     parser.add_argument("--category", help="look up a streaming text category instead, e.g. companies")
     lookup = parser.add_mutually_exclusive_group()
-    lookup.add_argument("--instructions", action="store_true", help="list the complete decoded program for --event 846 or --event 401")
+    lookup.add_argument("--instructions", action="store_true", help="list the complete decoded program for --event 846, 401 or 84A")
     lookup.add_argument("--repeated", action="store_true", help="compare differing English versions of repeated Japanese dialogue")
     lookup.add_argument("--company", type=int, help="inspect a decimal SFC company slot and its remaster pair")
     lookup.add_argument("--skill", type=int, help="inspect a decimal SFC skill ID and its help lookup")
@@ -64,6 +64,7 @@ def main():
                AND (:flag IS NULL OR instr(','||flags||',', ','||:flag||',')>0)
                AND (:event IS NULL OR EXISTS
                     (SELECT 1 FROM event_matches em WHERE em.line=m.line AND event_id=:event)
+                    OR EXISTS (SELECT 1 FROM event_instructions i WHERE i.line=m.line AND i.event_id=:event)
                     OR EXISTS (SELECT 1 FROM route_dialogue r WHERE r.line=m.line AND r.event_id=:event))
                AND (instr(lower(ja),lower(:text)) OR instr(lower(en),lower(:text)))
                ORDER BY line LIMIT :limit"""

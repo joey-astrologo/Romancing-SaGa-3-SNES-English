@@ -1,0 +1,97 @@
+{
+  "cases": {
+    "tavern-julian": {
+      "entries": 3,
+      "steps": 692,
+      "draws": 405,
+      "pauses": 21,
+      "wraps": 4,
+      "scrolls": 8
+    },
+    "tavern-thomas": {
+      "entries": 3,
+      "steps": 486,
+      "draws": 239,
+      "pauses": 13,
+      "wraps": 2,
+      "scrolls": 1
+    },
+    "tavern-khalid": {
+      "entries": 1,
+      "steps": 399,
+      "draws": 280,
+      "pauses": 14,
+      "scrolls": 8,
+      "wraps": 2
+    },
+    "tavern-sarah": {
+      "entries": 3,
+      "steps": 477,
+      "draws": 233,
+      "pauses": 13,
+      "wraps": 2,
+      "scrolls": 1
+    },
+    "tavern-ellen": {
+      "entries": 3,
+      "steps": 702,
+      "draws": 415,
+      "pauses": 21,
+      "wraps": 4,
+      "scrolls": 8
+    },
+    "tavern-monika": {
+      "entries": 4,
+      "steps": 834,
+      "draws": 552,
+      "wraps": 7,
+      "pauses": 26,
+      "scrolls": 18
+    },
+    "prepare": {
+      "entries": 3,
+      "steps": 407,
+      "draws": 278,
+      "wraps": 5,
+      "pauses": 13,
+      "scrolls": 11
+    },
+    "town": {
+      "entries": 3,
+      "steps": 401,
+      "draws": 289,
+      "wraps": 6,
+      "pauses": 12,
+      "scrolls": 10,
+      "retries": 1
+    },
+    "victory": {
+      "entries": 4,
+      "steps": 397,
+      "draws": 283,
+      "wraps": 6,
+      "pauses": 13,
+      "scrolls": 11,
+      "retries": 1
+    },
+    "defeat": {
+      "entries": 4,
+      "steps": 403,
+      "draws": 290,
+      "wraps": 5,
+      "pauses": 12,
+      "scrolls": 10,
+      "retries": 1
+    }
+  },
+  "screens": {
+    "town": [
+      "256x224 29df64724fae4360580961444bd813f545fbeaa648317c420a3d1f5be0273e07",
+      "256x224 a1a33a6752160216168236d7af1cfe4efd8a0cc6a2fe66d809b4949e21f1e825"
+    ],
+    "tavern-monika": [
+      "256x224 3fa1dd2e4a94219ae9b6a930739b86aaa513398cfc5a55d508863a1b4bc219b5",
+      "256x224 920b2685178d0c63d54069f5a216ec1af5d1ee0fa75c6f297dbd8f31797add5f"
+    ]
+  }
+}

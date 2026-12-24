@@ -18,13 +18,28 @@ hook(0xC01B86,function()
     if before or word(0x8d) ~= number or word(0xd51b) ~= number then return fail("wrong ID") end
     before, probes = emu.getState(), 0
 end)
--- CMP.l reads two bytes at the start of a seven-byte row.
+-- Check either the comparison at the start of a sparse row or the
+-- exact read order of a direct slot (bank, then bounds on a hit).
+local direct = os.getenv("RS_DIRECT") == "1"
+local offsets = {2,0,1,3,4}
+local reads = 0
 local origin = tonumber(os.getenv("RS_TABLE"))
-local limit = origin + 7*tonumber(os.getenv("RS_COUNT"))
+local limit = origin + (direct and 5 or 7)*tonumber(os.getenv("RS_COUNT"))
 emu.addMemoryCallback(function(addr)
-    if (addr-origin)%7 == 0 then probes = probes+1 end
+    if direct then
+        reads = reads + 1
+        if not before or addr-origin ~= 5*number + (offsets[reads] or -1) or reads>5 then
+            return fail("wrong direct address")
+        end
+        if reads == 1 then probes = probes+1 end
+    elseif (addr-origin)%7 == 0 then probes = probes+1 end
 end, emu.callbackType.read,origin,limit-1,emu.cpuType.snes,emu.memType.snesMemory)
 hook(0xC01B8A,function()
+    if direct then
+        local bank = emu.read(origin + 5*number + 2,emu.memType.snesMemory)
+        if probes ~= 1 or reads ~= (bank == 0 and 1 or 5) then return fail("wrong direct count") end
+        reads = 0
+    end
     local after = emu.getState()
     if not before or after["cpu.ps"] ~= (before["cpu.ps"] | 0x20) then return fail("status") end
     for _,key in ipairs({"cpu.a","cpu.x","cpu.y","cpu.sp","cpu.d","cpu.dbr","cpu.k"}) do
