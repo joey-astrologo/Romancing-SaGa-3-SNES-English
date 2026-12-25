@@ -86,6 +86,10 @@ def capture(folder,image,index,*,driver=None):
             env["RS_BUSINESS"]=str(r.TEST/"creation_grove_cycle.lua")
         if index==11:
             env["RS_BUSINESS"]=str(r.TEST/"creation_cedar_edit.lua")
+        if driver in ("sycamore_digits.lua","item_potions.lua","item_wide_potions.lua","item_attack.lua"):
+            from . import fennel_input
+            if fennel_input.installed(image):
+                env["RS_BEDROOM"]=str(r.TEST/"fennel_input.lua")
         if driver:
             env["RS_BUSINESS"]=str(r.TEST/driver)
         with (folder/"run.log").open("w") as log:

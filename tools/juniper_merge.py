@@ -66,9 +66,33 @@ def probe(folder,parent,image):
     rowan_expansion.exp.marker_probe(folder/"markers44",image,overflow=True)
 
 
-def verify_routing(folder,parent,image,*,elm=None,arrival=None,orders=None,radom=False,loanne=False,larch=False,caldawing=False,throne=False):
+def verify_routing(folder,parent,image,*,elm=None,arrival=None,orders=None,radom=False,loanne=False,larch=False,caldawing=False,throne=False,audience=False):
     """Compare captured destinations and glyph choices to the source compilers."""
     from . import sfc
+    cumin_route=audience=='cumin'
+    sorrel_route=cumin_route or audience=='sorrel'
+    chervil_route=sorrel_route or audience=='chervil'
+    coriander_route=chervil_route or audience=='coriander'
+    tarragon_route=coriander_route or audience=='tarragon'
+    rosemary_route=tarragon_route or audience=='rosemary'
+    parsley_route=rosemary_route or audience=='parsley'
+    oregano_route=parsley_route or audience=='oregano'
+    marjoram_route=oregano_route or audience=='marjoram'
+    fennel_route=marjoram_route or audience=='fennel'
+    dill_route=fennel_route or audience=='dill'
+    sage_route=dill_route or audience=='sage'
+    thyme_route=sage_route or audience=='thyme'
+    basil_route=thyme_route or audience=='basil'
+    saffron_route=basil_route or audience=='saffron'
+    anise_route=saffron_route or audience=='anise'
+    clove_route=anise_route or audience=='clove'
+    nutmeg_route=clove_route or audience=='nutmeg'
+    cinnamon_route=nutmeg_route or audience=='cinnamon'
+    sequoia_route=cinnamon_route or audience=='sequoia'
+    redwood_route=sequoia_route or audience=='redwood'
+    myules_route=redwood_route or audience=='myules'
+    if myules_route:
+        audience='gate'
     digest=r.sha(image)
     for name in ("selector","markers","markers43","markers44"):
         check((folder/name/"sha256.txt").read_text().strip()==digest,"Mixed routing images")
@@ -149,6 +173,146 @@ def verify_routing(folder,parent,image,*,elm=None,arrival=None,orders=None,radom
               all(larch_palace.START<=m<info["limit"] for m in marks),"Invalid throne markers")
         slots[0x861]=(larch_palace.START,info["limit"])
         arrival=dict(arrival,bits=arrival["bits"]|marks)
+    if audience:
+        from . import throne_follow
+        check(throne,"The royal audience requires the throne sequence")
+        if audience in ('katarina','farewell','exile','promise','resolve','gate'):
+            from . import throne_katarina
+            info=throne_katarina.compile_event(throne_katarina.SOURCE.read_bytes())
+            expected=265
+        elif audience=='julian':
+            from . import throne_julian
+            info=throne_julian.compile_event(throne_julian.SOURCE.read_bytes())
+            expected=167
+        else:
+            check(audience is True,"Unknown royal audience revision")
+            info=throne_follow.compile_event(throne_follow.SOURCE.read_bytes())
+            expected=128
+        start=throne_follow.t.START
+        slots[0xb59]=(start,info["limit"])
+        audience_marks=set(info["bits"])
+        check(len(audience_marks)==expected and all(start<=m<info["limit"] for m in audience_marks),
+              "Invalid audience markers")
+        if audience in ('farewell','exile','promise','resolve','gate'):
+            from . import throne_farewell as fare
+            chapters=fare.compile_event(fare.SOURCE.read_bytes())
+            addresses=chapters["events"]
+            check(set(addresses)=={0xb69,0xb6a} and slots[0xb69]==(0xfcd683,0xfcd6dd)
+                  and slots[0xb6a]==(0xfcd6dd,0xfcd6e7),
+                  "Unexpected farewell event")
+            additions=set(chapters["bits"])-audience_marks
+            check(len(additions)==53 and len(chapters["bits"])==318 and
+                  all(any(a<=pc<b for a,b in addresses.values()) for pc in additions),
+                  "Invalid farewell markers")
+            audience_marks.update(additions)
+            slots.update(addresses)
+            if audience in ('exile','promise','resolve','gate'):
+                from . import throne_exile as exile
+                hair=exile.h.compile_event(exile.h.SOURCE.read_bytes())
+                answer=exile.c.compile_event(exile.c.SOURCE.read_bytes())
+                ruling=exile.compile_event(exile.SOURCE.read_bytes())
+                stories=dict(hair['events'])
+                check(set(stories)=={0xb62,0xb66},'Missing B62 or B66')
+                stories[0xb63]=(exile.c.START,answer['limit'])
+                slots.update(stories)
+                slots[0xb6b]=(exile.START,ruling['limit'])
+                extra55=set(answer['bits'])-audience_marks
+                extra53=set(ruling['bits'])-arrival['bits']
+                check(len(extra55)==73 and len(answer['bits'])==391 and
+                      all(any(lo<=pc<hi for lo,hi in stories.values())for pc in extra55),
+                      'Bad hair or confession dispatch')
+                check(len(extra53)==60 and len(ruling['bits'])==1722 and
+                      all(exile.START<=pc<ruling['limit']for pc in extra53),'Bad exile dispatch')
+                audience_marks.update(extra55)
+                arrival=dict(arrival,bits=arrival['bits']|extra53)
+                if audience in ('promise','resolve','gate'):
+                    from . import throne_promise as promise
+                    last=promise.compile_event(promise.SOURCE.read_bytes())
+                    tail=set(last['bits'])-arrival['bits']
+                    check(set(last['events'])=={0xb67,0xb64} and len(tail)==30
+                          and len(last['bits'])==1752 and all(any(a<=pc<b for a,b in last['events'].values())
+                          for pc in tail),'Unexpected promise event')
+                    slots.update(last['events'])
+                    arrival=dict(arrival,bits=arrival['bits']|tail)
+                    if audience in ('resolve','gate'):
+                        from . import throne_resolve as q
+                        chapter=q.compile_event(q.SOURCE.read_bytes())
+                        more=set(chapter['bits'])-arrival['bits']
+                        check(set(chapter['events'])=={0xb65,0xb6c,0xb6d} and
+                              all(slots[n]==(lo+0xc00000,hi+0xc00000) for n,(lo,hi) in q.NATIVE.items())
+                              and len(more)==71 and len(chapter['bits'])==1823
+                              and all(any(a<=pc<b for a,b in chapter['events'].values())for pc in more),
+                              'Unexpected resolution event')
+                        slots.update(chapter['events'])
+                        arrival=dict(arrival,bits=arrival['bits']|more)
+                        if audience=='gate':
+                            from . import loanne_gate as gate
+                            refusal=gate.compile_event(gate.SOURCE.read_bytes())
+                            additional=set(refusal['bits'])-arrival['bits']
+                            lo,hi=refusal['events'][0x496]
+                            check(slots[0x496]==(0xfb3474,0xfb34a9) and len(additional)==9
+                                  and len(refusal['bits'])==1832 and all(lo<=pc<hi for pc in additional),
+                                  'Unexpected gate refusal')
+                            slots[0x496]=(lo,hi)
+                            arrival=dict(arrival,bits=arrival['bits']|additional)
+    if myules_route:
+        from . import myules
+        if clove_route:
+            from . import clove
+            from . import anise
+            if dill_route:
+                from . import dill,fennel,marjoram,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel,cumin
+                current=cumin if cumin_route else sorrel if sorrel_route else chervil if chervil_route else coriander if coriander_route else tarragon if tarragon_route else rosemary if rosemary_route else parsley if parsley_route else oregano if oregano_route else marjoram if marjoram_route else fennel if fennel_route else dill
+                if oregano_route:
+                    check(slots[0x40d]==(0x426f82,0x4271b3),'Unexpected earlier confrontation')
+                if fennel_route:
+                    check(slots[0x842]==(0xfc0ea1,0xfc1149),'Unexpected bedroom slot')
+                check(digest==current.SHA and slots[0x4dd]==(0x427796,0x427912) and
+                      slots[0x840]==(0x447046,0x44729a),'Wrong Dill parent')
+                town=current.scenes(myules.first.SOURCE.read_bytes())
+                check(town['events'][0x4dd]==(0x538700,0x5389a5),'Wrong bedroom override')
+            elif sage_route:
+                from . import sage
+                check(digest==sage.SHA and slots[0x4dd]==(0x427796,0x427912),'Unknown Sage parent')
+                town=sage.scenes(myules.first.SOURCE.read_bytes())
+                check(town['events'][0x4dd]==(0x538700,0x5389a5),'Wrong bedroom override')
+            elif thyme_route:
+                from . import thyme
+                check(digest in (thyme.SHA,thyme.TUNED),'Unknown Thyme build')
+                town=thyme.scenes(myules.first.SOURCE.read_bytes())
+            elif basil_route:
+                from . import basil
+                check(digest==basil.SHA,'Unknown Basil build')
+                town=basil.scenes(myules.first.SOURCE.read_bytes())
+            elif saffron_route:
+                from . import saffron_trial
+                layout=next((k for k,sha in saffron_trial.DIGESTS.items() if sha==digest),None)
+                check(layout is not None,'Unknown Saffron layout')
+                town=saffron_trial.scenes(myules.first.SOURCE.read_bytes(),layout)
+            else:
+                town=(anise if anise_route else clove).scenes(myules.first.SOURCE.read_bytes())
+            check(slots[0x531]==(0x447698,0x44786f) and town['events'][0x531]==(0x534cc0,0x534fe2),
+                  'Unexpected prior door slot')
+        elif nutmeg_route:
+            from . import nutmeg
+            town=nutmeg.scenes(myules.first.SOURCE.read_bytes())
+        elif cinnamon_route:
+            from . import cinnamon_suite
+            town=cinnamon_suite.scenes(myules.first.SOURCE.read_bytes())
+        elif sequoia_route:
+            from . import sequoia
+            town=sequoia.scenes(myules.first.SOURCE.read_bytes())
+        elif redwood_route:
+            from . import redwood
+            town=redwood.scenes(myules.first.SOURCE.read_bytes())
+        else:
+            town=myules.scenes(myules.first.SOURCE.read_bytes())
+        check(set(town['bits'])==arrival['bits']|set(town['marks']) and
+              arrival['bits'].isdisjoint(town['marks']) and len(town['bits'])==(6064 if cumin_route else 5975 if sorrel_route else 5781 if chervil_route else 5674 if coriander_route else 5558 if tarragon_route else 5485 if rosemary_route else 5437 if parsley_route else 5235 if oregano_route else 4916 if marjoram_route else 4823 if fennel_route else 4495 if dill_route else 4055 if sage_route else 3955 if thyme_route else 3766 if basil_route else 3475 if saffron_route else 3056 if anise_route else 2901 if clove_route else 2765 if nutmeg_route else 2577 if cinnamon_route else 2540 if sequoia_route else 2438 if redwood_route else 2023) and
+              all(slots[n]==(lo+0xc00000,hi+0xc00000) for n,_,lo,hi in sfc.event_ranges(parent[0])
+                  if n in town['events'] and not (clove_route and n==0x531 or sage_route and n==0x4dd or dill_route and n==0x840 or oregano_route and n==0x40d)),'Unexpected Myules overrides')
+        slots.update(town['events'])
+        arrival=dict(arrival,bits=set(town['bits']))
     lines=(folder/"selector/lookups.tsv").read_text().splitlines()
     check(len(slots)==3072 and lines==[
         f"{n:03X}\t{a>>16:02X}\t{a&65535:04X}\t{b&65535:04X}\t1"
@@ -165,6 +329,11 @@ def verify_routing(folder,parent,image,*,elm=None,arrival=None,orders=None,radom
         check(moved.isdisjoint(group),"Overlapping English positions")
         moved.update(group)
     overflow={p for p in parent[5] if 0xef8800<p<=0xef8e00}
+    if oregano_route:
+        # These six original guard markers use the cursor after each glyph.
+        retired={pc+1 for pc in oregano.palace.scene.OLD}
+        check(len(retired)==6 and retired<=moved,'Missing prior guard markers')
+        moved-=retired
     count=rowan_expansion.exp.verify_markers(folder,moved,overflow=overflow)
     check(count==244226,"Incomplete marker sweep")
     result=dict(sha256=digest,slots=len(lines),probes=count,marked=len(moved)+len(overflow))
@@ -174,9 +343,12 @@ def verify_routing(folder,parent,image,*,elm=None,arrival=None,orders=None,radom
         # The compiler records the glyph address. The interpreter has
         # consumed that byte when it dispatches with the following cursor.
         expected=bytes(49 if 0x530000+i-1 in arrival["bits"] else 48 for i in range(65536))
+        second=bytes(49 if 0x550000+i-1 in audience_marks else 48 for i in range(65536)) if audience else b"0"*65536
         check(expected.count(b"1")==len(arrival["bits"]) and
-              (extra/"routes.bin").read_bytes()==expected+b"0"*(65536+3*32769),
+              (extra/"routes.bin").read_bytes()==expected+b"0"*32769+second+b"0"*65538,
               "Wrong arrival glyph routing")
+        if audience:
+            result["audience_marks"]=len(audience_marks)
         result.update(arrival_marks=len(arrival["bits"]),arrival_probes=2*65536+3*32769)
     return result
 

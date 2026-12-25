@@ -230,6 +230,12 @@ def marker_probe(folder,cart,*,overflow=False,arrival=False):
     image[0x1C20:0x1C26]=bytes.fromhex("E2 20 5C F7 1F FF")
     for pos in (mb.LATIN,cartridge.EXCHANGE_CODE):
         image[pos:pos+4]=bytes.fromhex("5C 20 1C C0")
+    # The bedroom adds a third renderer for inline names. Rejoin the
+    # same English observation point after its 16-bit prologue.
+    from . import fennel_input
+    if fennel_input.installed(cart):
+        start=cart.index(bytes.fromhex("c2 20 e6 78 a5 8d 0a 0a 0a 0a"),0x67a200,0x67a280)
+        image[start+2:start+6]=bytes.fromhex("5C 1C 5C FA")
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         target=Path(tmp)/"markers.sfc"
         target.write_bytes(image)

@@ -77,7 +77,7 @@ def army(folder,candidate):
     return len(actual[1])
 
 
-def compare(before,after,default,candidate):
+def compare(before,after,default,candidate,*,age_check=None):
     from PIL import Image,ImageChops
     from itertools import groupby
     for d,sha in ((before,holly.SHA),(after,candidate)):
@@ -86,9 +86,33 @@ def compare(before,after,default,candidate):
         return {f.name for f in d.iterdir()if f.suffix in (".z",".json",".tsv",".png")}
     check(files(before)==files(after) and {"states.z","core.json"}<=files(after),"Missing name recordings")
     different=[]
-    for f in sorted(files(after)):
+    from . import dill,dill_weather,fennel,marjoram,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel
+    compared=dill_weather.monika(after) if candidate==dill.SHA and after.name=='monika' else set()
+    if candidate in (marjoram.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA) and after.name=='monika':
+        from . import marjoram_checks
+        compared=marjoram_checks.monika(after,build=sorrel if candidate==sorrel.SHA else chervil if candidate==chervil.SHA else coriander if candidate==coriander.SHA else tarragon if candidate==tarragon.SHA else rosemary if candidate==rosemary.SHA else parsley if candidate==parsley.SHA else oregano if candidate==oregano.SHA else marjoram)
+    if candidate==fennel.SHA and after.name=='monika':
+        from . import fennel_checks
+        compared=fennel_checks.monika(after)
+    if candidate==fennel.SHA and after.name=='ellen':
+        from . import fennel_ellen
+        compared=fennel_ellen.verify(after)
+    for f in sorted(files(after)-compared):
         a,b=before/f,after/f
         if a.read_bytes()==b.read_bytes():
+            continue
+        if f in ("states.z","trace.tsv","dialogue.tsv"):
+            from . import thyme,thyme_names,sage,dill,fennel
+            check(candidate in (thyme.SHA,thyme.TUNED,sage.SHA,dill.SHA,fennel.SHA,marjoram.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA),"Unrecognized change in name replay")
+            if after.name=='julian':
+                from . import thyme_julian
+                thyme_julian.compare(before,after,f)
+            else:
+                thyme_names.compare(before,after,f)
+            continue
+        if f=="profile.png" and age_check is not None:
+            actor=after.parent.name if after.name=="trial" else after.name
+            age_check(before,after,actor)
             continue
         check(default and b.suffix==".png" and b.stem in CHANGED,"Changed timing, keyboard or unrelated line "+f)
         i=CHANGED[b.stem]

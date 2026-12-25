@@ -34,6 +34,7 @@ Restore:
     pla
     jsl $feb585
     jsr Result
+    ; Use 2, 4 or 6 cells in speech instead of the command counts.
     cmp.b #4
     bne Not4
     lda.b #2
@@ -140,6 +141,7 @@ NextSpeech\@:
     Speak $2fea,6,$1315,Native
     Speak $2ff4,6,$1315,Quick
     jmp $50d4
+; Keep the ordinary draw timing for Lunar Mirror and Parhelion.
 Native:
     pla
     plp
@@ -147,6 +149,8 @@ Native:
     php
     rep #$20
     pha
+; For wider speech frames the expanded background offsets the skipped
+; underlay. The final strip covers the old name and punctuation together.
 Quick:
     phx
 
@@ -191,6 +195,8 @@ NextPrint\@:
     Print $2fea,160,$5bebc0,$7ea910
     Print $2ff4,160,$5bee40,$7ea910
 Done:
+    ; Discard the two-byte saved FD pointer below X, A and P. Copy
+    ; high address first, then restore the caller’s registers and flags.
     lda $04,s
     sta $06,s
     lda $02,s
@@ -203,15 +209,12 @@ Done:
     plp
     jml $c2cc37
 .ORG $de00
+    ; Only the expanded Dragon and Parhelion panels need a shorter
+    ; Japanese underlay to avoid crossing the next display boundary.
     cmp.w #$2ea0
     beq ActorBefore
     cmp.w #$2fb8
-    beq ActorBefore
-    cmp.w #$02c0
     bne NoSkip
-    lda.b $7e
-    cmp.w #$0404
-    jml $ffe150
 ActorBefore:
     lda.b $7e
     cmp.w #$0404
@@ -241,7 +244,7 @@ Mini:
     cmp.b #4
     beq Short
 NoSkip:
-    jml $ffe16e
+    jml $ea0f55
 Short:
     inc.b $aa
     inc.b $aa

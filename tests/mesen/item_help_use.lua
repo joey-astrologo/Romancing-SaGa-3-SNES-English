@@ -2,6 +2,9 @@
 -- the menu, or start Katarina's existing assisted Gwayne route.
 return function(root,hook,entry,read,word,fail,tick)
     local frame=0
+    local bedroom=os.getenv("RS_BEDROOM") and dofile(os.getenv("RS_BEDROOM"))
+    -- A pending end-frame callback may arrive after the stop request.
+    local finished=false
     local mode=tonumber(os.getenv("RS_CREATION"))
     local keys={[7860]="select",[7980]="down",[8040]="down",[8100]="down",[8160]="a",
         [8280]="a",[8370]="a",[8550]="down",[8640]="a",[8730]="a",
@@ -54,6 +57,7 @@ return function(root,hook,entry,read,word,fail,tick)
         elseif frame>=300 and frame<304 then key="down"
         elseif frame>=330 and frame<334 then key="a"
         elseif frame>=375 and frame<465 and (frame-375)%30<4 then key="down"
+        elseif bedroom and bedroom[frame]~=nil then key=bedroom[frame]
         elseif frame>=540 and frame<7800 and frame%30<4 then key=frame>=600 and frame<690 and "start" or "a"
         elseif mode==0 then
             if frame%30<4 then key=keys[frame-frame%30] end
@@ -71,6 +75,7 @@ return function(root,hook,entry,read,word,fail,tick)
         if key then emu.setInput({[key]=true},0) end
     end,emu.eventType.inputPolled)
     emu.addEventCallback(function()
+        if finished then return end
         frame=tick()
         if mode==0 then
             if frame==7800 then
@@ -87,7 +92,7 @@ return function(root,hook,entry,read,word,fail,tick)
                 save(frame..".png",emu.takeScreenshot())
                 save(frame..".bin",seq(0xf000,0x500))
             end
-            if frame==10440 then entry("done",frame) emu.stop(0) end
+            if frame==10440 then finished=true entry("done",frame) emu.stop(0) end
         else
             if battle then
                 local t=frame-battle
@@ -96,7 +101,7 @@ return function(root,hook,entry,read,word,fail,tick)
                         word(0x2296),word(0xf014),word(0x914),word(0x99e),read(0xf047),read(0x22c7),read(0xf048),read(0x22c8))
                     entry("combat",sample)
                     if t%30==0 then save(t..".png",emu.takeScreenshot()) save(t..".bin",seq(0x2280,128)) end
-                else entry("done",frame) emu.stop(0) end
+                else finished=true entry("done",frame) emu.stop(0) end
             end
             if frame>=15300 then fail("No item encounter") end
         end

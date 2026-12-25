@@ -1,5 +1,159 @@
 # Regression testing
 
+## Dill · Storm, spell shops and Loanne
+
+[Verification](dill.md) · [Integrated checks](../tools/dill_checks.py) · [Staging tests](../tests/test_dill.py) · [Storm](../tests/test_dill_storm.py) · [Mikhail](../tests/test_dill_mikhail.py) · [Vendor](../tests/test_dill_menu.py) · [Actions](../tests/test_dill_actions.py) · [Spells](../tests/test_dill_spells.py)
+
+Run `python3 -B -m unittest tests/test_dill*.py tests/test_sage*.py` with the retained private recordings. Verify Thomas’s complete route and the two Monika names after any change to the return guards. Check the earlier Funds and isolated storm brightness logs, the 306 visible storm rows and all 22 later Mikhail pictures. A parent folder named `wide` activates assisted data in some Mesen scripts. Keep ordinary tests under `aligned`.
+
+## Sage · Castle Leonid, Julian and the Warehouse
+
+[Verification](sage.md) · [Combined tests](../tests/test_sage.py) · [Source guards](../tests/test_sage_bedroom.py) · [Names](../tests/test_sage_guest.py) · [Battle](../tests/test_sage_actions.py) · [Warehouse](../tests/test_sage_menu.py)
+
+Check ten guest pages in 11 runs. Require the 132-frame introduction and the five-pixel gap before Monika. Keep the rejected Sarah and Myules recordings to show that the tests detect both regressions. Verify the exact wide-name transition sequence and clock deltas. Check the two 34-frame titles, six Warehouse cases, 80 lighting logs and both complete Squall cursor pictures against the control cartridge.
+
+## Thyme · Kitchen, castle and battle timing
+
+[Combined evidence](thyme.md) · [Build and tracker](../tests/test_thyme.py) · [Source and name guards](../tests/test_thyme_kitchen.py) · [Timing](thyme-aligned.md)
+
+Match 58 prior images, all 13 victory frames and every transaction to Basil. Restrict the new controller presses to the kitchen. Check both lead names, punctuation, every page and the return to 84C. Verify guest greetings from power-on and four assisted branches. Recheck the eight forest items and compare all 360 exits individually. Inspect the three lighting frames, the 74 horizontal clock differences during vertical blank, all seven Equipment pairs and the save matrix before staging.
+
+## Basil · Sinon, the count and the Events journal
+
+[Combined evidence](basil.md) · [Castle controls](../tests/test_basil_castle.py) · [Build and tracker](../tests/test_basil.py)
+
+Check 137,415 controller frames from power-on and allow only the recorded change to the final letter request. Match all 41 earlier screenshots, 24 party samples, 13 victories, all money changes, the jewel purchase and the end of event 531. Recheck six names, four branches in the throne room, 360 forest exits, 80 spell lighting files and all four battle positions. Keep the Events row check separate from the journal translation. Check every local report link before handoff. Physical testing is open.
+
+## Saffron A · combined cartridge
+
+[Measurements and reproduction](saffron.md) · [Tests](../tests/test_saffron.py) · [Comparison](../work/saffron/timed/A/index.html)
+
+Rebuild both entrance layouts and their controls. Check the complete controller trace, 13 victory times, revised companion restarts, 3,072 pointers and four new event records in the story tracker. Exclude pause-only rows 45655 and 45708. Check all local gallery links. Reject a different image, incomplete imports or changed forest exit counts. Retain the isolated Equipment comparisons on the four jewel cases and eight forest runs. Only A has the full suite. The [hardware checklist](hardware-saffron.md) remains open.
+
+## Anise · Castle Leonid to Pidona
+
+[Evidence](anise.md) · [Combined tests](../tests/test_anise.py) · [Comparisons](../work/anise/field/index.html)
+
+Rebuild four cartridges. Check each new script against the Japanese source and Steam wording, reserved bytes, marks, event table and five rendered pages. Match the full power-on input recording, 13 victory frames, 24 memory samples per side and the return to Pidona. Check six spell controls, the repeated single-member Formation recording, 35 companion slots, menu and battle overlays, 360 forest exits, nine save writes and 27 reloads. Reject mismatched build or evidence before staging. Keep the 379 transient memory differences on the legacy restart and three pedestrian regions in the final screenshot visible in the report. Physical testing is open.
+
+## Clove · Thomas, battle timing and shops
+
+[Evidence](clove.md) · [Controller route](thomas-pidona.md) · [Checks](../tests/test_clove.py) · [Report](../work/clove/snow/index.html)
+
+Run `python3 -B -m tools.clove_preview --stage` against the private captures. Check that the original divergent forest replay still fails at the three known frames. The corrected Thomas route must agree with Cinnamon before frame 126,466, win 13 fights, spend 500 aurums and leave the inn with the same party and one jewel. The full input sequence, 20 memory comparisons and 71 screenshot comparisons protect against a changed outcome after that point.
+
+Run `python3 -B -m unittest tests.test_clove tests.test_thomas_pidona tests.test_clove_forge tests.test_pidona_muse`. These cover the timing repair, the recorded light traces, combined controls, script ranges, 17 door names, shop graphics, forge prompts and staging failures. Keep the [enemy labels](clove-actions.md) and [solo grammar](snow-inn.md) as separate experiments.
+
+## Pidona door · separate from Nutmeg
+
+[Gallery](../work/pidona-door/muse/aligned/index.html) · [Test cases](../tests/test_pidona_muse.py) · [Reader](../asm/pidona_door.asm)
+
+Run `python3 -B -m unittest tests.test_pidona_muse`. The checkpoint comes from the assisted inn quest. The unedited run, eight default names and eight typed names give 42,840 paired frames. Each pair checks the seven wait intervals, all foreground text pixels in seven captures, the wallet, quest byte, movement, random state, game data digest, inputs and the exit screens. The three shared spellings also check the blinking arrow against each respective control. The dispatch probes compare all 3,072 slots and 229,379 samples. Full protagonist playthroughs and physical hardware remain separate tests.
+
+## Nutmeg · paired overlays, live prices and controller coverage
+
+[Verification](nutmeg.md) · [Trial tests](../tests/test_nutmeg.py) · [Inn tests](../tests/test_pidona_rooms.py)
+
+Run `python3 -B -m tools.nutmeg_preview --stage` to verify the captured trial before refreshing the private file. Each of the four changes has an independent control. Keep the guest count and price distinct in a display test. Compare the shared offer, all quest choices, a short balance, B, the two WP treatments and the upstairs quest progression. Do not count assisted traces as unassisted story visits. Confirm all three new spell timing traces against both versions and Headbutt alone. The two post-stop tests require fresh matching traces, complete SRAM and video evidence and the precise recorded suffixes.
+
+## Cinnamon · Formation heading, street and battle
+
+[Trial notes](cinnamon.md) · [Tests](../tests/test_cinnamon_suite.py) · [Gallery](../work/cinnamon/fixed/preview.html)
+
+Run `python3 -B -m tools.cinnamon_suite verify` against the saved captures. Check the original Sequoia counts separately. Cinnamon adds two street scripts and 37 text markers. Hold the heading after Equipment and Skills through frames 2940, 3120 and 3180. The attached street trace starts at power-on and excludes the assisted inn branch.
+
+The auxiliary Defend end picture has one more confirmed canopy phase for this pair. The check requires the complete picture digest on both sides of the separate canopy recording, matching sprite, palette and video memory in two pairs of 27 samples, plus the original actor, state and brightness checks. Native Defend and the other cartridges retain their earlier picture checks.
+
+## Sequoia · three menu recordings and the shared inn
+
+[Checks](sequoia.md) · [Replay tests](../tests/test_sequoia.py) · [Two guests](../tests/test_inn_party.py)
+
+Run the same input with and without the [second observer](../tests/mesen/sequoia_menu.lua). Compare the 5D:FC00 anchor before checking the six 5D:FCB3 calls in each Spells route. The Skills upload occurs at 14,462. Verify that the two remaining queue fields change only on 14,463. Compare all menu and party snapshots. Retain Formation in the control for Equipment to Skills. In the town tests, require the two displayed numbers to match their respective Japanese source cells when their values differ.
+
+## Pidona and Myules · prices and party checks
+
+[Port](pidona-port.md) · [Exact and short balances](pidona-funds.md) · [Inn](inn-dialogue.md)
+
+Compare every highlighted ticket against the original price column. Check arrival, party membership and balance on each voyage and refusal. Keep the unassisted Ryblov departure distinct from checkpoint balance tests. At the inn, check A, B, Leave and both low-funds replies. Inspect every guest and price digit. A full-health quote alone does not prove the fee was charged. Preserve the paid branch past the refusal and the original end of the choice list. Check 86C independently before treating the shared refusal as final.
+
+## Redwood · alias persistence and battle timing
+
+[Save matrix](myules-saves.md) · [Combined trial](redwood.md) · [Boss comparison](redwood-boss.md) · [Skills repair](redwood-skills.md)
+
+Rebuild both matched controls and inspect every imported name in Party and Equipment. Check the eight assisted rolls against the natural Snes9x save, including the check bytes. Reload every alias on all three cores and preserve the read-only 8 KiB battery. Retain the two original 150-frame schedules. The longer one has ten more presses. Check the 884 branch independently when translating shared messages.
+
+The two Kick turns change exactly 68 title frames. The new paired video must also match the original compressed palace dumps. Keep the 2,205 temporary work RAM differences separate from the checks on battle outcome and the 54 matching palace screens. The ordered offsets for 125,830 brightness writes match Hemlock. Exercise the 42-spell cutoff, including Sunshine at 36 and 31 pixels.
+
+## Hemlock · combined timing and version checks
+
+[Report](hemlock.md) · [Replay checks](../tests/test_hemlock.py) · [Battle comparisons](hemlock-actions.md) · [Myules dispatcher](../tools/myules.py)
+
+Keep `e39e6b8f` as the earlier timing control. For `cd009fe8`, check the complete Supreme Balm stack after the action, the 18 Sylvan Dart uses, Faye’s third position, the three sets of 120 menu exits and the wide-name Monika route. Keep the cursor flash separate from message pixels. Verify 4CD, 4D1, 8BE and 8CE on controller input. Count visits only from cold boots and exclude the seven speaker substitutions. A selection at the interpreter’s exclusive end is still a return.
+
+## Myules · branches and boundaries
+
+[Traveling Myules](myules-pub.md) · [First contact](myules-chase.md) · [Faye](dogwood-faye.md) · [Journal](dogwood-journal.md)
+
+Check the exact town match for the repeated pub greeting, the byte following the clue and the first successful press. Compare all eight first-contact replies, including the two distinct readings of 8D5. Check the return depth on every frame even when the next button is far away. Recheck the second interaction after the flag has been restored. Keep flag substitutions separate from the natural route count.
+
+## Dogwood · actor positions and the gate
+
+[Checks by image](dogwood.md) · [Earlier failures](../tests/test_dogwood.py) · [Integration](../tests/test_dogwood_preview.py)
+
+Check Wind Dart from both the second and third enemy, with actor pointers 15A6 and 15B5. Keep unrelated high addresses on their original schedule. Check all eight forest routes and the entire 37,000-frame Monika route with an eight-letter custom name. For Balm, Faerie Stone and Celestial Dust, vary both exit presses over the same 120 schedules as Chestnut. Include both the measured contact frames and the cases that reach the end without contact.
+
+Check the original gate at 496, including the taps before and after 18,807. Test the independently edited companion branch at 494 separately. The first 494 route uses an assisted party flag. Avoid attributing that outcome to an unassisted save.
+
+## Chestnut · combined trial
+
+[Results](chestnut.md) · [Tests](../tests/test_chestnut_preview.py)
+
+Require the journal correction and both new palace records. Replay the army and street fight independent of the command overlays. Compare the full controller traces as well as the 121 spell cases. Check all three shortcut outcomes, including canceling. Reject the partial save result and the two known regressions.
+
+Opening traces for the current tracker include the interpreter’s exclusive end pointer. Exclude frames parked at the limit, especially B6D at frame 17,619 of Katarina’s route. Check that the same input yields the original trace after removing the new column. Count the installed Steam records separately.
+
+## Juniper Events · journal and technique dictionary
+
+[Checks](preview-juniper-events.md) · [Tests](../tests/test_juniper_journal.py)
+
+Compare all 41 conditions against the original ROM. Keep the natural Godwin-only route and the assisted 18-entry list with Maximus at position 11. Check that no technique column overlaps the table, compare all 456 records and apply the exported IPS to a clean unheadered Rev 1 ROM. Recheck the full byte stream against the expected image.
+
+## Chestnut · nested dialogue and profile checks
+
+[Checks by build](chestnut.md) · [Tests](../tests/test_chestnut.py)
+
+Keep the assisted B60, nested B60 and B61 paths separate from cold controller coverage. Compare the complete dialogue state up to the first different input. Verify the item name after each edited name. Check the two placement counters, eight default profiles and extra equipment and star choices. Cover command cancel and both confirmed shortcuts in addition to opening the panel.
+
+## Beech · threshold, character setup and shared scenes
+
+[Report](beech.md) · [Tests](../tests/test_beech.py)
+
+Test margin differences of ±9 and ±10 pixels. Keep Star Fixer and Sunshine as positive and negative examples. Compare each spell with the correct reference and check all five additional positions. Preserve the 45 setup VRAM checks, actor pose references and six camp routes. Check both shared scripts and the 318 palace markers. Retain the stricter forest comparison as a negative test and repeat all 120 two-button exits after the last item.
+
+## Catalpa · palace names and wallet
+
+[Evidence](catalpa.md) · [Tests](../tests/test_catalpa.py)
+
+Compare all 42 edited palace runs with the matching underlying party and window borders. Retain both dropped-input controls. Keep the negative Skills VRAM check and the positive compact Funds checks, including the zero after 10,000 and the blended bsnes pixels. Every build must match the expected spell, item and save recordings.
+
+## Magnolia · spell positions and automatic replies
+
+[Verification](magnolia.md) · [Tests](../tests/test_magnolia.py) · [Spell matrix](../tests/test_sycamore_wide.py)
+
+Retain the six item failures at C2:384F, the Parhelion timing control, the unclosed clock trace and lost-advance mutations. Check the 17 assisted names from the address through all four automatic holds and 19 frames after the next advance. Require matching spell outcomes, all 42 spells in Thomas’s first position, 31 item panels, 64 camp joins, eight forest runs, menu selectors and 27 reloads. The extra slot experiments have their own [controls](../work/magnolia_slots/proof/index.html).
+
+## Sycamore · edited names and clocks
+
+[Verification](sycamore.md) · [Palace and menus](../tests/test_sycamore.py) · [Save and animation tests](../tests/test_sycamore_saves.py) · [Story index](../tests/test_story_map.py)
+
+Keep the Sarah and Monika failures as negative controls. Require six complete name routes, 64 word joins and 13 palace edits. Check the menu selector against Hawthorn and all eight field returns against Laurel. Compare each save screen to its approved reference. For the assisted clock recording, check all 418 video and party snapshots and the independent full-frame animation evidence. Count the repeated Thomas reply once.
+
+## Hawthorn · campaign, lists and source coverage
+
+[Rebuild and caveats](hawthorn.md) · [Combined tests](../tests/test_hawthorn.py) · [Script ledger tests](../tests/test_story_map.py)
+
+Retain both failed width-routing controls. Pin the recorded command animation, 85 transient samples, all nine throne stops, three menu fixtures, actor and item states and 128 pairs of menu exits. Reproduce the control and trial independently. Recheck the [eight opening records](../work/story-map/hawthorn/index.html) against the selected cartridge’s directory, exclude pauses and reject a source record assigned twice to conflicting events. The current address evidence is partial. Track visible windows and alternate outcomes separately.
+
 ## Laurel · default names, Caldawing and spell labels
 
 [Recorded checks](../work/laurel/clean/results.json) · [Camp tests](../tests/test_holly_monika.py) · [Integration tests](../tests/test_laurel.py) · [Reproduction](laurel.md)

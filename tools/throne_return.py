@@ -20,6 +20,8 @@ r=lp.r
 ROOT=r.WORK/"throne-return"
 SOURCE=lp.ROOT/"evidence/test.sfc"
 PARENT=lp.SHA
+SHA="06fd38e0502eebc37897e9b2ab00a67f9db82c8ad0052c68058f2e5733f11b64"
+EDITS=((2,"W"),(2,"Luna"),(2,"WWWWWWWW"),(2,"I"),(2,"Jo"),(4,"Luna"),(3,"Tim"),(0,"Jo"),(1,"I"))
 START=0x555200
 ORIGINAL=0x436000
 SLOT=a.directory_trial.TABLE+0xb59*5
@@ -209,7 +211,7 @@ def worker(digest,checkpoint=None,slot=None,name=None):
                 lp.worker(digest)
 
 
-def capture(folder,image,*,candidate=None,checkpoint=None,slot=None,name=None):
+def capture(folder,image,*,candidate=None,checkpoint=None,slot=None,name=None,module="tools.throne_return"):
     digest=r.sha(image)
     check(digest in (PARENT,candidate or SHA),"Unknown throne image")
     if checkpoint:
@@ -221,7 +223,7 @@ def capture(folder,image,*,candidate=None,checkpoint=None,slot=None,name=None):
         path=Path(tmp)/"test.sfc"
         path.write_bytes(image)
         with (folder/"log").open("w") as log:
-            args=[sys.executable,"-B","-m","tools.throne_return",digest]
+            args=[sys.executable,"-B","-m",module,digest]
             if checkpoint:
                 args.extend([str(checkpoint.resolve()),str(slot),name])
             subprocess.run(args,cwd=tmp,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=360,
@@ -232,10 +234,6 @@ def capture(folder,image,*,candidate=None,checkpoint=None,slot=None,name=None):
             if f.suffix in (".tsv",".json",".png",".bin",".z"):
                 f.rename(folder/f.name)
     (folder/"sha256.txt").write_text(digest)
-
-
-if __name__=="__main__":
-    worker(sys.argv[1],*([Path(sys.argv[2]),int(sys.argv[3]),sys.argv[4]] if len(sys.argv)>2 else []))
 
 
 def probes(root,image):
@@ -286,3 +284,172 @@ def panels(folder,slot=None,name=None):
                   "Wrong and-name alignment")
         results.append(len(actual))
     return results
+
+
+AREAS=((SLOT,SLOT+5),(0x541a45,0x541a83),(0x54212c,0x542130),(0x542337,0x54233b),
+       (0x54243c,0x542440),(START,0x5558bc),(0x556000,0x5561c8),(0x556200,0x556248),
+       (0x556300,0x556780))
+
+
+def read(folder,digest,*,assisted=False):
+    check((folder/"sha256.txt").read_text().strip()==digest,"Wrong recording")
+    info=json.loads((folder/"core.json").read_text())
+    rows=[v.split()for v in (folder/"field.tsv").read_text().splitlines()]
+    lo,hi,shift=(ENTRY,STAMPS[-1],ENTRY) if assisted else (51629,END,0)
+    check(info["core"]=="Snes9x" and info["route"]=="khalid" and info["frames"]==hi-shift and
+          [int(v[0])for v in rows]==list(range(lo,hi)) and all(len(v)==14 for v in rows),
+          "Incomplete B59 recording")
+    shots=info["captures"]
+    check(all(shots[str(stamp-shift)]==f"speech{i}" for i,stamp in enumerate(STAMPS)),"Wrong B59 capture times")
+    return rows,shots
+
+
+def speech(rows,info=None,slot=None,name=None):
+    """Check both pauses, five timed highlights and every byte of each native lookup."""
+    pointers=info["waits"] if info else (0x436051,0x43608d)
+    end=min(TAPS[1],int(rows[-1][0]))
+    window=[v for v in rows if ENTRY<=int(v[0])<=end]
+    waits=[]
+    for pc,tap in zip(pointers,TAPS):
+        ticks=[int(v[0])for v in window if int(v[5],16)==pc]
+        check(ticks and ticks==list(range(ticks[0],min(tap,end)+1)),"Unexpected B59 pause")
+        waits.append([ticks[0],ticks[-1]])
+    live=[]
+    for i,v in enumerate(window):
+        if v[5]!="7ED56D":
+            continue
+        index=min(len(live),4)
+        actor=SLOTS[index]
+        raw=(a.camp_widths.encoded(name)[:len(name)] if actor==slot else bytes.fromhex(NAMES[actor][1]))
+        seq=window[i:i+len(raw)+1]
+        check(len(seq)==len(raw)+1 and all(row[8]=="1" and int(row[5],16)==0x7ed56d+j and
+              int(row[6],16)==0xd56d+len(raw) and row[9].startswith(raw.hex()) for j,row in enumerate(seq)),
+              "Bad name lookup")
+        live.append(int(v[0]))
+    check(len(live)==5+int(slot==2 and len(name)==1),"Changed number of name lookups")
+    holds=[(int(pc,16),len(list(group))) for pc,group in groupby((v for v in window if
+           waits[0][1]<int(v[0])<waits[1][0]),key=lambda v:v[5])]
+    timed=[pc for pc,n in holds if n==36]
+    expected=[pc+(7 if actor==2 else 2) for pc,actor in info["names"].items()] if info else list(range(0x43605b,0x436070,5))
+    check(timed==expected,"Changed name timers")
+    return dict(waits=waits,live=live)
+
+
+def verify_pair(root,info,*,control=PARENT,candidate=SHA):
+    left,right=root/"control",root/"trial"
+    before,old=read(left,control)
+    after,new=read(right,candidate)
+    check(old==new,"Changed capture times")
+    for f in ("trace.tsv","battle.tsv","entry.bin","boss.tsv","boss.z"):
+        check((left/f).read_bytes()==(right/f).read_bytes(),f"Changed earlier recording {f}")
+    boss=list((left/"boss.tsv").read_text().splitlines())
+    check([int(v.split()[0]) for v in boss]==list(range(lp.FIGHT,lp.RESULT+1)),"Incomplete boss trace")
+    for label in old.values():
+        if not label.startswith("speech"):
+            check((left/(label+".png")).read_bytes()==(right/(label+".png")).read_bytes(),
+                  f"Unexpected screen change at {label}")
+    check(before[:ENTRY-51629]==after[:ENTRY-51629],"Changed approach")
+    check(all(u[:5]==v[:5] and u[7]==v[7] and u[10:12]==v[10:12] and u[13]==v[13]
+              for u,v in zip(before,after)),"Changed map, position, party or RNG")
+    ticks=[(71860,"B45",0xfcc890),(ENTRY,"B59",START),(72571,"B59",info["resume"]),
+           (74459,"B37",0xfcc72c),(74656,"B5F",0xfcd2eb),(74801,"B6A",0xfcd6dd),(END-1,"B6A",0xfcd6e6)]
+    for at,event,pc in ticks:
+        v=after[at-51629]
+        check(v[1]==event and int(v[5],16)==pc,f"Unexpected event at {at}")
+    for u,v in zip(before[72571-51629:],after[72571-51629:]):
+        pc=int(u[5],16)
+        if ORIGINAL+0x8e<=pc<0x4365cb:
+            pc=info["resume"]+pc-ORIGINAL-0x8e
+            u[5:7]=[f"{pc:06X}",f"{info['limit']&65535:04X}"]
+        check(u[:12]==v[:12],f"Changed post-speech control flow at {u[0]}")
+    check([pc for pc,_ in groupby(int(row[5],16) for row in after) if pc in info["bits"]]==info["bits"],
+          "Changed glyph order")
+    control_run=speech(before)
+    trial_run=speech(after,info)
+    check(control_run==dict(live=[72236,72280,72324,72368,72411],waits=[[72092,72230],[72478,72570]]) and
+          trial_run==dict(live=[72235,72279,72323,72367,72411],waits=[[72104,72230],[72477,72570]]),
+          "Changed B59 timing")
+    return dict(field=len(after),approach=ENTRY-51629,boss=len(boss),control=control_run,trial=trial_run,
+                matched_tail=END-72571,panels=panels(right))
+
+
+def verify_edits(root,info,*,candidate=SHA):
+    results={}
+    for slot,name in EDITS:
+        label=f"edit{slot}-{name}"
+        folder=root/label
+        rows,_=read(folder,candidate,assisted=True)
+        check(all(v[13]==a.camp_widths.encoded(name).hex() and v[1]=="B59" for v in rows),
+              "Changed assisted player")
+        run=speech(rows,info,slot,name)
+        results[label]=dict(**run,panels=panels(folder,slot,name))
+    return results
+
+
+def verify(root,base,image):
+    check(build(base)==image and r.sha(image)==SHA,"Wrong B59 build")
+    info=compile_event(base)
+    return dict(parent=PARENT,sha256=SHA,lines=list(LINES),routing=verify_probes(root,base,image),
+                campaign=verify_pair(root,info),edits=verify_edits(root,info))
+
+
+def gallery(root,report):
+    from base64 import b64encode
+    from html import escape
+    body=['''<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loanne · The royal audience</title>
+<style>
+body{margin:auto;padding:2rem 4%;max-width:1120px;background:#141f25;color:#eceae4;font:17px/1.5 system-ui}
+h1{font:clamp(2.1rem,6vw,3.8rem) Georgia;margin:.5rem 0}
+h1,h2,small,a{color:#ffcf94}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px}
+img{width:100%;image-rendering:pixelated}figure{margin:0 0 1rem}h2{margin-top:2.4rem;border-top:1px solid #577;padding-top:1.3rem}
+figcaption{margin-top:.25rem}p{max-width:80ch}nav{display:flex;gap:1rem;flex-wrap:wrap}
+</style><small>LOANNE PALACE &nbsp; / &nbsp; EVENT B59 &nbsp; / &nbsp; PRIVATE TRIAL</small>
+<h1>The royal audience</h1>
+<p>Mikhail thanks five heroes after the throne fight. Two controller runs from power-on reached the same audience as Khalid. Both recordings use the same button presses, including the two pauses.</p>
+<nav><a href="#roll">Mikhail’s speech</a><a href="#after">What follows</a><a href="#edits">Edited names</a><a href="results.json">Checks</a></nav>
+<h2 id="roll">Mikhail’s speech</h2>
+<p>The game calls each hero in turn. The last line starts flush left, with five pixels of space between “and” and the name. Both columns show the same frames.</p>''']
+    def render(folder,key,caption):
+        data=b64encode((root/folder/(key+".png")).read_bytes()).decode()
+        label=escape(caption)
+        body.append(f'<figure><img src="data:image/png;base64,{data}" alt="{label}"><figcaption>{label}</figcaption></figure>')
+    for i,(at,label) in enumerate(zip(STAMPS,("Opening","Khalid","Thomas","Julian","Ellen","Sarah","Closing"))):
+        body.append(f"<h3>{label} · frame {at:,}</h3><section>")
+        render("control",f"speech{i}","Japanese")
+        render("trial",f"speech{i}","English · Steam line "+str(LINES[max(0,i-1)]))
+        body.append("</section>")
+    body.append('''<h2 id="after">What follows</h2>
+<p>The same buttons return both recordings to the original sequence at frame 72,571. These later pictures match exactly. Thomas’s reply was already in English. Other dialogue here still needs translating.</p><section>''')
+    for key,label in (("reply","Thomas replies"),("katarina","Katarina"),("reward","Reward"),("after","Next prompt")):
+        render("trial",key,label)
+    body.append('''</section><h2 id="edits">Edited names · assisted checks</h2>
+<p>These tests reload a checkpoint at the start of the audience and supply a name and player slot directly. They check the letters, punctuation and scrolling independently of the controller runs. The other heroes’ routes were not played here.</p><section>''')
+    for slot,name in EDITS:
+        render(f"edit{slot}-{name}",f"speech{SLOTS.index(slot)+1}",f"{NAMES[slot][0]} → {name}")
+    body.append('</section><p>Cartridge SHA-256 <code style="overflow-wrap:anywhere">'+report["sha256"]+'</code></p></html>')
+    return "".join(body)
+
+
+def write(root,base,image):
+    results=verify(root,base,image)
+    (root/"results.json").write_text(json.dumps(results,indent=2)+"\n")
+    (root/"index.html").write_text(gallery(root,results))
+    return results
+
+
+def record(root,base,image):
+    check(image==build(base) and r.sha(image)==SHA,"Unexpected throne build")
+    root.mkdir(parents=True)
+    (root/"test.sfc").write_bytes(image)
+    capture(root/"control",base)
+    capture(root/"trial",image)
+    for slot,name in EDITS:
+        capture(root/f"edit{slot}-{name}",image,checkpoint=root/"trial/address.bin",slot=slot,name=name)
+    probes(root,image)
+    return write(root,base,image)
+
+
+if __name__=="__main__":
+    worker(sys.argv[1],*([Path(sys.argv[2]),int(sys.argv[3]),sys.argv[4]] if len(sys.argv)>2 else []))

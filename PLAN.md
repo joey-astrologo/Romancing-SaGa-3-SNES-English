@@ -1,5 +1,134 @@
 # Romancing SaGa 3 — Super Famicom English translation
 
+**[Overall progress report](work/cumin/progress.html)** — About 38% of estimated total effort, with a planning range of 35–40%. Later story and quest coverage is the largest uncertainty. The report separates the playable Chervil build from the latest emulator trials.
+
+**Chervil · current private 8 MiB trial** — [Before and after](work/chervil/cage/index.html) · [Private ROM](work/chervil-hardware/RS3-Chervil-ExHiROM.sfc) · [Story tracker](work/story-map/chervil/index.html) · [Verification](docs/chervil.md) · [FXPak Pro checklist](docs/hardware-chervil.md)
+
+Chervil adds the Myules pub replies and party menu, the wider Show of Wonders question, [eight reactions in the blue tent](work/chervil/show/index.html) and [ten battle notices](work/chervil/battle/index.html). Tatyana’s reply stays centered. Robin gets 2.23 seconds and the Minstrel gets 1.68 seconds in [version B](work/tarragon-party/larger/pace/index.html). The 13 new Steam entries bring English to ten more scripts. Four occur in Katarina’s opening recording. The night at the inn uses assisted quest flags. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Sorrel · combined emulator trial** — [Before and after](work/sorrel/guarded/AB/campaign/index.html) · [Test notes](docs/sorrel.md) · [Story audit](work/sorrel/audit/index.html)
+
+The trial adds eight Steam records in Khalid’s exchange with Ellen, two army awards with live names and four growth notices. There are now 478 entries in 161 scripts in testing. The combined trial uses the wider [growth message](work/coriander-battle/layout.html) and clears the active [Loanne dialogue box](work/chervil-scene/windows.html). Both layouts are provisional. Keep Chervil available for play and the closing [tavern pages](work/marjoram-tavern/index.html#pace) under review.
+
+**Cumin · combined emulator trial** — [Before and after](work/cumin/paired/index.html) · [Story tracker](work/story-map/cumin/index.html) · [Test notes](docs/cumin.md)
+
+Julian’s pub conversation, all eleven attack awards, three target names and the doorman at Thomas’s house passed together. The emulator trial uses 484 Steam records in 165 scripts. Of the 158 scripts visited across the eight openings, 96 contain English. The [extended checks](work/cumin/paired/extended.json) cover 42 spells, 360 forest exits, 27 reloads and the earlier menus and routes. Settle the two provisional Sorrel layouts before staging. Keep [Evil Ogre](work/nutmeg-ogre/index.html) open for a wider panel. Revisit the [optional battle report](docs/army-sitrep.md) with both input schedules before including it.
+
+**Loanne pub follow-up** — [Thomas and Julian](work/cumin-thomas/paired/index.html) · [Sarah and Ellen](work/cumin-sisters/paired/index.html) · [Branch and name checks](docs/cumin-sisters.md)
+
+The three assisted visits cover nine further Steam records across five scripts. The two sisters passed 96 paired replays. The [shared travel replies](work/cumin-travel/final/index.html) add Steam lines 50600 and 50658 in 490 and 492. All eight speaker versions and 24 menu comparisons passed in [assisted tests](docs/cumin-travel.md). The experimental total is 495 records in 172 scripts.
+
+[Three visits from power-on](work/cumin-walk/index.html) confirm the ordinary conversations with Julian as Thomas, Sarah and Ellen. The [controller checks](docs/cumin-walk.md) cover 27 English windows and all three returns to play. These longer recordings stay separate from Cumin’s original eight-opening ledger. [Sarah’s earlier battle panel](work/cumin-walk/index.html#commands) is the reference for Caraway.
+
+**Caraway · command trial** — [Before and after](work/caraway-commands/joined/index.html) · [Test notes](docs/caraway-commands.md)
+
+Longbow, Id Break, Shadow Weave and Knee Split passed in eight positions on the travel image. All three controller routes agree through the pub over 541,143 frames per build. Four shortcut cancellations restore English. Keep these battle labels separate from the 495 Steam story entries. Caraway still inherits the provisional Sorrel layouts.
+
+**Caper · fifth-row fix and combined command experiment** — [Before and after](work/caper/verified/index.html) · [Test notes](docs/caper.md)
+
+The standalone fifth-row Defend and Flee correction matches all 541,143 logged frames and 58 screenshots on the Caraway routes. Chive builds on this correction. The separate six-command trial covers both bow orders, fourth-row Id Break, fifth-row Demilune, Artful Slash and wider panels for Shadow Weave and Brusque Slice. All 29 local screenshot pairs passed. Keep the combined image out of playtesting until the longer recordings match. Investigate Ellen at 29,323, Thomas at 42,073 and Sarah at 43,175. Story coverage stays at 495 Steam entries across 172 scripts.
+
+**Chive · wide bow menu** — [Before and after](work/chive/paired/index.html) · [Test notes](docs/chive.md)
+
+On Ellen’s route, Thomas has Rapid Volley in row three and Id Break in row four. The full recordings agree on all 541,143 frames of gameplay data. The two rows passed all 20 appearances, both shortcuts and four B returns. Mint extends this work to the five-cell menus.
+
+**Mint · five-cell bow menus** — [Both skill orders and ten shortcuts](work/mint/final/index.html) · [Test notes](docs/mint.md)
+
+Use Mint as the command baseline. Rapid Volley and Shadow Weave retain the learned order across 112 menu appearances. The three recordings agree on all 541,143 gameplay samples per build. The four-cell cases still need wider windows. Keep the original Caper failure recording and test the shortest bow list and sword commands separately on Mint. The playable files remain Chervil and Juniper Events.
+
+**Carob · Julian visits Sarah** — [Before and after](work/carob/paired/index.html) · [Test notes](docs/carob.md)
+
+The emulator trial reaches 500 Steam records across 174 scripts. The five additions cover Sarah’s question, two choices, her acceptance and Julian’s shared reply when his plans are unsettled. All 120 assisted pairs matched party state and return to play. The fallback now has Steam’s pause before the choice. Ellen’s surrounding lines remain Japanese. The eight-opening ledger is unchanged.
+
+**Pepper · Julian visits Ellen** — [Before and after](work/pepper/paired/index.html) · [Test notes](docs/pepper.md)
+
+The emulator trial now covers 511 Steam entries across 177 scripts. Eleven entries cover both replies to Ellen and both invitation outcomes in 478, 479 and 47A. All 72 pairs passed with the same inputs, along with 18 Sarah visits on the relocated marker table. Use 69:9800 for subsequent bank 53 marks. These assisted comparisons stay outside the eight-opening ledger.
+
+[Julian’s two visits from power-on](work/pepper-walk/paired/index.html) confirm both recruitments after declining the Princess Guard offer twice. The [controller checks](docs/pepper-walk.md) cover 274,682 frames per build and 23 English windows. Both conversations select 493. The second answer in 47A still has assisted coverage only.
+
+[The two recruitment orders](work/pepper-walk/orders/index.html) now confirm Julian’s versions of 490 and 492 from power-on. Thomas first leads to 471 and 490. Khalid first leads to 468 and 492. Both Pepper recordings include the first recruitment and the other man’s farewell.
+
+Next, translate 466 and 46F along with their acceptance and departure scripts, using the recorded orders as controls. The two refusals in B5A and its palace calls are visible in Julian’s route and still need translation. Follow up the other branches of 477 and 482. Establish whether Khalid’s 490 version or Thomas’s 492 version occurs in ordinary play. Keep the invitation after the 48E return and the 48F follow-up inactive pending evidence of another entry. Keep assisted visits outside the opening totals.
+
+**Rosemary · earlier private 8 MiB trial** — [Before and after](work/rosemary/campaign/index.html) · [Private ROM](work/rosemary-hardware/RS3-Rosemary-ExHiROM.sfc) · [Story tracker](work/story-map/rosemary/index.html) · [Verification](docs/rosemary.md) · [FXPak Pro checklist](docs/hardware-rosemary.md)
+
+Rosemary adds [45 army commands](work/rosemary/army-joined/orders/index.html), [formation selection](work/rosemary/army-joined/formation/index.html), [two branches at Loanne](work/rosemary/gates/index.html) and [Monika’s two attack titles](work/rosemary/battle/index.html). Six orders and Column occur in the controller replay. The other 39 order names use assisted display checks. There are 457 Steam entries across 150 scripts. Of 154 visited scripts, 87 contain English. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Parsley · earlier private 8 MiB trial** — [Eleven-batch progress](work/parsley/progress.html) · [Before and after](work/parsley/rescue/index.html) · [Private ROM](work/parsley-hardware/RS3-Parsley-ExHiROM.sfc) · [Story tracker](work/story-map/parsley/index.html) · [Verification](docs/parsley.md) · [FXPak Pro checklist](docs/hardware-parsley.md)
+
+Parsley adds [Katarina’s rescue and the key response](work/parsley/prison/index.html), two [Rapid Volley titles and Sarah’s victory notice](work/parsley/battle/index.html). The tracker covers 453 Steam text entries in 148 scripts, including 85 of the 154 scripts encountered on recorded routes. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Oregano · earlier private 8 MiB trial** — [Before and after](work/oregano/arrest/index.html) · [Private ROM](work/oregano-hardware/RS3-Oregano-ExHiROM.sfc) · [Story tracker](work/story-map/oregano/index.html) · [Verification](docs/oregano.md) · [FXPak Pro](docs/hardware-oregano.md)
+
+Oregano adds [Katarina’s confrontation and arrest](work/oregano/palace/index.html) through the cell. The tracker now counts 443 Steam text entries across 146 scripts. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Marjoram · earlier private 8 MiB trial** — [Nine-batch progress](work/marjoram/progress.html) · [Comparisons](work/marjoram/second/index.html) · [Private ROM](work/marjoram-hardware/RS3-Marjoram-ExHiROM.sfc) · [Tracker](work/story-map/marjoram/index.html) · [Verification](docs/marjoram.md) · [Console checklist](docs/hardware-marjoram.md)
+
+Marjoram translates [Katarina’s door conversation](work/marjoram/second/door/index.html) and [Ellen’s Knee Split notice](work/marjoram-knee/joined/index.html). The tracker covers 432 Steam entries in 146 scripts. The [standard 4 MiB ROM and IPS](docs/preview-juniper-events.md) remain Juniper Events.
+
+**Fennel · earlier private 8 MiB trial** — [Eight-batch progress](work/fennel/progress.html) · [Before and after](work/fennel/fixed/index.html) · [Private ROM](work/fennel-hardware/RS3-Fennel-ExHiROM.sfc) · [Story tracker](work/story-map/fennel/index.html) · [Verification](docs/fennel.md) · [Console checklist](docs/hardware-fennel.md)
+
+Fennel completes [the bedroom plot](work/fennel/fixed/bedroom/index.html) on Katarina’s and Monika’s routes. It adds [ten throne room command labels](work/fennel/fixed/rows/index.html) and [three victory notices](work/fennel/fixed/mastery/index.html). The tracker covers 428 distinct Steam entries in 145 scripts. The maid’s automatic question needs a reading check. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Dill · earlier private 8 MiB trial** — [Before and after](work/dill/aligned/index.html) · [Private ROM](work/dill-hardware/RS3-Dill-ExHiROM.sfc) · [Story tracker](work/story-map/dill/index.html) · [Verification](docs/dill.md) · [Console checklist](docs/hardware-dill.md)
+
+Dill completes the shared [storm](work/dill/aligned/storm/index.html) and [Mikhail’s first two scenes](work/dill/aligned/mikhail/index.html). It adds English [spell shop prompts](work/dill/aligned/vendor/index.html) and [three battle announcements](work/dill/aligned/combat/index.html). The [window and reading time](work/dill-storm/layout.html) are provisional. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Sage · earlier private 8 MiB trial** — [Six-batch progress](work/sage/progress.html) · [Before and after](work/sage/aligned/index.html) · [Private ROM](work/sage-hardware/RS3-Sage-ExHiROM.sfc) · [Story tracker](work/story-map/sage/index.html) · [Verification](docs/sage.md) · [Console checklist](docs/hardware-sage.md)
+
+Sage completes the Castle Leonid bedroom conversation, translates Julian’s Brusque Slice and Headsplitter panels and adds English Warehouse commands, headings and stat labels. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Still under review** — Keep [Feint](work/basil-actions/feint.html), the [gate](work/snow-leonid/gate.html), [Bite](work/saffron-actions/spacing/index.html), [solo inn quote](work/snow-inn/index.html), [Evil Ogre](work/nutmeg-ogre/index.html), [Scratch](work/sequoia-actions/placement.html) and [Ludwig](work/pidona-district/ludwig.html) under review. Track the [journal](work/dogwood-journal/index.html), [Equipment signs](work/thyme-menu/paired/signs.html) and [companion removal](work/loanne-gate/party/index.html) separately.
+
+**Thyme · earlier private 8 MiB trial** — [Before and after](work/thyme/aligned/index.html) · [Private ROM](work/thyme-hardware/RS3-Thyme-ExHiROM.sfc) · [Story tracker](work/story-map/thyme/index.html) · [Verification](docs/thyme.md) · [Console checklist](docs/hardware-thyme.md)
+
+Thyme adds the nine-page kitchen exchange on both routes, two guest room greetings, five battle positions and compact signed Equipment changes. The next bedroom scene still includes Japanese. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Basil · earlier private 8 MiB trial** — [Before and after](work/basil/synced/index.html) · [Private ROM](work/basil-hardware/RS3-Basil-ExHiROM.sfc) · [Story tracker](work/story-map/basil/index.html) · [Verification](docs/basil.md) · [Console checklist](docs/hardware-basil.md)
+
+Basil adds Grandfather’s assignment in Sinon, two alternate replies from Leonid, Knee Split, Shadow Weave and Feint in four more positions, and compact row numbers in Events. The objective wording remains Japanese. [Juniper Events](docs/preview-juniper-events.md) is the standard 4 MiB ROM and IPS.
+
+**Saffron A · earlier private 8 MiB trial** — [Progress and screenshots](work/saffron/timed/A/index.html) · [Private ROM](work/saffron-hardware/RS3-Saffron-A-ExHiROM.sfc) · [Story tracker](work/story-map/saffron-a/index.html) · [Verification](docs/saffron.md) · [Console checklist](docs/hardware-saffron.md)
+
+Saffron adds the Castle Leonid welcome and return, Thomas’s arrival in Pidona, Spiderweb, Bite and compact Equipment totals. The original gate indent and Bite placement remain provisional. Hardware testing is open. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Anise · earlier private 8 MiB trial** — [Comparisons](work/anise/field/index.html) · [Private ROM](work/anise-hardware/RS3-Anise-ExHiROM.sfc) · [Story tracker](work/story-map/anise/index.html) · [Verification](docs/anise.md) · [Console checklist](docs/hardware-anise.md)
+
+Anise adds Leonid’s cave hint, the Pidona family greeting, 25 companion name records and seven battle labels. Thomas reaches the end of the inn quest from power-on. Physical testing remains open. [Juniper Events](docs/preview-juniper-events.md) is the standard 4 MiB ROM and IPS.
+
+**Clove · earlier private 8 MiB trial** — [Progress and comparisons](work/clove/snow/index.html) · [Private ROM](work/clove-hardware/RS3-Clove-ExHiROM.sfc) · [Story tracker](work/story-map/clove/index.html) · [Verification](docs/clove.md) · [Console checklist](docs/hardware-clove.md)
+
+Clove completes the locked-door exchange, adds compact shop stats and English forge messages, and corrects battle timing on [Thomas’s route](docs/thomas-pidona.md). The controller replay reaches Pidona from power-on and completes the inn quest. Physical testing remains open. [Juniper Events](docs/preview-juniper-events.md) is the standard 4 MiB ROM and IPS.
+
+**Nutmeg · earlier private 8 MiB trial** — [Five-build progress report](work/nutmeg/progress.html) · [Before and after](work/nutmeg/trial/index.html) · [Private ROM](work/nutmeg-hardware/RS3-Nutmeg-ExHiROM.sfc) · [Story tracker](work/story-map/nutmeg/index.html) · [Tests](docs/nutmeg.md) · [Hardware checklist](docs/hardware-nutmeg.md)
+
+Nutmeg adds the Pidona leads, jewel and special [inn dialogue](work/pidona-inn/rooms/paired/index.html), Settings, Headbutt and Impale. The tracker covers 359 Steam records in 130 scripts. The assisted quest route ends upstairs. Physical testing is open. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
+
+**Cinnamon · earlier private 8 MiB trial** — [Progress and screenshots](work/cinnamon/fixed/preview.html) · [Verification](docs/cinnamon.md). Nutmeg includes the two palace guards, House Claudius directions, Caldawing, all 21 ordinary Formation records and the heading repair.
+
+**Sequoia · earlier private 8 MiB trial** — [Progress](work/sequoia/progress.html) · [Combined gallery](work/sequoia/combined/index.html) · [Verification](docs/sequoia.md). The Formation heading may stay Japanese after Equipment and Skills. Use Cinnamon for hardware testing.
+
+**Redwood · earlier private 8 MiB trial** — [Before and after](work/redwood/trial/index.html) · [Test ROM](work/redwood-hardware/RS3-Redwood-ExHiROM.sfc) · [Saved aliases](work/myules-saves/index.html) · [Ferry](work/redwood/trial/ferry/index.html) · [Evil Ogre](work/redwood/trial/kick-boss/index.html) · [42 spells](work/redwood/trial/spells/index.html) · [Story tracker](work/story-map/redwood/index.html) · [Verification](docs/redwood.md) · [Hardware checklist](docs/hardware-redwood.md)
+
+Equipment can overwrite Skills labels. The [tested repair](work/redwood/skills/index.html) is in Sequoia. Physical testing remains open. The standard 4 MiB [Juniper Events ROM and IPS](docs/preview-juniper-events.md) are unchanged.
+
+**Hemlock · earlier private 8 MiB trial** — [Combined gallery](work/hemlock/balanced/index.html) · [Test ROM](work/hemlock-hardware/RS3-Hemlock-ExHiROM.sfc) · [Battle labels](work/hemlock/balanced/actions/index.html) · [All 42 spells](work/hemlock/balanced/spells/index.html) · [Story tracker](work/story-map/hemlock/index.html) · [Verification](docs/hemlock.md) · [Hardware checklist](docs/hardware-hemlock.md). Physical testing is pending. Use a separate save. The [standard 4 MiB ROM and IPS](docs/preview-juniper-events.md) are Juniper Events.
+
+
+**Dogwood · earlier private 8 MiB trial** — [Combined gallery](work/dogwood/gate/index.html) · [Test ROM](work/dogwood-hardware/RS3-Dogwood-ExHiROM.sfc) · [All 42 spells](work/dogwood/gate/spells/index.html) · [Story tracker](work/story-map/dogwood-gate/index.html) · [Verification](docs/dogwood.md). Physical testing is pending. Use a separate save.
+
+**Chestnut · earlier private 8 MiB trial** — [Combined gallery](work/chestnut/restored/index.html) · [Test ROM](work/chestnut-hardware/RS3-Chestnut-ExHiROM.sfc) · [Katarina’s promise](work/chestnut/joined/palace/restored/index.html) · [Story tracker](work/story-map/chestnut-restored/index.html) · [Verification](docs/chestnut.md). Physical testing is pending. The standard [4 MiB ROM and IPS](docs/preview-juniper-events.md) also have the journal repair.
+
+**Beech · earlier 8 MiB trial with a known journal issue** — [Before and after](work/beech/center/index.html) · [Test ROM](work/beech-hardware/RS3-Beech-ExHiROM.sfc) · [All 14 adjustments](work/magnolia_slots/center/index.html) · [Story tracker](work/story-map/beech/index.html) · [Verification](docs/beech.md)
+
+**Catalpa · private 8 MiB trial** — [Palace and wallet](work/catalpa/funds/index.html) · [Test ROM](work/catalpa-hardware/RS3-Catalpa-ExHiROM.sfc) · [Story tracker](work/story-map/catalpa/index.html) · [Verification](docs/catalpa.md)
+
+**Magnolia · private 8 MiB trial** — [Try the names](work/magnolia/bit16/index.html) · [Test ROM](work/magnolia-hardware/RS3-Magnolia-ExHiROM.sfc) · [All 42 spell announcements](work/magnolia/bit16/live/index.html) · [Story tracker](work/story-map/magnolia/index.html) · [Verification](docs/magnolia.md)
+
+**Sycamore · private 8 MiB trial** — [Gallery](work/sycamore/guard/index.html) · [Test ROM](work/sycamore-hardware/RS3-Sycamore-ExHiROM.sfc) · [Story coverage](work/story-map/sycamore/index.html) · [Checks and limits](docs/sycamore.md) · [Next exchange](work/throne-julian/evidence/index.html)
+
+**Hawthorn · private 8 MiB trial** — [Gallery](work/hawthorn/actor/index.html) · [Test ROM](work/hawthorn-hardware/RS3-Hawthorn-ExHiROM.sfc) · [Story coverage](work/story-map/hawthorn/index.html) · [Checks and limits](docs/hawthorn.md) · [The remaining spells](work/laurel-wide/index.html) · [The next scene](work/throne-return/evidence/index.html)
+
 **Laurel · private 8 MiB trial** — [Gallery](work/laurel/clean/index.html) · [Test ROM](work/laurel-hardware/RS3-Laurel-ExHiROM.sfc) · [Checks](docs/laurel.md) · [Camp lettering](work/holly-monika/seven/index.html) · [Rowan progress report](work/progress-rowan-laurel.html)
 
 **Larch · private 8 MiB trial** — [Before and after](work/larch/full/index.html) · [Test ROM](work/larch-hardware/RS3-Larch-ExHiROM.sfc) · [Checks and limits](docs/larch.md) · [All forest pauses](work/yew-rumors/paired/index.html) · [Equipment and Inventory](work/larch-menus/index.html) · [Spell inventory](work/yew-spells/index.html)
@@ -18,7 +147,7 @@
 
 [Progress from Linden to Rowan](work/progress-linden-rowan.html) · [Full Steam council](work/camp-juniper/index.html) · [Supplies and Thomas](work/camp-supplies/index.html) · [Julian](work/camp-julian/index.html) · [Three other branches](work/camp-literal/index.html) · [Automatic paging](work/help-paging/index.html) · [Forest timing and receipt](work/juniper-drop/index.html)
 
-**Use [Juniper](docs/preview-juniper.md) for private playtesting.** [ROM](build/latest-build/RS3-English-Juniper.sfc) · [IPS](build/latest-build/RS3-JP-v1.1-to-English-Juniper.ips) · [Screenshot comparisons](work/juniper2/index.html) · [Keyboard fixes](docs/creation-delete.md) · [Hardware checklist](docs/hardware-rowan.md). Older builds are research controls only. The [recovery notes](docs/rowan-recovery.md) document the original game data they overwrote.
+**Use [Juniper Events](docs/preview-juniper-events.md) for private 4 MiB playtesting.** [ROM](build/latest-build/RS3-English-Juniper-Events.sfc) · [IPS](build/latest-build/RS3-JP-v1.1-to-English-Juniper-Events.ips) · [Journal correction](work/sycamore-events/juniper-full/index.html) · [Screenshot comparisons](work/juniper2/index.html) · [Keyboard fixes](docs/creation-delete.md) · [Hardware checklist](docs/hardware-rowan.md). Older builds are research controls only. The [recovery notes](docs/rowan-recovery.md) document the original game data they overwrote.
 
 [Compare the Steam dialogue](work/steam-fidelity/index.html) · [Check the pilot](work/pilot-fidelity/index.html) · [Wind Dart](docs/wind-dart.md) · [Juniper MP trial](work/digits-juniper/one/index.html) · [Event 858 relocation](work/juniper-bank/index.html)
 
@@ -64,7 +193,7 @@ Cover all eight protagonists, optional quests, dialogue branches, endings, menus
 
 **Wording policy** — Preserve Steam’s words and punctuation. Reflow the text, allow more reading time and add pages when necessary. Preserve live substitutions and the SFC’s event logic. Flag apparent errors and awkward sentences for [later review](docs/editorial.md). This supersedes earlier choices to condense lines for space. Record conflicts with approved wording or dynamic names before changing those lines.
 
-**Status** — Milestone 2 is in progress. The verified private Juniper preview contains 130 translated passages beyond the pilot in 56 relocated events. Skills and Spells cover 176 skills, 42 spells and 145 native help entries. Four tavern passages now use the full Steam wording. The revised scene uses 1,335 of its 1,341 reserved bytes. The [expanded layout](docs/rowan-expansion.md) remains experimental. See the [development history](DEVELOPMENT.md).
+**Status** — The Japanese event rebuild is byte-exact. Runtime checks from milestone 2 continue alongside script matching, the English pilot and route testing. The [Chervil tracker](work/story-map/chervil/index.html) counts 470 distinct Steam entries across 160 scripts. Controller recordings reach 154 scripts, 91 of them containing English. Assisted speaker substitutions are excluded. Counts now exclude interpreter pointers equal to the end address of the current script. Earlier coverage reports can overstate visits at shared boundaries. These counts include short conditional fragments and exclude pause-only records. The verified private Juniper Events preview contains 130 translated passages beyond the pilot in 56 relocated events. Skills and Spells cover 176 skills, 42 spells and 145 native help entries. Four tavern passages now use the full Steam wording. The revised scene uses 1,335 of its 1,341 reserved bytes. The [expanded layout](docs/rowan-expansion.md) remains experimental. See the [development history](DEVELOPMENT.md).
 
 ## Testing throughout the project
 
@@ -82,7 +211,9 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 **Recommendation from the pilot** — Retain the remaster as the primary English source. The [feasibility report](docs/feasibility.md) lists the measured matches, adaptations, missing fields and remaining work. The name and choice checks still use separate scenes. Of 1,098 script passages modeled with single-byte English characters and known controls, 1,059 exceed their original spans. Check storage and layout independently.
 
-**Next step** — Combine [Laurel](docs/laurel.md) with [the throne room](docs/laurel-palace.md), [compact selectors and costs](docs/larch-levels.md) and [more spell commands](docs/larch-strips.md). Check 40-pixel margins around Sparkling Mist and Flashfire with three pixels before the exclamation mark. Compare the whole campaign through victory. Track translation and recorded play separately. Keep the [second army report](docs/army-sitrep.md) separate until early presses preserve troop positions. Later enemy movement can vary when gameplay and randomization code are unchanged. Investigate lost input, different combat results and any consistent shift in encounter frequency. Keep the approved one-pixel lettering and five-pixel camp word gaps. The [inventory heading](work/elm-banner/choices.html) remains open. Keep 4 MiB as the standard during expanded testing.
+**Storm checkpoint** — [Dill](docs/dill.md) inserted the storm lines in 840 and preserved both automatic waits. [Fennel](docs/fennel.md) checks the transition into 842 on both routes. The wider storm window and reading time remain provisional.
+
+**Additional route checks** — Follow Katarina from power-on through the [Masquerade scenes](work/chestnut/exile/index.html), Monika’s objection and the city. Check the joined [confirmation profile](work/chestnut/profile/index.html) and [Defend and Flee](work/chestnut/shortcuts/index.html) against the wider suite. Continue the three action panels seen after Defend. For [spell announcements](work/magnolia_slots/center/index.html), center only when the absolute margin difference is at least ten pixels. Keep smaller differences, including Sunshine at 36/31. Retain the one-pixel Monika lettering, five-pixel word gaps, centered spell names and three pixels before the exclamation mark. Investigate lost input, changed combat outcomes and persistent shifts in encounter frequency. Keep [the second army report](docs/army-sitrep.md) separate until it preserves troop positions. The [inventory heading](work/elm-banner/choices.html) remains open. Keep 4 MiB as standard pending expanded hardware testing.
 
 **Hardware** — Aligned Rowan passed the reported Julian playthrough and a cold save reload on FXPak Pro. The two [keyboard regressions](docs/creation-delete.md) also occurred at 4 MiB. The [corrected 8 MiB comparison](work/creation-delete/index.html) passed emulator checks. Further hardware coverage is recorded separately in the [log](docs/hardware-rowan.md).
 
@@ -234,6 +365,7 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 - [ ] Extend formation coverage and check natural item drops and a full wallet.
 - [x] Check [LP](work/hazel2/lp/index.html) and [WP](work/rowan4/tech/index.html) at 10-pixel pitch, 5-pixel gaps for 9/9 and [WP and MP beside crowns](work/rowan4/crowns/index.html).
 - [x] Restore [native battle data](docs/rowan-recovery.md) and verify all sprite streams, table endings and mass battle graphics. Reproduce [Wind Dart](docs/wind-dart.md) with the native school and an artificial loadout.
+- [x] Check [both early army battles](docs/rosemary.md) through the original victories with the formation prompt and 45 order labels. Six orders occur normally and 39 use temporary menu IDs.
 - [ ] Play the affected mass battle scenarios on their natural routes.
 - [x] Test [expanded code and graphics](docs/aspen-expansion.md) and the full ED event pool, including the 852 extension, in a separate 8 MiB image.
 - [x] Exercise [all three primary pools on the combined translation](docs/linden-expansion.md), including the shifted call and return in event 853.
@@ -249,6 +381,29 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 ### 5. Complete and test the translation
 
+- [x] Verify [Parsley](docs/parsley.md) through the rescue and gate. Check the two assisted key cases, equipment return, ordinary and edited names, both new Rapid Volley positions, Sarah’s victory notice and Monika’s existing title.
+- [ ] Reach the 413 key response through ordinary play. Keep the assisted evidence separate.
+
+- [x] Verify [Oregano](docs/oregano.md) through the confrontation, including both choices, equipment transfer, storage saturation, protected equipment and the Myules continuation.
+- [x] Verify [the door conversation and Knee Split](docs/marjoram.md) together. Check six manual pauses, slow reading, the four torches after Continue, both Ellen openings and all three earlier victory notices.
+- [x] Verify [the bedroom plot](docs/fennel.md) from both routes and test the throne battle commands and three victory notices.
+- [x] Translate [the storm and Mikhail’s first two scenes](docs/dill.md) and check the new spell shop prompts and battle announcements.
+
+- [x] Verify [Basil](docs/basil.md) from Thomas’s opening through the Pidona inn. Check all 14 pages of Grandfather’s assignment, both assisted replies from Leonid, four additional battle positions and the Events numbers.
+- [x] Verify the [Thyme kitchen](docs/thyme.md) for Sarah and Thomas with short and wide names, the transition into 84C, both guest room greetings, five battle positions and signed Equipment numbers.
+- [x] Finish the [bedroom exchange](docs/sage.md) in 4DD and check the party branches on the way back to Leonid. Verify both of Julian’s new panels and six Warehouse cases.
+- [ ] Review the storm window and automatic reading times. Check the remaining conspiracy and camp branches in 840, 842, 844 and 845. Check the shared and divergent parts of three openings.
+- [x] Compare [Anise](docs/anise.md) with Clove through all 13 victories and the Pidona inn. Verify the new dialogue, battle positions, 35 companion menu slots and all 3,072 event pointers.
+- [x] Verify [Clove](docs/clove.md) through the Pidona jewel and locked door from power-on as Thomas. Check the 17 name cases, shop statistics, forge prompts, 42 spell announcements and 360 paired forest exits.
+- [x] Verify [Castle Leonid and Pidona](docs/saffron.md) from power-on through all 13 victories and the inn quest in both entrance layouts. Check the companion reader with default, edited and legacy names.
+- [x] Test compact [Equipment totals, previews and counts](docs/saffron-menu.md) with Formation and shop returns. Check [Spiderweb and Bite](docs/saffron-actions.md) on the combined build.
+- [ ] Finalize the Castle Leonid entrance and Bite placements. Recheck the chosen combination on hardware.
+
+- [x] Follow the [third encounter](docs/myules-third.md) through recruitment. Save and reload [all eight alias IDs](docs/myules-saves.md). Check both [Myules ferry destinations](docs/myules-ferry.md) and the [two palace Kicks](docs/redwood-boss.md).
+- [ ] Integrate and stress test the [Skills repair](docs/redwood-skills.md). Continue through Pidona and check other shared uses of the insufficient funds message.
+
+- [x] Check the [Myules bartender and both street exchanges](docs/myules.md) together. Verify the repeated greeting, all eight replies per exchange and the transition to the next caller.
+
 - [ ] Maintain a coverage matrix for the eight openings, shared and protagonist-specific events, party-dependent dialogue, optional quests, alternate outcomes and endings. Track which cases were seen in play.
 - [ ] Cover menus, status, inventory, equipment, techniques, spells, formations, shops, combat, trading and business, army battles, system prompts, title graphics and credits.
 - [x] Apply [ten-pixel age digits](docs/digits-spruce.md) to both character-selection rosters and compare the live results with Birch.
@@ -260,6 +415,12 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 - [x] Check [15 English forest windows](docs/yew-rumors.md), all nine [palace speeches](docs/yew-loanne.md), both army battles and five later fights on [Larch](docs/larch.md).
 - [x] Check [Equipment and Inventory attributes, defenses and levels](docs/larch-menus.md) and all 99 stack quantities on Larch.
 - [x] Trace [42 battle spells](docs/yew-spells.md) and verify [six additional commands](docs/yew-magic.md) in Larch, including all-MP and disabled cases.
+- [x] Test [36 battle spell commands in Thomas’s first position](docs/hawthorn.md), including both 40-pixel margins and three pixels before the exclamation mark on the approved pair.
+- [x] Check [Sycamore](docs/sycamore.md) with flush-left party names, two-digit minutes, the revised menu selector, all six custom-name routes and all eight Inventory exits.
+- [x] Verify [Beech](docs/beech.md) with 14 adjusted announcements, five extra spell positions, compact ages and portrait numbers, the shared palace farewell and 120 paired menu exits.
+- [x] Verify [Catalpa](docs/catalpa.md) through the palace time card with 42 edited names and the compact Party balance.
+- [x] Verify [Magnolia](docs/magnolia.md) with 42 first-position spell labels and 17 edited names through the next advance. The approved automatic timers use 180, 164, 112 and 76 frames.
+- [ ] Extend spell coverage to other actors and positions. Check the natural Sunshine route, Sarah’s Squall, second-row commands and Water of Life. Retain all item width tests.
 - [ ] Apply the approved 10-pixel digit spacing to high-resolution character creation, party and status panels, equipment, inventory, Skills, Spells, shops, events and save/load screens. Trace shared routines and screen-specific layouts before changing them.
 - [ ] Compare before-and-after captures against the [number review](work/birch-numbers.html). Check column alignment, current/maximum values, signed changes, percentages, prices and play time. Test the widest valid values and redraws from long to short values for clipping or leftover digits.
 - [ ] Review business numbers once English labels and messages are in place. Check large amounts and bid columns in context before choosing their spacing.
@@ -269,7 +430,7 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 ## Delivery
 
-Recheck the [Juniper](tools/juniper_preview.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_preview --recheck work/juniper2 --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Keep the 8 MiB trial separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
+Recheck the [Juniper Events](tools/juniper_journal.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_journal --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Use `python3 -B -m tools.chervil_preview --stage` for the current private 8 MiB trial. Keep it separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
 
 ## Technical references
 

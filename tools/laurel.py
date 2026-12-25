@@ -41,8 +41,7 @@ def capture(root,image):
         second.result()
 
 
-def story(root,image,*,candidate=SHA):
-    from . import forest_outcome as fo
+def story(root,image,*,candidate=SHA,compare_items=None):
     check(r.sha(image)==candidate and (root/"test.sfc").read_bytes()==image,"Wrong Laurel image")
     report=spelling.verify(root,candidate=candidate,army_dir="trial")
     report["campaign"]=holly.enemy.verify_pair(root,candidate=candidate)
@@ -51,6 +50,12 @@ def story(root,image,*,candidate=SHA):
     heroes=(*holly.enemy.HEROES,"thomas/trial")
     report["forest"]={h.split("/")[0]:spelling.compare(spelling.CART.parent/h,root/h,
                       h not in ("julian","monika"),candidate)for h in heroes}
+    report['encounters']=(compare_items or encounters)(root,candidate)
+    return report
+
+
+def encounters(root,candidate):
+    from . import forest_outcome as fo
     count=screens=0
     fo.schedule()
     for i in range(8):
@@ -61,8 +66,7 @@ def story(root,image,*,candidate=SHA):
         for key in fo.forest.frames(i,True,None).values():
             check((a/(key+".png")).read_bytes()==(b/(key+".png")).read_bytes(),"Changed item "+key)
             screens+=1
-    report["encounters"]=dict(frames=count,panels=screens)
-    return report
+    return dict(frames=count,panels=screens)
 
 
 def verify(root):

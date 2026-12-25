@@ -97,12 +97,12 @@ def routes(root,expanded,image):
     join.elm.creation_empty.replay(root/"empty",image)
 
 
-def verify_battles(root,image,*,candidate=SHA):
+def verify_battles(root,image,*,candidate=SHA,repeats=None):
     check(r.sha(image)==candidate and (root/"test.sfc").read_bytes()==image,"Unexpected Cypress image")
     attacks.verify()
     results={}
     for case,item,_,reference in battles():
-        folder=root/case
+        folder=(repeats or {}).get(case,root/case)
         if case in join.potions.CASES:
             frames=[240,420]
             frames.extend([780] if item==4 else ["action580",1140 if item==1 else 1230,"action1530"])

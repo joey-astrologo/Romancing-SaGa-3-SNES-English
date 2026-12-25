@@ -149,7 +149,7 @@ def forest(root,image):
     return dict(campaign=fast,slow=slow,routes=names,widths=widths["gaps"],frames=frames,panels=shots)
 
 
-def magic_panels(root,*,candidate=SHA):
+def magic_panels(root,*,candidate=SHA,water=None):
     d=root/"magic"
     check(r.sha((d/"test.sfc").read_bytes())==candidate,"Wrong Thomas image")
     rows=[]
@@ -161,11 +161,21 @@ def magic_panels(root,*,candidate=SHA):
     for sub in ("",*[f"{k:02x}"for k in magic.a.PINS],
                 *(f"{scene}/{k:02x}"for k in magic.parent.ROWS for scene in magic.parent.SCENES)):
         left,right=magic.ROOT/"trial"/sub,d/sub
-        check((left/"sha256.txt").read_text().strip()==magic.SHA and
+        expected=magic.SHA
+        if sub=="c0" and water:
+            left,expected=water
+        check((left/"sha256.txt").read_text().strip()==expected and
               (right/"sha256.txt").read_text().strip()==candidate,"Wrong spell data")
         files=[f for f in left.iterdir()if f.suffix in (".bin",".tsv") or f.name in ("speech.png","11199-label.png")]
         check(len(files)>=3 and all(f.read_bytes()==(right/f.name).read_bytes()for f in files),"Changed "+sub)
-        if sub in ("","c0"):
+        if sub=="c0" and water:
+            pics=[magic.a.art.picture(folder/"command.png") for folder in (left,right)]
+            check(all(r.sha(pic.tobytes())=="22b2ca8ca0cfbea3f3a1fcc806e064890a9cfaa24ba02bca051475f04928d4b3"
+                      for pic in pics),"Changed Water of Life background phase")
+            magic.a.command(magic.a.art.picture(magic.ROOT/"trial/c0/command.png"),pics[1],"Water of Life",5)
+            for f in (magic.ROOT/"trial/c0").glob("*.bin"):
+                check(f.read_bytes()==(right/f.name).read_bytes(),"Changed prior Water of Life staging")
+        elif sub in ("","c0"):
             magic.a.prior(left,right,"Water of Life" if sub else "Squall",yew=True)
         elif "/" in sub:
             scene,slot=sub.split("/")
@@ -177,6 +187,7 @@ def magic_panels(root,*,candidate=SHA):
 
 
 def reunion(root,*,candidate=SHA):
+    from . import anise, saffron_trial, basil, thyme, sage, dill, fennel, marjoram, oregano, parsley, rosemary, tarragon, coriander, chervil, sorrel
     palace=larch.palace
     folder=root/"reunion"
     left,right=folder/"control",folder/"trial"
@@ -187,6 +198,43 @@ def reunion(root,*,candidate=SHA):
                   "Different campaign before Loanne")
     for f in left.iterdir():
         if f.name!="trace.tsv" and f.suffix in (".bin",".png",".tsv",".json"):
+            if candidate in (marjoram.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA) and f.name=='field.tsv':
+                from . import fennel_checks
+                fennel_checks.reunion(fennel.FINAL)
+                check((right/f.name).read_bytes()==(fennel.FINAL/'routes/reunion/trial'/f.name).read_bytes(),
+                      'Changed Marjoram reunion')
+                continue
+            if candidate==fennel.SHA and f.name=='field.tsv':
+                from . import fennel_checks
+                fennel_checks.reunion(root.parent)
+                continue
+            if candidate==dill.SHA and f.name=='field.tsv':
+                dill.battle.reunion(root.parent)
+                continue
+            if candidate==sage.SHA and f.name=='field.tsv':
+                control=thyme.ALIGNED/'routes/reunion/trial'
+                check((control/'sha256.txt').read_text().strip()==thyme.TUNED and
+                      (control/f.name).read_bytes()==(right/f.name).read_bytes(),'Changed Khalid reunion')
+                continue
+            if candidate in (basil.SHA,thyme.SHA,thyme.TUNED) and f.name=='field.tsv':
+                from . import saffron_checks
+                parent=saffron_trial.TIMED/'A'
+                earlier=parent/'routes/reunion/trial'
+                saffron_checks.reunion(parent,left,earlier)
+                if candidate in (thyme.SHA,thyme.TUNED):
+                    from . import thyme_checks
+                    thyme_checks.reunion(root.parent,earlier,right)
+                else:
+                    check((right/f.name).read_bytes()==(earlier/f.name).read_bytes(),
+                          'Basil changed the reunion')
+                continue
+            if candidate in saffron_trial.DIGESTS.values() and f.name=='field.tsv':
+                from . import saffron_checks
+                saffron_checks.reunion(root.parent,left,right)
+                continue
+            if candidate==anise.SHA and f.name=='field.tsv':
+                anise.reunion(root.parent,left,right)
+                continue
             check(f.read_bytes()==(right/f.name).read_bytes(),"Changed Loanne "+f.name)
     check([int(v[0])for v in rows if v[1]=="B45"]==[54553,58633,60013] and
           rows[60471-51629][1:4]==["860","050","224"] and

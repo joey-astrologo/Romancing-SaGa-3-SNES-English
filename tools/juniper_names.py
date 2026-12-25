@@ -147,6 +147,17 @@ def worker(hero,text,library,delay=61,paired=False):
     digest=r.sha(image)
     check(supported(digest),"Wrong Juniper image")
     schedule,at=keys(hero,text,creation_delete=english_keyboard(digest))
+    # Event 84B has two more manual pauses in Steam. Leave both
+    # preceding and following scenes on the original input schedule.
+    from . import dill_storm
+    from . import fennel_input
+    storm=hero=='monika' and dill_storm.inserted(image)
+    bedroom=fennel_input.presses(image,hero,at-600) if storm else {}
+    kitchen=None
+    if hero in ('sarah','thomas') and image[0x412977:0x41297a]==bytes.fromhex('008453'):
+        from . import thyme_kitchen as scene
+        offset=420 if hero=='sarah' else 0
+        kitchen=scene.tape()
     initial,stop,pause=walk_pauses(digest,hero,text)
     settle=shot_delay(digest,hero,text)==12
     end=31000 if hero=="julian" and digest==SHA else 37000
@@ -189,6 +200,13 @@ def worker(hero,text,library,delay=61,paired=False):
             return core.START if frame>=120 and frame%30<4 else None
         if frame<at:
             return next((key for tick,key in schedule.items() if tick<=frame<tick+4),None)
+        if storm and 2609<=frame-1-(at-600)<2673:
+            return dill_storm.button(frame-1,at-600)
+        if frame-1 in bedroom:
+            return bedroom[frame-1]
+        if kitchen and 6899<=frame-1+offset<7173:
+            value=kitchen[frame-1+offset]
+            return None if value==255 else value
         if walk and frame>=walk:
             delta=frame-walk-initial
             if delta<0:

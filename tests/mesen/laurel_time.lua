@@ -1,6 +1,8 @@
 -- Katarina's ordinary Save route. The limits case changes display sources only.
 return function(root,hook,entry,read,word,fail,tick)
     local frame=0
+    -- Mesen can deliver one last callback after stop was requested.
+    local finished=false
     local wide=root:find('/wide/',1,true)
     local keys={[7860]='select',[7980]='up',[8070]='a',[8190]='a',[8370]='a',
         [8490]='a',[8610]='down',[8730]='a',[8850]='a',[8970]='a',[9090]='down',
@@ -18,7 +20,7 @@ return function(root,hook,entry,read,word,fail,tick)
     end
     local beam=assert(io.open(root..'beam.tsv','w'))
     emu.addMemoryCallback(function(_,v)
-        if frame>=7800 then
+        if not finished and frame>=7800 then
             local s=emu.getState()
             beam:write(string.format('%d %d %d %d\n',frame,s['ppu.scanline'],s['memoryManager.hClock'],v))
         end
@@ -26,7 +28,7 @@ return function(root,hook,entry,read,word,fail,tick)
     for _,pc in ipairs({0xc57f10,0xc57f73,0xc57ff8,0xc5829f,0xc5ccf7,0xc5cdc3,0xc5ce33,0xc5ceec,
             0xc5cefa,0xc5d07a,0xc5ce82,0xc5cba8,0xc5f474,0xc5f4af,0xc5fae8,0xc582f0}) do
         hook(pc,function()
-            if frame<7800 then return end
+            if finished or frame<7800 then return end
             local s=emu.getState()
             if pc==0xc5cdc3 and wide then
                 local i=read(0x668)+1
@@ -52,6 +54,7 @@ return function(root,hook,entry,read,word,fail,tick)
         if key then emu.setInput({[key]=true},0) end
     end,emu.eventType.inputPolled)
     emu.addEventCallback(function()
+        if finished then return end
         frame=tick()
         if frame==7800 and wide then
             write(0xf30a,11) write(0xf30b,59) write(0xf30c,53)
@@ -67,6 +70,7 @@ return function(root,hook,entry,read,word,fail,tick)
             if frame%30==0 then save('.png',emu.takeScreenshot()) end
         end
         if frame==10200 then
+            finished=true
             beam:close() entry('done',frame) emu.stop(0)
         end
     end,emu.eventType.endFrame)

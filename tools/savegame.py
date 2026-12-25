@@ -42,7 +42,8 @@ def combined_loads(build="combined", previous="english"):
                 yield reader, writer, build, previous
 
 
-def verify_state(worker, core, language, route):
+def verify_state(worker, core, language, route, *, door=False):
+    check(not door or (route == "load" and language == "english"), "Wrong door profile")
     write = route == "save"
     check(route in ("save", "load") and language in LANGUAGES and core in CORES, "Unknown save case")
     check(worker["route"] == route and worker["frames"] == (9980 if write else 1755)
@@ -60,7 +61,7 @@ def verify_state(worker, core, language, route):
         prepared = state("401", "FA58D5" if english else "FB08F8", 0, 1, 2)
         expected = {"9415": prepared, "9850": prepared}
     else:
-        expected = {"680": state("000", "000000"), "1450": state("400", "FB08B4"),
+        expected = {"680": state("000", "000000"), "1450": state("400", "53C2E2" if door else "FB08B4"),
                     "1670": state("401", "FA5881" if english else "FB08DC", 1),
                     "1755": state("401", "FA58D0" if english else "FB08F3", 1, 0, 2)}
     check(worker["state"].keys() == expected.keys(), "Missing or extra save state samples")

@@ -55,6 +55,20 @@ return function(root,hook,entry,read,word,fail,tick)
     end
     for _,pc in ipairs({0xc2cc41,0xc2cc45,0xc2380f,0xc23813,0xc23817,0xc2384b,0xc2384f,0xc2cbff,0xc2cc1a,0xc2cc78,
       0xc2cc7c,0xfeaada,0xfeb585}) do hook(pc,observe) end
+    -- The upper target reader moved this entry to ED:6070. Compare the
+    -- same incoming registers and retain the actual address independently.
+    local mem=emu.memType.snesMemory
+    if emu.read(0xea4b50,mem)==0x22 and emu.read(0xea4b51,mem)==0x70
+      and emu.read(0xea4b52,mem)==0x60 and emu.read(0xea4b53,mem)==0xed then
+        local raw=assert(io.open(root.."target-entry.log","w"))
+        hook(0xed6070,function(pc)
+            if frame>=8098 then
+                raw:write(string.format("%d %06X %d\n",frame,pc,emu.getState().masterClock))
+                raw:flush()
+            end
+            observe(0xfeaada)
+        end)
+    end
     -- Cypress duplicates the action prefix only on the item-use branch.
     -- Log the equivalent original PC to allow byte-for-byte draw comparisons.
     if emu.read(0xc2cbc7,emu.memType.snesMemory)==0x5c then

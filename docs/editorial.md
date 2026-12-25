@@ -2,6 +2,50 @@
 
 Keep these decisions open until the editing pass. Check the remaster, the Japanese event and the complete SFC scene before changing a shared message. Review both the wording and the rendered result.
 
+## Rosemary · Army commands
+
+The [army menu comparison](../work/rosemary/orders/index.html) preserves Steam’s “Front Guard” for both 前列防御 and 前列死守. Review whether players need a distinction once both appear naturally. 投石部隊 has no matching Steam command. The trial uses “Trebuchet Unit” from battle entry 84, consistent with entries 74 and 75. 投石機 keeps “Trebuchet Squad” from command 34. Slot 39 uses Steam’s “Smoke 'Em” for 煙りぜめ, written 煙ぜめ in the remaster.
+
+## Dill · The storm and the spell shop
+
+Check the [wider opening box and reading time](../work/dill-storm/layout.html) with the owner. The current build gives “This weather surely bodes ill.” about 1.1 seconds by itself. The sentence stays visible with Monika’s second thought for about another 1.1 seconds. The [chancellor and marquis](../work/dill/aligned/storm/index.html) now use the Steam pauses, including all three in 58549. Read Mikhail’s [two-part introduction](../work/dill/aligned/mikhail/index.html) over the moving background during the final playthrough.
+
+The [spell shop](../work/dill/aligned/vendor/index.html) uses “X: Status Screen” for the native SFC controller hint. No equivalent Steam label was found. Confirm that the description matches the final name of the panel.
+
+## Sage · The bedroom
+
+Keep the full Steam exchange in [4DD](../work/sage/aligned/guest/index.html). Preserve the stammer, the address “Milady” in 45990 and Julian’s live name in 46020. Confirm the reassurance reads naturally as its own page during the final playthrough. The opening source comparison for 58549 found a Japanese full stop in Steam absent from the original. The English version contains three pauses where the SFC uses two. Review the timing when inserting that scene.
+
+## Thyme · Sarah, Thomas and the guest wing
+
+Keep Steam’s “Tom” in [Sarah’s route](../work/thyme/aligned/kitchen/index.html) and the live name for Thomas. Preserve the nine stops, including “Drilled?” and Thomas’s two-part reply. Use paired record 45855 for both [guest room variants](thyme-castle.md), including the final periods and the distinction between “Good night” and “Goodnight.” Five Japanese records in 4DD now match the source. English insertion is pending. Check Monika’s stammer, both uses of her name, Julian’s name and the separate guard reassurance in context.
+
+## Basil · Grandfather and the count
+
+Retain the [Steam wording of the assignment](../work/basil-sinon/index.html), including the request for an occasional letter and the names Clemens and Ludwig. Keep the final letter request on two pages. In 46063 the two Steam sentences share one SFC window and one original confirmation. The line break preserves the pause in the wording. The [Feint comparison](../work/basil-actions/feint.html) shows the existing and newly translated battle positions.
+
+## Saffron · Castle Leonid and Pidona
+
+Keep Steam’s “Velcome” in the [audience](../work/saffron/castle.html). Review the count’s speech pattern across later scenes before considering any spelling change. The [dock and house](../work/saffron-pidona/index.html) preserve Thomas’s live name. The group greeting still needs a natural party visit. Leave the [gate indent](../work/snow-leonid/gate.html) and [Bite margins](../work/saffron-actions/spacing/index.html) open for visual review.
+
+## Anise · companion names and Leonid’s cave hint
+
+Slot 9 uses “Young boy” from Steam Unity. Check capitalization against “Young Boy” in the archive during the final pass. Slot 32 uses Unity’s “Tyrese”. The archive has no name here. Leave slot 41 for a separate source match. [Menu evidence](anise-menu.md)
+
+Steam 46082 ends with a pause. The original SFC event ends automatically after the last page. Keep both interior waits and the automatic exit. Check reading time in the [complete scene](../work/anise/field/route/index.html) with the castle audience in place.
+
+## Clove · forge
+
+The [forge screens](../work/clove/snow/forge/index.html) use Steam system 807 for “required.” The empty shop reads ただいま準備中です. The local search of 5,475 strings, 5,997 messages and 18 assets found no match. “Preparing stock.” fits the two lines. Review that choice when testing shops in story order.
+
+## Pidona and Myules · Steam 64869, 18441, 41002 and 41080
+
+The [missed ship](pidona-port.md) corrects “Vangaurd” to “Vanguard” to match the place table. For the [shared fare refusal](pidona-funds.md), 18441 matches the Japanese message exactly but has a circus label. Confirm the port source in context. The [special inn at 86C](pidona-rooms.md) also calls 884 on a short balance. Check its shared refusal in context. Steam 40257 always uses “aurums” and “of you.” The [Thomas replay](../work/thomas-pidona/complete/snow/t132138.png) confirms a party of one can reach it. Clove retains “It’ll be 1 aurums for the 1 of you.” See the [singular options](../work/snow-inn/index.html). The [ordinary inn](inn-dialogue.md) uses 41080 for the wallet and purse variants. The two languages in 41002 order the number placeholders differently. The English labels follow the actual SFC values. The Myules quote of 24 for two and the Pidona quote of six for four confirmed the value order in display tests.
+
+## Myules · Steam 18171
+
+The [third encounter](../work/myules-third/paired/index.html) retains the Steam words and the SFC’s uninterrupted three-line reply. The remaster adds a pause mid-sentence. Review the reading rhythm in context before making a timing change.
+
 ## Radom after the goblin battle · Steam 61940
 
 The [Japanese exchange and Steam comparison](army-radom.md#review-the-meaning-of-61940) differ over responsibility. In Japanese, Radom says that his own decision deserves death. In English he attributes the betrayal to Godwin. The trial keeps Steam and the live Godwin reference. Review the surrounding scene before considering any change.

@@ -281,6 +281,13 @@ def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
     lib.retro_get_system_info(c.byref(info))
     lib.retro_init()
     image = rom.read_bytes()
+    bedroom={}
+    if route in ('prepare','save','equipment','wait') and route not in NATURAL:
+        if __package__:
+            from . import fennel_input
+        else:
+            import fennel_input
+        bedroom=fennel_input.presses(image)
     buffer = c.create_string_buffer(image)
     # Standard bsnes manages its own .srm and exposes no libretro SRAM
     # buffer. Give it a private ROM path too, in case it saves beside it.
@@ -318,6 +325,7 @@ def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
     for frame in range(1, frames+1):
         capture = None
         pressed = button(frame, "julian" if route in ("ride","arrival","exchange","kitchen","ship","ending") else route)
+        pressed=bedroom.get(frame-1,pressed)
         if tavern_hold is not None and tavern_hold<=frame<tavern_hold+60:
             pressed=None
         lib.retro_run()

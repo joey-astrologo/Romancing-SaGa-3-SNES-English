@@ -22,6 +22,101 @@ CARTS={"before":(items.ash_spells.ROOT,items.ash_spells.TRIAL),"after":(items.RO
 if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("larch","yew"):
     from . import larch_delays
     CARTS.update(larch_delays.CARTS)
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("laurel","hawthorn"):
+    from . import hawthorn
+    CARTS.update(hawthorn.ROUTES)
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("catalpa","beech"):
+    from . import beech
+    CARTS.update(beech.CARTS)
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("chestnut","dogwood","timed","gate"):
+    from . import dogwood
+    CARTS.update(dogwood.CARTS,timed=(dogwood.NEW,dogwood.TIMED),gate=(dogwood.FINAL,dogwood.GATE))
+if __name__=="__main__" and sys.argv[1:2]==["hemlock"]:
+    from . import hemlock
+    CARTS["hemlock"]=(hemlock.FINAL,hemlock.BALANCED)
+if __name__=="__main__" and sys.argv[1:2]==["redwood"]:
+    from . import redwood
+    CARTS["redwood"]=(redwood.ROOT,redwood.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["sequoia"]:
+    from . import sequoia
+    CARTS["sequoia"]=(sequoia.FINAL,sequoia.COMBINED)
+if __name__=="__main__" and sys.argv[1:2]==["cinnamon"]:
+    from . import cinnamon
+    CARTS["cinnamon"]=(cinnamon.FIXED,cinnamon.REPAIR)
+if __name__=="__main__" and sys.argv[1:2] in (["saffron-A"],["saffron-C"]):
+    from . import saffron_trial
+    layout=sys.argv[1][-1]
+    CARTS[sys.argv[1]]=(saffron_trial.TIMED/layout,saffron_trial.DIGESTS[layout])
+if __name__=="__main__" and sys.argv[1:2]==["cumin"]:
+    from . import cumin
+    CARTS["cumin"]=(cumin.FINAL,cumin.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["sorrel"]:
+    from . import sorrel
+    CARTS["sorrel"]=(sorrel.FINAL,sorrel.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["chervil"]:
+    from . import chervil
+    CARTS["chervil"]=(chervil.FINAL,chervil.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["coriander"]:
+    from . import coriander
+    CARTS["coriander"]=(coriander.FINAL,coriander.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["tarragon"]:
+    from . import tarragon
+    CARTS["tarragon"]=(tarragon.FINAL,tarragon.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["rosemary"]:
+    from . import rosemary
+    CARTS["rosemary"]=(rosemary.FINAL,rosemary.SHA)
+
+if __name__=="__main__" and sys.argv[1:2]==["parsley"]:
+    from . import parsley
+    CARTS["parsley"]=(parsley.FINAL,parsley.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["oregano"]:
+    from . import oregano
+    CARTS["oregano"]=(oregano.FINAL,oregano.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["marjoram"]:
+    from . import marjoram
+    CARTS["marjoram"]=(marjoram.FINAL,marjoram.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["fennel"]:
+    from . import fennel
+    CARTS["fennel"]=(fennel.FINAL,fennel.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["dill"]:
+    from . import dill
+    CARTS["dill"]=(dill.FINAL,dill.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["sage"]:
+    from . import sage
+    CARTS["sage"]=(sage.FIRST,sage.REJECTED)
+if __name__=="__main__" and sys.argv[1:2]==["sage-timed"]:
+    from . import sage
+    CARTS["sage-timed"]=(sage.TIMED,sage.PREVIOUS)
+if __name__=="__main__" and sys.argv[1:2]==["sage-aligned"]:
+    from . import sage
+    CARTS["sage-aligned"]=(sage.FINAL,sage.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["thyme-aligned"]:
+    from . import thyme
+    CARTS["thyme-aligned"]=(thyme.ALIGNED,thyme.TUNED)
+if __name__=="__main__" and sys.argv[1:2]==["thyme"]:
+    from . import thyme
+    CARTS["thyme"]=(thyme.FINAL,thyme.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["basil"]:
+    from . import basil
+    CARTS["basil"]=(basil.FINAL,basil.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["anise"]:
+    from . import anise
+    CARTS["anise"]=(anise.ROOT,anise.SHA)
+if __name__=="__main__" and sys.argv[1:2]==["clove-restored"]:
+    from . import clove
+    CARTS["clove-restored"]=(clove.MATCHED,clove.FIRST_FIX)
+
+if __name__=="__main__" and sys.argv[1:2]==["clove-snow"]:
+    from . import clove
+    CARTS["clove-snow"]=(clove.FINAL,clove.RESTORED)
+
+if __name__=="__main__" and sys.argv[1:2]==["clove"]:
+    from . import clove
+    CARTS["clove"]=(clove.ROOT,clove.SHA)
+
+if __name__=="__main__" and sys.argv[1:2]==["nutmeg"]:
+    from . import nutmeg
+    CARTS["nutmeg"]=(nutmeg.ROOT,nutmeg.SHA)
 COUNT=16
 FIRST=1080
 STOP=2570

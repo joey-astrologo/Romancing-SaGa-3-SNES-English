@@ -1,5 +1,437 @@
 # Romancing SaGa 3 translation development
 
+## 2026-12-25 — Julian’s two pub visits
+
+[Controller gallery](work/pepper-walk/paired/index.html) · [Route and tests](docs/pepper-walk.md)
+
+Four power-on runs compare Mint and Pepper with Julian’s default name. The first two refusals at the palace let Julian leave for the pub. Both visits use 493. The player recruits Sarah on one recording and Ellen on the other, with matching return frames and party data. All 23 English windows passed, including Sarah’s reversed placement. The 511 Steam entries in 177 scripts stay unchanged.
+
+Two more [power-on recordings](work/pepper-walk/orders/index.html) confirm Julian reaches both 490 and 492 through ordinary play. These runs supply controls for the next Loanne choices. The scripts for Thomas and Khalid as protagonists remain separate checks.
+
+## 2026-12-25 — Pepper pub choices
+
+[Gallery](work/pepper/paired/index.html) · [Notes](docs/pepper.md) · [Overall estimate](work/cumin/progress.html)
+
+Julian’s explanation to Ellen now covers the Princess Guard, both answers and the invitation. The three new scripts bring the trial to 511 Steam records across 177 scripts. Both decisions and the live name passed 72 comparisons. The bank 53 marker table moved to 69:9800 to leave the possible reference at 67:AB60 alone. All 146 new markers and 3,072 event lookups passed. Another 18 Sarah visits matched Carob. The two pub trials add 16 entries in five scripts while the overall estimate remains about 38%.
+
+## 2026-12-25 — Carob pub choices
+
+[Gallery](work/carob/paired/index.html) · [Notes](docs/carob.md) · [Overall estimate](work/cumin/progress.html)
+
+Scripts 483 and 493 add five Steam entries on Mint. Julian’s fallback needs Steam’s manual pause to prevent the choices from overwriting his reply. The assisted replays cover both callers and outcomes, including typed Julian, JulianA and eight W’s with the original comma. The 120 pairs agree on gameplay and return to control over 123,780 frames per build. The 500 records in 174 scripts include experimental work. Cumin’s eight-opening ledger stays separate. Keep Chervil and Juniper Events available while the two provisional Sorrel layouts await review.
+
+## 2026-12-25 — Mint bow menus
+
+[Both skill orders](work/mint/final/index.html) · [Recording notes](docs/mint.md) · [Overall progress](work/cumin/progress.html)
+
+The first timing issue came from the three-cell weapon change. A second affected FD:2DC4. Restoring the original clock readings at both exits fixed Ellen’s route. Moving part of the delay past the tile copies on the reverse-order redraw kept Sarah’s later fights in sync. The code selects paths by command and layout. No character or encounter checks were added.
+
+Both builds agree on the tracked gameplay fields across 541,143 frames. The 112 short recordings match their power-on counterparts. Ten checkpoint runs verify the shortcut and restored lettering. The 47 Mesen draws return on the same frame, with 19 differences within the frame. Six width checks agree. Retain Mint for further development while the four-cell cases and the two Sorrel layout decisions remain open. The trial still has 495 Steam story entries across 172 scripts.
+
+## 2026-12-25 — Chive bow commands
+
+[Before and after](work/chive/paired/index.html) · [Test notes](docs/chive.md) · [Overall estimate](work/cumin/progress.html)
+
+Isolating the seven-cell menu restored the three full controller routes. The last two rows now show Rapid Volley and Id Break. Twenty shorter recordings match the corresponding power-on logs and isolate the 580 different work RAM samples on Ellen’s route. Four cancellations restore the translated names. All 32 Mesen draws return on the same frame, with three differences within the frame. Width measurement stays untouched.
+
+The estimate remains about 38% of total effort. Story coverage remains 495 Steam entries across 172 scripts in the trials. Keep the wider Caper experiment separate and retain the playable Chervil and Juniper Events builds.
+
+## 2026-12-25 — Caper command positions and fifth-row shortcuts
+
+[Comparison](work/caper/verified/index.html) · [Measurements and reproduction](docs/caper.md)
+
+The short lists need a fifth cell for the full Bold spellings of Shadow Weave and Brusque Slice. Both skill orders, the other sword commands and eight B returns passed local checks. The 65,000-frame diagnostics still diverge on the three routes. The combined image stays on hold.
+
+The fifth-row Defend and Flee correction also works independently. Its one-byte change and revised checksums passed 541,143 power-on frames with byte-identical field logs and 58 matching screenshots. Two more recordings exercise both fifth-row shortcuts and verify the restoration after B. Keep the independent image as the parent for subsequent work.
+
+## 2026-12-25 — Caraway battle commands
+
+[Four commands in play](work/caraway-commands/joined/index.html) · [Test notes](docs/caraway-commands.md) · [Overall progress](work/cumin/progress.html)
+
+Longbow, Id Break, Shadow Weave and Knee Split now follow their measured positions. B after Defend or Flee uses a separate renderer. Restoring the selected row through the same guards prevents Japanese from returning. Earlier versions altered subsequent encounters, including after changing weapons. Adjusting the drawing time restored the three power-on routes through Julian’s pub. The final comparison covers 541,143 frames per image, 67 screenshot pairs including shortcut checks and 15 assisted Mesen cases. Intra-frame timings still differ. The playable builds remain unchanged.
+
+## 2026-12-25 — Three walks to Julian from power-on
+
+[Before and after](work/cumin-walk/index.html) · [Controller checks](docs/cumin-walk.md) · [Overall progress](work/cumin/progress.html)
+
+Thomas, Sarah and Ellen now reach Julian from their own openings on both Cumin and the travel trial. The three pairs cover 541,143 frames per build. All 27 English windows match the Bold font. Sarah has one more advance for “I get it.” All three return to play on the same frame with matching party and quest outcomes. The only differences in the final pictures are 46 background pixels for Thomas and four for Sarah.
+
+Sarah’s command panel still shows Japanese for the bow and Id Break. Keep the capture for comparison with the next battle changes. The three walks leave the experimental total at 495 Steam entries across 172 scripts. The standard and playable images remain unchanged.
+
+## 2026-12-25 — Shared travel plans in Loanne
+
+[Eight speaker versions](work/cumin-travel/final/index.html) · [Replay evidence](work/cumin-travel/final/results.json) · [Technical notes](docs/cumin-travel.md)
+
+The 490 and 492 replies use Steam lines 50600 and 50658. Their nested place and character substitutions need the depth-two return. The corrected reader preserves the clock counts for all eleven earlier successful substitutions. All eight new ones pass.
+
+A separate return shifted 16 menu highlights by one frame. A shared pause and newline fixed all 24 menu comparisons. Removing an unnecessary jump in Ellen’s version restored the final background animation. All 114 pairs finish with identical pictures and party data. In 24 pairs the three-line response takes two additional scroll frames inside the exchange. The two early fire and shelf differences are documented.
+
+The assisted studies bring the experimental total to 495 records in 172 scripts. Keep the earlier build and the controller coverage figures unchanged. Next, verify the pub paths from the protagonists’ own openings and translate the surrounding menus.
+
+## 2026-12-25 — Sarah and Ellen at the Loanne pub
+
+[Before and after](work/cumin-sisters/paired/index.html) · [Test notes](docs/cumin-sisters.md) · [Progress](work/cumin/progress.html)
+
+Seven Steam records cover 48A, 48B, 48D and 48E on top of the Thomas study. Julian’s “I get it.” takes a separate advance as in Steam. The invitation after the 48E return stays inactive. The two shared travel replies remain Japanese in this comparison.
+
+All 96 paired conversations agree on party data and the return to play. The 672 English windows match the Bold masks. The earlier palace walk and 16 Thomas visits replay identically. These assisted branches stay separate from the current playable build.
+
+## 2026-12-25 — Cumin regression checks and Thomas at the Loanne pub
+
+[Combined evidence](work/cumin/paired/extended.json) · [Timing analysis](docs/cumin.md) · [Thomas comparison](work/cumin-thomas/paired/index.html) · [Pub replay](docs/cumin-thomas.md)
+
+The combined trial passed 12 boot configurations, nine saves, 27 reloads, 24 battery imports and 360 forest exits. The target-only control reproduces all 36 Sunshine brightness offsets and twelve differences at the target reader in four further spell replays. The command and announcement checks remain in place for Squall.
+
+The separate Thomas trial renders 50361 and 50382 in event 489. It uses the existing palace keyboard renderer so the ellipsis fits after one wide letter or eight. All 176 English window comparisons pass. The test changes the speaker flags and name at the table. A natural visit from Thomas’s route remains open.
+
+## 2026-12-25 — Cumin integration and opening coverage
+
+[Progress by area](work/cumin/progress.html) · [Four paired comparisons](work/cumin/paired/index.html) · [Opening tracker](work/story-map/cumin/index.html) · [Reproduction](docs/cumin.md)
+
+The private 6ae016fb trial combines the Loanne pub, Pidona doorman, army awards and three target names over Sorrel AB. The four control ROMs each omit one change. The earlier strategy data explains a different Khalid memory digest from frame 35,890. All 19,700 samples through the first field frame agree with the corresponding independent army recording.
+
+The first Mesen item pass missed 17 entries into the relocated target reader. The new hook logs ED:6070 directly and compares the incoming registers with FE:AADA. Eight replays passed with 988 data files and 31 exact frame comparisons. The final Dust draw has a two-clock difference recorded in the test. The private cartridge and IPS in the standard build folder remain Juniper Events.
+
+The opening tracker now covers the 532 continuation and Julian’s conversation after Ellen joins. It excludes the assisted absence reply and alternate pub speakers from visits. The latest trial has 14 more Steam records in five more scripts than Chervil. The estimate of about 38% covers the entire game and final testing.
+
+## 2026-12-25 — Thomas’s house and the targeting panel
+
+[Doorman gallery](work/pidona-home/speaker/index.html) · [Replay instructions](docs/pidona-home.md) · [Battle target comparison](work/sorrel-target-trial/proof/index.html) · [Target evidence](docs/sorrel-targets.md)
+
+The private Pidona study applies three exact Steam records to events 532 and 533. It keeps the original bypass for Thomas and enters the English text only when the doorman speaks. The checker covers 19 paired visits, 54 English windows, four follow-up routes and 9,225 previously supported name cases. The Thomas replay matches all 137,415 frames. Earlier attempts changed a forest encounter and overwrote two bytes of the old prefix graphic. Both issues have regression coverage.
+
+The separate targeting study covers Caldawing, Archanoid and Helldiver. Evil Ogre needs more room. All 96 focused tests passed across Pidona, the shared speaker, the pub, army notices and battle targets. The Cumin experiment combines the four changes over Sorrel with a separate control for each. Chervil remains the playable trial.
+
+## 2026-12-25 — Sorrel integration and project progress
+
+[Overall report](work/chervil/progress.html) · [Combined trial](work/sorrel/guarded/AB/campaign/index.html) · [Verification and replay](docs/sorrel.md) · [Visited scripts](work/sorrel/audit/index.html)
+
+The private 58a82016 experiment combines Loanne, two army victory awards and four growth notices. The ordinary victory route missed a dispatch problem that affected 204 unrelated growth cases. The replacement matches all 450 original cases and 18 intended changes across six actors. Four Sparkling Mist recordings isolate a horizontal timing difference in 54 brightness writes during vertical blank. All values, frames and scanlines match. The verifier checks each offset and rejects unrelated changes.
+
+The playable Chervil trial includes the approved 134 and 101 frames for Robin and the Minstrel. Since Nutmeg, the ledger has grown from 359 Steam entries in 130 scripts to 470 entries in 160. The weighted estimate is 37.5% of total effort, rounded to 38%. Sorrel remains separate pending layout decisions. Of 64 visited scripts without English entries on Sorrel, five contain lettering, 19 call other scripts without direct lettering and 40 have neither. The doorman at Thomas’s home accounts for two of the five. His three Steam matches include one alternative for Thomas’s absence. The ordinary visit reaches his room. A separate test changes the Thomas flag at frame 28599 and reaches the absence reply. Both captures are in the audit.
+
+The regression run passed 266 tests. The subsequent 16 focused checks passed, including incomplete-record rejection, the two Pidona branches, local report links and reapplying the standard IPS. These runs overlap. No new console build was staged.
+
+## 2026-12-25 — Sorrel army study
+
+[Before and after](work/sorrel/awards/index.html) · [Loanne window comparison](work/chervil-scene/windows.html) · [Battle message comparison](work/coriander-battle/layout.html)
+
+The Chervil army study 1024c8fa applies the recorded 84638cfb strategy reader to the two hooks and two checked mirror ranges. The first custom-name trial changed a later battle result. The replacement restores the two wins on the original Luna input. The new recordings match the isolated correction over both campaigns, 88 pictures and 8,430 checkpoint samples. The typed and default Khalid frames match. Slots 32 and 42 have English awards. The other nine tested IDs still use the original renderer. All three integration tests passed. Run `python3 -B -m tools.sorrel_army` to verify the recordings and rebuild the gallery. This study is outside the Chervil ROM.
+
+## 2026-12-25 — Chervil
+
+[Project report](work/chervil/progress.html) · [Screenshots](work/chervil/cage/index.html) · [Verification](docs/chervil.md) · [Console checklist](docs/hardware-chervil.md)
+
+The 287 targeted regressions and nine Chervil integration tests passed. The private trial bc550644 combines the Myules pub, party menu, automatic refusals, the night at the inn, the blue tent and ten more combat notices. From Rosemary the ledger rises from 457 to 470 Steam entries, 150 to 160 scripts with English and 87 to 91 of the 154 scripts on recorded opening routes. The five name substitutions in B2E do not count as prose. The eight voices of 18644 count as one source record. The 4 MiB Juniper Events ROM and IPS were rechecked separately against the Japanese Rev 1 image.
+
+The approved refusal movies match at 134 frames for Robin and 101 for the Minstrel. Tatyana stays centered with a 39-frame hold in the combined replay. The inn question stays visible. [The cage gallery](work/chervil/show/index.html) separates Katarina’s controller approach after two temporary flags from seven speaker substitutions. The first possible press moves by five frames for Julian and two for Monika. All eight return to town together.
+
+Tarragon and Coriander remain diagnostic controls. The [forest replay](work/tarragon/forest-diagnosis/index.html) isolated a reward dispatch timing change. Chervil guards the received item code and restores other drops at 61:E230. All eight forest routes agree with the earlier recordings, including the Quality and Supreme Balm cases. The checks cover 144 CPU snapshots, 360 exits, 13 victories and 27 save reloads. The formation recorder now ignores callbacks following its explicit end mark. Repeated Squall captures differ on 31 of 65 stills. Prior captures at each frame and 43 identical files corroborate the two runs. See the [test notes](docs/chervil.md) for details and reproduction.
+
+## 2026-12-25 — Tarragon pub and inn trials
+
+[Twelve-batch report](work/rosemary/progress.html) · [Pub](work/tarragon/pub/index.html) · [Party](work/tarragon-party/paired/index.html) · [Inn comparison](work/tarragon/cry/with-party/index.html) · [Test notes](docs/rosemary-cry.md)
+
+The solo response and banter run on d621d2ee. Adding Tatyana’s party menu and centered refusal gives 3a8fa6b2. The two inn choices on that base produce ce10cf86 and 47cf25f3. The 32 targeted tests passed, including both orders of composition, both original inn trials and the paired member comparisons. The 65 ordinary visit files match Rosemary for every inn layout and base. The new story branches use assisted flags. All of these studies remain separate from the playable file.
+
+The user chose the centered refusal and wide inn window. Their paired trial is 47cf25f3. The [same layouts on the ten extra battle notices](work/tarragon/myules/index.html) give 4ad0d2d4. The joined replay passed 20 party cases, 18 inn text checks and all 65 ordinary inn files. The [overall report](work/rosemary/progress.html) separates estimated effort from recorded coverage. The base replay for those notices and pub banter is e3fff252.
+
+The [army victory study](work/oregano-menu/victory/paired/index.html) covers the default name. At the award checkpoint, injecting keyboard bytes for Luna or eight Ws gives Japanese glyphs in Rosemary and in the study. Keep the custom name work open.
+
+## 2026-12-25 — Rosemary private trial
+
+[Comparisons](work/rosemary/campaign/index.html) · [Tracker](work/story-map/rosemary/index.html) · [Details](docs/rosemary.md) · [Hardware](docs/hardware-rosemary.md)
+
+Rosemary 49e1a595 passed the joined checks. The 214 targeted tests passed. Seven Rosemary integration tests and six pub tests passed on the follow-up run. The deliberate corruption test initially expected the wrong error description. It now requires the precise first bad frame. The 4 MiB Juniper Events pair also passed a fresh reconstruction.
+
+The 48 additional speech markers preserve the script directory and move only the two speaking paths. The 24 gate comparisons cover all 16 role values. The 95 city runs contain 413 pictures. The tracker counts 457 distinct Steam entries across 150 scripts. Of 154 scripts reached on the eight routes, 87 contain some English. The new gate speeches were seen only with assisted flags.
+
+Khalid’s campaign includes 6,712 changed graphics samples at the expected formation and command intervals. All 27 pictures from the separate victory comparison match the guarded reference. Monika’s two new battle titles account for exactly 68 changed video frames. Two Mesen captures on the same cartridge differ on 32 of 65 Squall stills. Every picture matches an earlier recording at the same numbered frame and the 43 binary, save and log files agree exactly.
+
+The [next pub study](work/tarragon/pub/index.html) adds the solo response and banter on a separate image. Sarah takes 20 more frames to finish speaking. The earliest accepted A button moves from 20,109 to 20,129 with the same close latency. Both visits, the 12 single-button tests and all eight protagonist IDs passed. The second visit still has the original Japanese member list and refusal.
+
+## 2026-12-25 — Rosemary army menu study
+
+[Progress through Parsley](work/parsley/progress.html) · [Order gallery](work/rosemary/orders/index.html) · [Formation and victory checks](work/oregano-menu/formation/guarded/index.html)
+
+The bc7adba8 study adds 39 menu labels to the first six. The original command IDs and text stay in place. The order lookup covers FD:5200–55FF so slot 48 can start at FD:5500. The display flag at $03ED separates the 16-pixel menu from 14-pixel strategy messages. Keeping the native message path prevents overlapping letters when learning slots 32 and 42. Their victory messages still need English.
+
+The first menu matches Khalid’s ordinary replay. Each assisted group restores the same Snes9x state before tick 32550 and replaces only the six visible IDs at $7F:6F17. These tests check the rendered words, surrounding image and counts. They do not exercise the tactics. Compared with the guarded six commands and formation prompt, all 20 ordinary campaign pictures, 49,130 field samples and 19,700 full battle samples match. Run `python3 -B -m unittest tests.test_rosemary_orders` with the private recordings. The combined checks are recorded above.
+
+## 2026-12-25 — Parsley private trial
+
+[Eleven-batch progress](work/parsley/progress.html) · [Before and after](work/parsley/rescue/index.html) · [Story tracker](work/story-map/parsley/index.html) · [Checks](docs/parsley.md) · [Console checklist](docs/hardware-parsley.md)
+
+Parsley 01f462ea adds nine Steam passages in 412 and the conditional 413 response. The 453 entries span 148 scripts. The recorded routes reach 85 scripts with English. The 413 flag cases remain assisted. Ten recordings cover 174 pictures, 312 visible lines and 35 five-pixel joins. The equipment returns at tick 11,822. A single test press six ticks earlier at B59 preserves the Myules contact. The last 11,410 work RAM samples on the inn walk match in full.
+
+Sarah and Ellen have English Rapid Volley titles. Sarah also has the English mastery notice. Only 112 of 84,903 frame pairs differ and all changes fall in the expected panels. Nine further route and keyboard recordings agree on 369 captures. The three-core save matrix, 42 spells, 360 forest exits and both private Juniper Events files passed. Physical testing remains open.
+
+The separate [Rosemary army trial](work/rosemary/army/index.html) covers six commands. Its 49,130 trace samples and 19,700 battle samples also passed with the first experimental gate edits. That gate design is excluded from the playable build because it changes later travel on other routes.
+
+## 2026-12-25 — Oregano private trial
+
+[Before and after](work/oregano/arrest/index.html) · [Ledger](work/story-map/oregano/index.html) · [Verification](docs/oregano.md) · [Console checklist](docs/hardware-oregano.md)
+
+Oregano cbf3b207 passed 160 regression tests and eight integration tests. The 13 matched records in 40D include one standalone pause without words (62684) and one previously translated apology (62742), leaving 11 new text entries. The tracker total is 443 in 146 scripts. The old controller sequence delays confiscation by 89 ticks. The adjusted replay restores the original tick. Four storage comparisons include protected items and the stack limit. The standard Juniper Events ROM and IPS passed their separate recheck.
+
+## 2026-12-25 — Oregano palace study
+
+[The confrontation](work/oregano/palace/index.html) runs after Marjoram’s translated door scene on a separate cartridge. The nine controller recordings cover both choices, the previous input sequence, slower reading and three assisted name cases. Six English runs check 354 visible rows and 30 five-pixel gaps. The 13 Steam records include one already tracked apology and one pause without words. The [Myules continuation](work/oregano/palace/results.json) compares twelve later pictures and nine processor and sound samples. Recheck with `python3 -B -m tools.oregano_palace`.
+
+[Khalid’s tavern study](work/marjoram-tavern/index.html#pace) includes 22 additional entries. The automatic version leaves the final complete line visible for 22 ticks. The manual version waits for the player on four pages. The confrontation is in Oregano. The tavern remains a separate study.
+
+## 2026-12-25 — Marjoram private trial
+
+[Nine-batch progress](work/marjoram/progress.html) · [Before and after](work/marjoram/second/index.html) · [Checks](docs/marjoram.md) · [Hardware](docs/hardware-marjoram.md)
+
+Marjoram 9d2c6468 adds four Steam entries in 400. The six pauses fit after reflowing the last reply to 128 pixels. All four recordings reproduce the five-pixel gaps. Ellen’s Knee Split now preserves her departure timing. The existing Thomas and Khalid mastery recordings match across 172 files. The story ledger totals 432 entries in 146 scripts.
+
+Continue leaves the inactive 400 pointer at 53C2E2. On all three cores, Marjoram at tick 1,450 matches Fennel at 1,449. The 188 changed logical pixels at the same tick fall inside four flames. The new reference applies only to the matching trial. The 95 town and palace runs cover 413 pictures. The later Myules walk matches after adjusting the controller inputs for the extra English pause. See [the combined measurements](work/marjoram/second/results.json).
+
+## 2026-12-25 — Marjoram source check
+
+[The chancellor at the door](work/marjoram/door/index.html) has four Steam records and five native pauses in 400. The [matcher](tools/marjoram_chancellor.py) verifies the extra initial line break in 62364 and the preceding speaker change on cartridge. The first 8,010 recorded event samples agree with Fennel. Two source checks passed. The four records remain outside the translated total.
+
+## 2026-12-25 — Fennel private trial
+
+[Eight-batch progress](work/fennel/progress.html) · [Before and after](work/fennel/fixed/index.html) · [Story tracker](work/story-map/fennel/index.html) · [Tests](docs/fennel.md) · [FXPak Pro checklist](docs/hardware-fennel.md)
+
+Fennel e7474956 adds 16 Steam records in 842. The shared scene uses 16 screens and Katarina’s extra branch uses eight more. Ten runs check 780 visible rows, 75 five-pixel word gaps and all 328 markers. The tracker rises from 412 to 428 records and from 144 to 145 scripts. Eight opening routes now visit 83 scripts with some English out of 154 visited.
+
+The B4A command reader covers ten titles in 13 placements. The first implementation skipped a narrow spell handler. The corrected reader preserves spell transfers and all 140,260 battle states. Twenty-four follow-up runs isolate the remaining subframe differences to the command code. The [spell verifier](tools/fennel_spells.py) checks all 28 shifted writes within their original blanking lines, the exact interrupt offsets and the timestamp changes.
+
+Shadow Weave, Lightspeed and Blunt Strike use the Steam mastery template. Ellen’s Knee Split still uses the previous text and a transition can run one frame later. A separate trial restores both Ellen runs. After Monika’s bedroom dialogue, the eight-W test can avoid one encounter at the gate. A story-only control reproduced this with the original random routine. The Myules controller walk checks the unused palette queue tail for 25,299 samples. The expanded cartridge is separate from the refreshed 4 MiB Juniper Events ROM and IPS. The combined regression run passed 120 tests across Fennel, Dill, Sage and the shared spell checks. Physical testing is open.
+
+## 2026-12-25 — Dill private trial
+
+[Progress and comparisons](work/dill/aligned/index.html) · [Story tracker](work/story-map/dill/index.html) · [Emulator checks](docs/dill.md) · [FXPak Pro checklist](docs/hardware-dill.md)
+
+Dill b617e791 adds 18 Steam records in 840, 844 and 845. The total rises to 412 entries in 144 scripts. The two new scripts with English coverage are Mikhail’s. The shared storm already had two translated entries. It now has twelve. The 16 source matches in 842 remain outside the count.
+
+The storm uses a provisional wider dialogue box and keeps both native automatic waits. Edited names have five pixels of space after “that”. The first reader disturbed Thomas’s route and Monika’s eight-letter test. Timing the earlier name handlers separately restored the entire 137,415-frame Thomas recording and Monika’s party, clock and random cursor. The storm-only comparison also explains the 149 Funds brightness writes on adjacent vertical blanking lines. Mikhail’s extra page and longer opening add 330 frames on the ordinary input schedule.
+
+The spell vendor passed eleven paired tests. Demilune, Alarm and Lightspeed cover thirteen callouts. All 121 spell recordings match Sage on their selected state and hardware evidence. Juniper Events was rebuilt separately with its IPS. Physical validation of Dill remains open.
+
+## 2026-12-25 — Sage private trial
+
+[Six-batch progress](work/sage/progress.html) · [Screenshots](work/sage/aligned/index.html) · [Story tracker](work/story-map/sage/index.html) · [Test notes](docs/sage.md) · [Console checklist](docs/hardware-sage.md)
+
+Sage ab79bde1 completes the bedroom scene, adds two of Julian’s battle titles and translates the Warehouse headings and commands. The tracker rose from 389 to 394 Steam entries in 142 scripts. The guest walk and ten further cases cover edited names, the automatic introduction, a slower reader and two party branches. Short names keep the comma and the five-pixel gap after Lady.
+
+The first punctuation change altered Sarah’s first fight. The next name lookup disturbed inn quotes. Both cases now have regression controls. Sarah as Luna matches all 35,870 samples. The eight-W run ends camp one frame earlier with the same ordered states and a two-tick play clock difference. Myules and Pidona match their earlier recordings. The 34 newly matched opening entries stay out of the translation count.
+
+## 2026-12-25 — Thyme private trial
+
+[Before and after](work/thyme/aligned/index.html) · [Story tracker](work/story-map/thyme/index.html) · [Measurements](work/thyme/aligned/results.json) · [Reproduction](docs/thyme.md) · [Console checklist](docs/hardware-thyme.md)
+
+Thyme e0aae4a2 adds the kitchen exchange for Sarah and Thomas, both greetings in Castle Leonid’s guest wing, five battle positions and compact signed defense changes. Seven more Steam records bring the tracker to 389 in 142 scripts. Controller runs reached 80 scripts with English entries. The kitchen uses two additional manual confirmations, with 287 rows checked across seven name cases. The separate castle route reaches the partially translated bedroom conversation from power-on.
+
+The first combined build changed forest movement after item use. Moving the battle title check above the low item fallback restored the original results across eight item recordings and 360 paired exits. Thomas’s replay retained 58 previous stills, all 13 victories and the 2,620-aurum finish. Three Julian pictures have small differences on one row of forest lighting. The 42 spells, seven Equipment cases, eight formations, 27 reloads and 24 companion imports passed.
+
+All 50 Thyme tests and 71 earlier regression tests passed without skips. The [bedroom source check](tools/thyme_bedroom.py) matched five more records with one automatic wait and six manual pauses. Those lines still need English insertion.
+
+Sign positions are provisional. The expanded cartridge awaits an FXPak Pro run. Juniper Events remains the verified 4 MiB ROM and IPS in build/latest-build.
+
+## 2026-12-25 — Basil private trial
+
+[Paired gallery](work/basil/synced/index.html) · [Story tracker](work/story-map/basil/index.html) · [Measurements](work/basil/synced/results.json) · [Reproduction](docs/basil.md) · [Hardware checklist](docs/hardware-basil.md)
+
+Basil 7207fcf8 adds eight Steam text records in 4DF, 4E0 and B5E. The tracker now counts 382 records in 139 scripts. Controller replays reached 77 scripts with English across all eight openings. Visiting 4DF does not display its alternate line on the recorded route. Both new replies use assisted branches. The 14-page [assignment](docs/basil-sinon.md) has nine live substitutions. One original A pulse becomes two to read the final letter request. All 33 rows match for six names.
+
+Earlier trials sent Thomas off the route in the snow or at Myules. Reordering the fallback and adjusting the cave hint and victory holds restored the 13 battle results, 1,000-aurum gift, boat, Pidona Jewel and inn return. All 41 existing screenshots match. The combined tests verified four more battle panels, 61 Events screens, all 80 spell lighting logs, 360 forest exits, 27 reloads and 24 companion imports. The [Feint comparison](work/basil-actions/feint.html) remains open. The former battle position retains its earlier left alignment.
+
+Fifty focused tests and six combined checks passed. Juniper Events rebuilt byte for byte. Physical testing is still open. For the next batch the new [Thomas kitchen trace](work/kitchen-basil/thomas/field.tsv) shows seven pauses in 84B. [Luna](work/kitchen-basil/thomas/t6898.png) and [Julian](work/kitchen-basil/thomas/t7168.png) use different name paths. The [middle exchange](work/kitchen-basil/thomas/t7019.png) keeps two windows on screen.
+
+## 2026-12-25 — Saffron A private trial
+
+[Four-build progress and paired captures](work/saffron/timed/A/index.html) · [Story tracker](work/story-map/saffron-a/index.html) · [Verification](docs/saffron.md) · [Hardware checklist](docs/hardware-saffron.md)
+
+Saffron A 20b79fbe brings the tracker to 374 Steam text records across 136 scripts, up 11 and four since Anise. Controller runs reach 152 scripts, including 75 with English. The new text covers the Castle Leonid entrance, audience, victory report and Pidona arrival. The party greeting uses an assisted case. Steam’s spelling “Velcome” stays in the review log.
+
+Giving the victory name reader priority restored the Myules approach. Both entrance layouts completed the inn quest from power-on. A also passed the full combined suite with Spiderweb, Bite, compact unsigned Equipment values and the revised companion reader. Three pedestrian positions and later roaming vary. The test notes list the eight transient jewel memory differences. The gate indent and Bite remain provisional. Juniper Events rebuilt with identical ROM and patch hashes. Physical testing remains open.
+
+## 2026-12-24 — Anise private trial
+
+[Before and after](work/anise/field/index.html) · [Story tracker](work/story-map/anise/index.html) · [Checks](docs/anise.md) · [Hardware](docs/hardware-anise.md)
+
+Anise 490cefee adds Steam 46082 and 58223. The tracker rose from 361 to 363 records and from 130 to 132 scripts with English. Of 152 scripts reached with controller inputs across eight openings, 71 now have English. The remaining 1,451 unique text matches need review. Thomas reaches 64 scripts. Two fresh runs with the same inputs matched player movement, party, balance and random state for 137,415 frames. Both completed the inn quest. Three pedestrians differed outside.
+
+The [companion reader](docs/anise-menu.md) adds 25 entries. A narrower reader for legacy saves passed its isolated comparison. Test it on the next combined cartridge. [Battle recordings](docs/anise-combat.md) cover Goblin, Faye, Helldiver, Wrapper and Archanoid, plus [Peck and Lobo](docs/anise-peck.md). The Castle Leonid entrance, audience and victory report remain under test. The later report currently changes the approach through Myules. Juniper Events remains the standard 4 MiB pair.
+
+## 2026-12-24 — Clove private trial
+
+[Progress](work/clove/snow/index.html) · [Thomas reaches Pidona](work/thomas-pidona/complete/index.html) · [Checks](docs/clove.md) · [Hardware](docs/hardware-clove.md)
+
+Clove 5fa6fbe6 completes the locked-door exchange with two Steam records and adds the shop digits and both forge messages. The tracker now counts 361 records in 130 scripts. Thomas’s controller recording grew from 21 scripts to 64. Across the eight openings the total rose from 131 distinct visits to 152, including 69 scripts with English. The route from power-on includes 13 victories, the jewel purchase, the free room and the return to the street.
+
+The earlier Impale dispatch changed the forest fight. Four 47,001-frame runs isolated the first memory, random state and money differences. Clove restores the earlier Scratch path and the timing of Peck. The first 126,466 frames of Thomas’s field trace now agree with Cinnamon. All 125,830 spell brightness writes agree with Cinnamon too. The suite checked 17 door names, 60 shop fields, two forge states, nine save writes, 27 reloads and 360 paired field exits. The hardware ROM is staged separately. The standard Juniper Events ROM and IPS rebuilt to the same hashes.
+
+The [five lower names](docs/clove-actions.md), [inn grammar](docs/snow-inn.md) and [castle gate](work/snow-leonid/gate.html) remain separate. Verify the following encounters when adding the audience.
+
+## 2026-12-24 — Pidona door and progress review
+
+[Five builds](work/nutmeg/progress.html) · [Seven pauses](work/pidona-door/muse/aligned/index.html) · [Shop](work/nutmeg-shop/index.html) · [Forge](work/nutmeg-labels/final/index.html) · [Evil Ogre](work/nutmeg-ogre/index.html)
+
+Nutmeg remains the private trial. Since the Sequoia report the tracker added 12 records and nine scripts with English. The separate door study cc44f2b6 adds Steam 65586 and 65624 to the two existing English records in 531. The script moves to 53:4CC0 with an exclusive end at 53:4FE2. The old partial script stays in bank 44. The full row before Messina wraps automatically. The name reader draws the period with the last letters. Sarah uses a third tile in the frame other names spend skipping it. Across 17 paired runs all seven waits, the quest transition and the return of control matched Nutmeg. The default and typed versions of Sarah, Thomas and Katarina match down to the letter pixels. The blinking advance arrow keeps its original timing for each spelling method.
+
+## 2026-12-24 — Nutmeg private trial
+
+[Gallery](work/nutmeg/trial/index.html) · [Checks](docs/nutmeg.md) · [Quest](docs/pidona-rooms.md) · [Seven pauses at the door](work/pidona-door/search/index.html)
+
+The 29177d3b cartridge includes ten new Steam records and brings the total to 359 records in 130 scripts. Unassisted controller runs reached 131 scripts and visited 63 containing English. In a separate test, supplying one prerequisite for Thomas let Katarina follow the clues, buy the jewel for 500 aurums and take the free room. The game retained 1,600 aurums and set B7 to three. The locked door at the top of the stairs then advanced the quest to four and restored control on map 000. Event 531 lives at 44:7698–786E. The two missing passages are Steam 65586 and 65624. The second reads party member zero through 39 00.
+
+The three Settings routes retained all game state and 138 graphics snapshots. The two new action titles affected 68 of the 6,684 palace battle frames. Nine additional spell recordings isolated 36 brightness clock differences to the Impale branch. None moved to a different line. Two Mesen captures logged one callback after the stop. Independent repeats confirm both complete scheduled traces. See the [test results](work/nutmeg/trial/results.json) and [hardware checklist](docs/hardware-nutmeg.md).
+
+## 2026-12-24 — Cinnamon private trial
+
+[Before and after](work/cinnamon/fixed/preview.html) · [Tests](work/cinnamon/fixed/suite.json) · [Hardware](docs/hardware-cinnamon.md)
+
+Staged the corrected e245e2ff image. Two new scripts raise the story tracker to 349 Steam records in 123 scripts. Controller routes reach 117 scripts, 60 with English. The tracker and selector check now retain the Cinnamon revision before loading earlier common events. All 3,072 selectors and both sets of glyph markers agree. The three Defend checks, six camp routes, palace battle, 42 spells and 360 item exit pairs passed. Two additional recordings reproduced the same final forest picture on both cartridges. Two more pairs matched at all 27 graphics snapshots. The standard Juniper Events ROM and IPS were rebuilt and verified.
+
+The [special room and jewel purchase](work/pidona-clue/rooms/index.html), [Settings](work/cinnamon-menus/strict/index.html) and [two more attacks](work/cinnamon-actions/index.html) have independent captures. These are separate from the private cartridge.
+
+## 2026-12-24 — Cinnamon study
+
+[Combined comparison](work/cinnamon/fixed/index.html) · [Notes](docs/cinnamon.md) · [Pidona inn](work/pidona-inn/quest-check/index.html)
+
+The post-Equipment heading read a 16-bit count of 6E02 instead of the byte 02. The corrected guard passes all ten Formation and Skills recordings. The two street dialogues match the earlier captures. The lower enemy label uses Steam’s spelling Caldawing. The complete battle and save suite on the corrected image remains open. Both [Scratch placements](work/sequoia-actions/placement.html) and [Ludwig layouts](work/pidona-district/ludwig.html) have separate captures. The [progress summary](work/sequoia/progress.html) keeps staged story counts separate from these studies.
+
+The Pidona inn shares the regular menu with Myules. A separate quest menu adds “Make it free.” The assisted branch transfers control to an upstairs room and sets a quest flag. The ordinary stay returns to the counter. The site-specific Steam translations remain to insert.
+
+## 2026-12-24 — Sequoia
+
+[Combined comparison](work/sequoia/combined/index.html) · [Technical notes](docs/sequoia.md) · [Story tracker](work/story-map/sequoia/index.html) · [Two guests](work/myules-inn/party/index.html)
+
+The new trial adds 16 Steam records across five scripts. It keeps the Pidona fare column, aligns the units at the inn and restores Skills labels after Equipment. The two-person Formation choices, Peck and Crossbolt are also in the combined image. The story tracker now covers 347 Steam records across 121 scripts. Power-on recordings reached 115 scripts and saw English in 58. Full Formation lists, Caldawing and two Pidona street conversations have independent comparisons.
+
+The combined image reproduced 130,493 field samples for the inn and port. Two aurums restored Katarina’s WP from 1 to 26. Setting only current HP to 60 left HP and money unchanged in both languages. A test substituted 24 for the quote to distinguish guest count from cost. The approved B layout preserves both native numbers.
+
+An additional inspection at frame 2,940 showed a Japanese [Formation heading](work/sequoia/combined/index.html#heading) after Equipment and Skills. The Skills control keeps Formation enabled on both sides. A second Mesen observer located all six help transfers per Spells route after a change to the dispatch address. The screen comes back on line 255 on Skills entry. An injected busy queue can prevent the upload, and the diagnostic retry stays out. The staged Sequoia ROM passed 12 boots, nine new saves, 27 loads, six name imports, 24 alias imports, three more writes and three restarts. Physical testing is pending.
+
+## 2026-12-24 — Separate trials after Redwood
+
+[Pidona](docs/pidona-port.md) preserves all 1,116 fare and punctuation pixels. The Steam greeting takes nine more frames. All eight destinations accept the original button presses. [Balance checks](docs/pidona-funds.md) cover each exact fare and one less. Only a paid trip to Ryblov makes Tatyana leave. The [inn](docs/inn-dialogue.md) uses Steam’s separate wallet and purse replies. The two numeric layouts passed six recordings each. The positions remain under review.
+
+[Formation](docs/redwood-formation.md) starts on the Skills repair. The [forced busy transfer](work/redwood-queue/retry/index.html) puts the display restart close to the visible picture. Keep this diagnostic separate from the normal repair. [Peck and Crossbolt](work/redwood-actions/index.html) are also separate. None of these studies changes the staged Redwood file.
+
+## 2026-12-24 — Redwood
+
+[Combined gallery](work/redwood/trial/index.html) · [Verification](docs/redwood.md) · [Tracked text](work/story-map/redwood/index.html) · [Skills repair experiment](docs/redwood-skills.md)
+
+Katarina now recruits Tatyana and sails from Myules to Pidona or Zweig. The third exchange adds 23 Steam records. The ferry and surrounding conversations add ten after excluding empty 57959. The resulting 331 records cover 116 scripts. The power-on recordings visited 101 scripts, including 54 with English. The two alternate tickets have assisted checks through Leave.
+
+The [save comparison](docs/myules-saves.md) covers 18 writes and 96 restarts, plus three Redwood writes, three fresh starts and 24 imports. The saved ID survives Japanese, Juniper Events and Hemlock reads. Both bsnes cores needed more A presses on the steps. Repeating the same Accuracy recording can change the name before saving. The checks use the actual saved ID and coordinates.
+
+Kick appeared 16 times in the forest and twice on Evil Ogre. [Fresh video and work RAM](docs/redwood-boss.md) isolated the palace differences to the action title, temporary rendering and stack data. All 360 item exits and the full spell timing trace agree with Hemlock. The [10-pixel cutoff](work/redwood/trial/spells/index.html) keeps 28 spell names in place and centers 14.
+
+The private 8 MiB ROM is staged separately. The older Skills corruption still affects this trial. The separate repair reloads the labels on entry. The standard Juniper Events ROM and IPS were rebuilt with a byte-identical round trip. Only aligned Rowan has a physical cold restart report.
+
+## 2026-12-24 — Tatyana after Hemlock
+
+[Third contact on Hemlock](work/hemlock/third/index.html) · [All replies](work/myules-third/paired/index.html) · [Comparison code](tools/hemlock_third.py) · [Tests](tests/test_hemlock_third.py)
+
+The separate `f66b76e6` image adds 23 Steam records and 18 scripts. All 17 replays, 51,006 field samples and 195 pictures match the earlier third-contact study. This includes the natural Katarina path and assisted actor and alias selections. The party gains Souffle during the controller run. The assisted Mikhail branch refuses recruitment. The comparison covers 329 new markers and both name fallbacks. Retest other readers and a saved party before combining these changes with a future hardware trial. The Hemlock ROM itself is unchanged.
+
+## 2026-12-24 — Hemlock
+
+[Private 8 MiB trial](docs/hemlock.md) · [Before and after](work/hemlock/balanced/index.html) · [Battle comparisons](work/hemlock/balanced/actions/index.html) · [Story coverage](work/story-map/hemlock/index.html)
+
+Combined the three Myules studies with the third Faye attacker and both positions for Sylvan Dart. The balanced reader restores 40 complete work RAM snapshots across eight item setups. The two earlier mismatched stack bytes and the different lighting phase in an assisted Mesen screenshot are documented in [the action checks](docs/hemlock-actions.md). The final image passed 360 paired menu exits, all 42 spells, the palace and gate replays, 12 boots and 27 reloads. The new controller recordings include the two Myules routes. The tracker now covers 298 distinct Steam records across 92 scripts, with 48 English scripts reached.
+
+The standard Juniper Events ROM and IPS were regenerated and the IPS round trip matched the 4 MiB preview. [Hardware testing](docs/hardware-hemlock.md) remains open for Hemlock. The third encounter, journal wording, signs and companion removal remain separate.
+
+## 2026-12-24 — Myules studies after Dogwood
+
+[Pub](docs/myules-pub.md) · [First contact](docs/myules-chase.md) · [Third attacker](docs/dogwood-faye.md) · [Active objectives](docs/dogwood-journal.md)
+
+Katarina reaches the pub or takes the steps on controller input from power on. The pub clue has 12 additional text frames. Its first accepted tap is still three frames after the wait starts. The first Tatyana exchange uses four Steam records. Ellen and Katarina share Japanese text but have distinct English replies. All eight dispatches retain their pause frames after a one-frame correction. The pub and stairs edits compose in either order.
+
+The [combined Myules trial](docs/myules.md) adds both street exchanges and the pub on a single cartridge. Replaying the pub and stairs covers 57 cases and 123 pictures, including the three-frame shift in Julian’s second reply. Mesen confirmed 2,023 bank 53 markers and 391 bank 55 markers.
+
+The Faye study covers three battles and reveals Sylvan Dart on two of them. The journal comparison decodes all 36 objective records. The Steam log sometimes describes a completed task where the cartridge gives an active objective. Keep the two lists distinct during translation. Dogwood and the 4 MiB Juniper Events preview are unchanged by these studies.
+
+## 2026-12-24 — Dogwood
+
+[Private 8 MiB trial](docs/dogwood.md) · [Combined gallery](work/dogwood/gate/index.html) · [Full spell review](work/dogwood/gate/spells/index.html) · [Tracker](work/story-map/dogwood-gate/index.html)
+
+Five further Steam records cover Mikhail’s question, Katarina’s refusal to answer, the order to leave and Katarina’s first return to Loanne. All four manual pauses and both timed pauses remain. The earliest successful gate press stays at frame 18,807. The expanded tracker contains 282 records across 79 scripts. The eight openings reached 40 scripts with English.
+
+Conserve Strength, Wind Dart and Rapid Volley now appear in the tested action panels. Restoring draw time and covering the third enemy fixed the forest differences. Restoring 16 clocks on the unrelated action path also recovered the complete long Monika recording. All 360 pairs of forest exits now agree. The original failed [Balm and Celestial Dust comparisons](work/dogwood/joined/exits/index.html) stay available.
+
+The cumulative log covers 1,725 distinct tests over multiple runs. The one test skipped while spell captures were incomplete passed on rerun. The standard ROM and patch remain Juniper Events. Additional Equipment signs, the companion branch and Faye’s third-position name are separate studies.
+
+## 2026-12-24 — Chestnut
+
+[Combined trial](docs/chestnut.md) · [Gallery](work/chestnut/restored/index.html) · [Coverage](work/story-map/chestnut-restored/index.html)
+
+The verified 8 MiB cartridge brings the total to 277 Steam records across 75 scripts. The two last additions cover Monika’s objection and Katarina’s promise to recover the sword. Katarina now has a power-on recording through the palace. Events, profile digits and the two battle shortcuts passed on the same file. The three later actions stay separate after two versions changed battle outcomes.
+
+The tracker now reads the script end as well as the instruction address. It counts 36 scripts with English in the eight recordings. Two apparent English visits were returns at adjacent addresses. All 41 tests in the focused rerun passed. The full nine-test Chestnut integration run includes the revised tracker, all spell margins and saves.
+
+## 2026-12-24 — Juniper Events
+
+[Standard ROM and IPS](docs/preview-juniper-events.md) · [Before and after](work/sycamore-events/juniper-full/index.html)
+
+A skill font occupied the final twelve bytes of the Events conditions. Katarina could see an unrelated Maximus entry. Moving two dictionary columns restored all 123 bytes and preserved the 456 decoded records. The proper Maximus entry still appears when its condition is met.
+
+The targeted rerun covered both journal routes, 539 skill and spell draws, 50,600 forest frames, 27 reloads and six name imports. All eleven preview and repair tests passed. Translation coverage is unchanged. The expanded Chestnut trial incorporates the same correction separately.
+
+## 2026-12-24 — Chestnut studies
+
+[The Masquerade](work/chestnut/exile/index.html) · [Confirmation panel](work/chestnut/profile/index.html) · [Shortcuts and canceling](work/chestnut/shortcuts/index.html) · [Checks by image](docs/chestnut.md)
+
+The dialogue trial adds five Steam records across four events. The 275 tracked records exclude 72826 because it only pauses. Khalid’s full recording agrees. Three assisted callers and 18 edited Katarina checks reach the confession and preserve the Masquerade item lookup.
+
+The first right-hand layout changed ten of thirteen Julian starting seeds. Keeping the original formatter and using two fixed transfers restores those seeds. The revised joined trial passed 34 steering pairs, 12 setup pairs and ten battle shortcut pairs. Three untranslated action panels follow Defend. The available expanded ROM is still Beech.
+
+## 2026-12-24 — Beech
+
+[Before and after](work/beech/center/index.html) · [Spell details](work/magnolia_slots/center/index.html) · [Checks](docs/beech.md) · [Story tracker](work/story-map/beech/index.html)
+
+Fourteen spell announcements now have even margins within one pixel. The other 28 retain their earlier placement under the ten-pixel rule. The integrated cartridge passed 116 spell cases with 57 casts and five extra position tests. It includes compact setup ages and portrait HP and LP. The right-side profile remains a separate experiment.
+
+Two shared farewell records bring the tracker to 270 records across 69 scripts. Twelve boots and 27 reloads passed. One later forest encounter fell outside the recording window, with first fight, inventory and return unchanged. Across 120 paired exits, 47 contacts came earlier, 59 later and 14 fell outside both windows.
+
+The additional 25 tests passed, bringing cumulative recorded coverage to 1,618 distinct test names over multiple runs. Juniper remains the standard preview.
+
+## 2026-12-24 — Catalpa
+
+[Palace and wallet](work/catalpa/funds/index.html) · [Checks](docs/catalpa.md) · [Story tracker](work/story-map/catalpa/index.html)
+
+The private expanded trial adds 11 Steam records and the compact Party balance. The 42 assisted name cases compare the windows against the original with each edit. Ellen and Sarah with eight W’s leave 17 frames before the next recorded press. All six camp keyboard recordings and all 27 save reloads passed.
+
+The next battle trial will center only the 14 announcements whose margins differ by at least ten pixels. Both Sunshine examples keep their five-pixel difference. The three-pixel gap before the exclamation mark stays in place.
+
+## 2026-12-24 — Magnolia
+
+[Reading times and names](work/magnolia/bit16/index.html) · [All 42 spells](work/magnolia/bit16/live/index.html) · [Script tracker](work/story-map/magnolia/index.html) · [Rebuild](docs/magnolia.md)
+
+The four approved reading times passed with Julian's default name and 17 assisted edits. The 257 tracked Steam records include the three new records through Julian’s reply. The subsequent [Katarina trial](docs/throne-katarina.md) found and fixed an out-of-bounds script jump on short names.
+
+The first 42-spell combination changed the upper accumulator byte on six of eight item replays. The corrected version tests the pointer without loading it. Fresh recordings cover 116 spell cases, 57 casts, 988 item data files and 31 item panels. Two width measurements finish two master clocks later on the same scanline. The earlier partial recording of the menu suite lacked a digest. Rechecking after the three recordings finished passed all 43 new tests, bringing the cumulative total to 1,566 distinct passes across runs. A separate actor study found Japanese text outside Thomas’s first position, including Julian’s ordinary Sunshine command.
+
+The private expanded trial stays separate from the standard 4 MiB Juniper ROM and IPS. No physical result is recorded for Magnolia.
+
+## 2026-12-24 — Sycamore
+
+[Gallery](work/sycamore/guard/index.html) · [Rebuild](docs/sycamore.md) · [Script index](work/story-map/sycamore/index.html) · [Clock and saves](docs/sycamore-saves.md)
+
+Sycamore adds ten distinct Steam records after Khalid’s throne fight. The 254 records now tracked across 67 scripts include Thomas’s reply once. In recorded parts of the eight openings, the script cursor reached 68 scripts, 29 of which have tracked English.
+
+The first two attempts at the palace punctuation code changed earlier name routes. Limiting the new code to bank 55 restored six keyboard replays. The revised menu selector also restored every later roaming sample in eight forest runs. The two-digit clock passed 27 reloads and six name imports. All 40 newly discovered tests passed, bringing the cumulative total to 1,523 across runs. A separate 37-test rerun covered Sycamore and five related modules.
+
+The next combined trial uses the approved longer pauses for Khalid, Thomas and Julian. The physical report still covers aligned Rowan only.
+
+## 2026-12-24 — Hawthorn and the opening tracker
+
+[Before and after](work/hawthorn/actor/index.html) · [Notes](docs/hawthorn.md) · [Laurel story tracker](work/story-map/laurel/index.html) · [Hawthorn story tracker](work/story-map/hawthorn/index.html)
+
+Verified 36 of 42 first-position spell commands and announcements, compact Skills and Spells selectors and the throne fight on one cartridge. The two requested spell bubbles have 40 pixels on both sides. The first two builds failed the campaign or combat memory comparisons. A check for Thomas before the width test restored the expected 6,684 frames and 85 transient byte differences.
+
+The searchable script tracker joins distinct Steam message records to events and indexes sampled script addresses across eight openings. Juniper has 152 records, Elm 180, Laurel 241 and Hawthorn 244. A recorded visit never implies every branch was tested. The running suite reached 1,483 distinct passing tests across multiple runs including 43 new cases. Rechecked the standard Juniper ROM and IPS separately.
+
+After Inventory, enemy contact varied. Of 128 matched exits, 51 were earlier and 62 later, seven agreed and eight pairs had no contact. The [second schedule](work/hawthorn/split-exits/results.json) varied both button presses across 240 pairs. The separate selector correction restored all eight original item runs. [Two-digit minutes](docs/laurel-clock.md), [six wider spells](docs/laurel-wide.md) and [the flush-left names](docs/throne-return.md) remain separate from Hawthorn.
+
 ## 2026-12-24 — Holly and Laurel
 
 [Laurel comparisons](work/laurel/clean/index.html) · [Rebuild](docs/laurel.md) · [Holly](docs/holly.md) · [Monika](work/holly-monika/seven/index.html) · [Caldawing](docs/yew-caldawing.md) · [Ten spells](work/larch-magic/index.html)
