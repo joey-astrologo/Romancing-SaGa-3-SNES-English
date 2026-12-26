@@ -2,6 +2,42 @@
 
 Keep these decisions open until the editing pass. Check the remaster, the Japanese event and the complete SFC scene before changing a shared message. Review both the wording and the rendered result.
 
+## Dianthus · Muse
+
+[Steam 67760](../work/dianthus/7e842e8f/muse/index.html#dream) reads “It does my heart well not to be alone here anymore.” Keep this wording until the editorial pass. Check whether “does my heart good” would read more naturally.
+
+## Delphinium · Pidona
+
+[The bartender](../work/delphinium/2988228b/pub/index.html) says “Welcome to the My Pidona.” from Steam 63770. Confirm the pub’s proper name and article during final editing.
+
+## Alyssum · Myules
+
+The [Loanne bartender](../work/larkspur-pub/6508997b/index.html) gives the Steam description of Myules as the region’s largest port in 50873. The original SFC clue mentions the ship. Confirm during the editorial pass that a first-time player can still follow the lead. The discovery flag is set on the same frame.
+
+## Verbena · Clemens
+
+[Steam 65433](../work/verbena/trial/house/index.html#after) reads “The easiest place to lay blame were Clemens's policies sanctioning their religion.” Check subject agreement and whether “sanctioning” conveys the Japanese reference to banning the group’s activities. Keep the Steam text for now.
+
+## Redbud · Info Leak L5
+
+[Military research](../work/hibiscus/military/final/index.html#awards) uses the wording preserved in disabled Steam event 54385. The original SFC grants the tactic. Steam’s active army orders list confirms its name at index 42. Review alongside the other awards.
+
+## Rosehip · Nora’s greeting
+
+[The workshop](../work/pidona-order/rose/index.html#nora) keeps “Nora. Please to meet ya.” from Steam 64415. Check during the editing pass whether “Pleased” is intended.
+
+## Redbud · Diplomacy at Full Power
+
+[The payment boundary](../work/hibiscus/policy/aligned/index.html#limit) is 9,994,390 aurums for the option called “10 million” in Steam 55404. The original SFC also labels it １０００万. Retain the wording and the actual deduction. Any change to the amount or availability would require a separate gameplay decision.
+
+## Hibiscus · Treasury precision
+
+The government panel shows the SFC’s own reduced figures. At a balance of 50,000 the [native panel](../work/hibiscus/paired/control/funds-50000/t136795.png) shows 4万 and the [English panel](../work/hibiscus/paired/trial/funds-50000/t136795.png) shows 40,000 aurums. At 100,000,000 the displayed amount is [99,990,000](../work/hibiscus/paired/trial/funds-100000000/t136795.png). The stored balance is unchanged. Keep the native calculation and review how to signal reduced precision in English. Changing the arithmetic needs separate owner approval.
+
+## Sumac · Declining Khalid’s invitation
+
+In [Khalid’s farewell](../work/sumac/final/index.html), keep Steam’s “Sorry...can't this time.” for Julian. Review the ellipsis and contraction during the editing pass. The SFC calls B8E and B90 for these replies. The local punctuation in 49386 supplies no English sentence. The attribution to 36679 and 36706 follows the matching Japanese speaker variants. Confirm it in context during final review.
+
 ## Rosemary · Army commands
 
 The [army menu comparison](../work/rosemary/orders/index.html) preserves Steam’s “Front Guard” for both 前列防御 and 前列死守. Review whether players need a distinction once both appear naturally. 投石部隊 has no matching Steam command. The trial uses “Trebuchet Unit” from battle entry 84, consistent with entries 74 and 75. 投石機 keeps “Trebuchet Squad” from command 34. Slot 39 uses Steam’s “Smoke 'Em” for 煙りぜめ, written 煙ぜめ in the remaster.

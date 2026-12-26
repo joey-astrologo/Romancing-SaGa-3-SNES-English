@@ -17,7 +17,8 @@ def selectors(info,old,baseline,root,digest,native,count):
     rows=(old/'selector/lookups.tsv').read_text().splitlines()
     for k,(lo,hi)in info['events'].items():
         a,b=native[k]
-        check(rows[k]==f'{k:03X}\tFB\t{a&65535:04X}\t{b&65535:04X}\t1','Wrong original script')
+        check(0<=a<b<=0x400000 and a>>16==(b-1)>>16,'Invalid native script bank')
+        check(rows[k]==f'{k:03X}\t{0xc0+(a>>16):02X}\t{a&65535:04X}\t{b&65535:04X}\t1','Wrong original script')
         rows[k]=f'{k:03X}\t53\t{lo&65535:04X}\t{hi&65535:04X}\t1'
     check(len(rows)==3072 and rows==(root/'selector/lookups.tsv').read_text().splitlines(),'Unexpected event change')
     mask=bytearray((old/'markers53/routes.bin').read_bytes())

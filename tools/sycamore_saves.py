@@ -58,8 +58,8 @@ def _labels(game,folder,refs,key,core,clock_refs):
 
 def matrix(root,carts,refs):
     """Use the original references except for approved clock and door profiles."""
-    from . import marjoram_hall,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel,cumin
-    door_trial=r.sha(carts[elm.VERSIONS[1]]) in (marjoram_hall.m.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA,cumin.SHA)
+    from . import marjoram_hall,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel,cumin,azalea_run,iris_pilot,lobelia,primrose,rosehip,redbud,verbena,sundew,jonquil,crocus,bluebell,heather,aster,petunia,anemone,nigella,lavatera,flax,calendula,alyssum,carnation,delphinium,periwinkle,dianthus,fuchsia,geranium,tulip,violet,zinnia,daisy,lily,amaranth,acacia,moss,purslane,tamarind,hyssop,bergamot,gentian,cardoon,cassava,cherimoya,pomelo,chamomile
+    door_trial=r.sha(carts[elm.VERSIONS[1]]) in (marjoram_hall.m.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA,cumin.SHA,azalea_run.SHA,iris_pilot.SHA,lobelia.SHA,primrose.SHA,rosehip.SHA,redbud.SHA,verbena.SHA,sundew.SHA,jonquil.SHA,crocus.SHA,bluebell.SHA,heather.SHA,aster.SHA,petunia.SHA,anemone.SHA,nigella.SHA,lavatera.SHA,flax.SHA,calendula.SHA,alyssum.SHA,carnation.SHA,delphinium.SHA,periwinkle.SHA,dianthus.SHA,fuchsia.SHA,geranium.SHA,tulip.SHA,violet.SHA,zinnia.SHA,daisy.SHA,lily.SHA,amaranth.SHA,acacia.SHA,moss.SHA,purslane.SHA,tamarind.SHA,hyssop.SHA,bergamot.SHA,gentian.SHA,cardoon.SHA,cassava.SHA,cherimoya.SHA,pomelo.SHA,chamomile.SHA)
     if door_trial:
         marjoram_hall.verify()
     states=json.loads((r.TEST/'savegame.json').read_text())

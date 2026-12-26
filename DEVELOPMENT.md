@@ -1,5 +1,479 @@
 # Romancing SaGa 3 translation development
 
+## 2026-12-26 — Chamomile staged
+
+[Gallery](work/chamomile/index.html) · [Evidence](work/chamomile/verified.json) · [Build](docs/chamomile.md)
+
+Verified dd28897e and IPS 2a0fa44c on Pomelo. Both landing routes agree across 24,445 samples and 18 pictures after an assisted ship battle. The two warnings match their standalone controls over 3,381 samples each for default and edited names. All four earlier 4C0 passages remain intact. Nine additional Steam records, three additional scripts and 196 new markers passed the combined checks, including 27 save reloads and the patch round trip. The gallery link test passed. Pomelo passed 23 follow-up tests.
+
+Owner requested a pause after the ship checks for workflow discussion. Do not start a new batch until resumed. No workflow trial yet. The review from Jonquil to Pomelo found 506 distinct records added in 28 builds, 756 save reloads and 28 Thomas replays. The four files per build for composition, staging, report and test total 6,218 lines. These measures do not quantify billed usage. Launch is a separate verified ferry experiment. Further Faros, dolphin and Waxflower work is exploratory. The unopened account-label experiment in tools/teak_accounts.py stopped at an address ownership check before producing a ROM. Choose smaller free regions before resuming that study.
+
+## 2026-12-26 — Pomelo staged
+
+[Gallery](work/pomelo/index.html) · [Evidence](work/pomelo/verified.json) · [Build](docs/pomelo.md)
+
+Use tools.pomelo.read() for 8a793e05 and IPS 5b291235 on Cherimoya. Vanguard adds 18 records in 15 scripts. All 393 new markers appeared on screen. The 26 pairs covered 59,681 samples, 29 panels, the pub choices and both unlocks. Murder and at-sea branches use assisted flags. Bank 73 now has 3,271 markers. The two unarmed rows passed 4,615 paired frames, 1,256 with changes in the allowed areas. Sixty-six assisted requests cover draw and cancellation. Some synthetic calls shift within one frame. The two controller attacks, restores and rapid switching preserve combat state. The native split refresh can briefly show a mixed line. Thomas matched across 137,415 samples plus a later 66,609-sample comparison with 60 pictures. Save reloads, routing, the reader and exact patch application passed.
+
+## 2026-12-26 — Cherimoya staged
+
+[Gallery](work/cherimoya/index.html) · [Evidence](work/cherimoya/verified.json) · [Build](docs/cherimoya.md)
+
+Use tools.cherimoya.read() for 00475eb3 and IPS a51bbcba on Cassava. Ship events 4BE and 4BF add five Steam records and 97 markers, bringing bank 73 to 2,878. Ten ship visits agree across 9,876 samples and 30 pictures. Both routes preserve the ship rumble, party changes and return to control. The business title and Steam system 1310 prompt use the live name. The account labels and most of the minigame remain untranslated. Fourteen company types are provisional for polish. Mesen covered 28 combinations, 19 name tests, both cursor wraps, cancel and nine steps to the first contribution. A regression rejects stray ink from the longest name and ending. The combined build also passed the Thomas, palace, 27 reload, selector and reader checks and exact IPS reconstruction. Cassava passed fifteen follow-up tests.
+
+[The Cherimoya effort review](work/cumin/progress.html#estimate) moves the working estimate from 38% to 44% with the same weights. Since Iris the playable field ledger grew by 723 distinct Steam records and 295 scripts across 34 builds. The 5,997 indexed source records include remaster content and partial matches. The estimated 22% story effort is a judgment. The older Rosemary and Chervil reports retain their historical estimates. Cherimoya passed 18 follow-up tests, then seven more after the report change.
+
+## 2026-12-26 — Cassava staged
+
+[Gallery](work/cassava/index.html) · [Evidence](work/cassava/verified.json) · [Build](docs/cassava.md)
+
+Use tools.cassava.read() for c5e6b041 and IPS ba709ddd. Wilmington adds 18 Steam records across eight scripts, tested in 18 paired visits. Julian’s assignment, the shared farewell, the captain’s quarters and the noise below add five more across four scripts. All 33,379 escort samples and 35 pictures match the standalone trial. The extra mash tap is two ticks early and the following tap works. See [the timing notes](docs/cassava.md). Bank 73 has 2,781 active marks. All twelve Cardoon follow-up tests passed. The separate Company experiment 3e0841f4 passes [nineteen name cases](work/teak-trade/names/index.html), and the money, render times for unaffected messages and fixed text panels agree through Hans Trading.
+
+## 2026-12-26 — Cardoon staged
+
+[Gallery](work/cardoon/index.html) · [Evidence](work/cardoon/verified.json) · [Build](docs/cardoon.md)
+
+Use tools.cardoon.read() for fa1a9ffc and IPS 0609322a. The corrected Broadsword passed 166 Mesen draw pairs and 1,643 Snes9x video pairs. The long Thomas control matches Purslane across 137,415 ticks. The extension from 103,162 through 169,770 matches every sample and all 60 pictures. Retain the separate [failed dispatch](docs/bergamot.md) for diagnosis. All 13 Gentian follow-up tests passed. Business development currently shows [JulianA](work/teak-trade/question/dba08de5/add/board.png) in the prompt and two Company headings. The separate business experiment is still pending additional suffixes, timing and custom-name tests.
+
+## 2026-12-26 — Gentian staged
+
+[Gallery](work/gentian/index.html) · [Evidence](work/gentian/verified.json) · [Build](docs/gentian.md)
+
+Use tools.gentian.read() for d654ff7d and IPS 47dabdcb. Four workshop conversations add 12 records with all eight speaker choices in a single helper. Keep internal 76E out of coverage. The 36 paired replays include assisted recruitment and save-state returns. A fresh Stanley save matched across 8,192 bytes and loaded successfully. Bank 73 has 1,995 marks. The first three Pidona choices passed navigation and fundraising. The prompt, custom names in business and headings still need work. See also [the held Bergamot variant](docs/bergamot.md). Hyssop passed eleven follow-up tests.
+
+## 2026-12-26 — Hyssop staged
+
+[Gallery](work/hyssop/index.html) · [Evidence](work/hyssop/verified.json) · [Build](docs/hyssop.md)
+
+Use tools.hyssop.read() for ec788a41 and IPS 63360420. Six ship scripts bring nine new records and two earlier captions. Bank 73 now has 1,307 marked positions. Six routes match the standalone image over 16,330 frames, including an immediate repeat conversation. Twelve ticks separate two map transitions in 4BA. Control returns on the same tick. Retain the full original waits and note Steam IDs 48232 and 48240 for editing. The [polish log](docs/spacing-review.md) lists the reading intervals. Tamarind passed fifteen follow-up tests. From Hyssop, tools.replay_storage uses independent APFS clones for identical palace evidence only after fresh captures and full byte comparisons.
+
+## 2026-12-26 — Tamarind staged
+
+[Gallery](work/tamarind/index.html) · [Evidence](work/tamarind/verified.json) · [Build](docs/tamarind.md)
+
+Use tools.tamarind.read() for 64b0a1b4 and IPS 1e42777c. Sixteen new Steam rows in twelve Stanley scripts passed 25 paired replays and 27 panels. Bank 73 contains 1,110 marked positions. All 137,415 Thomas samples match Purslane after withholding Broadsword. In the rejected 6d0d301c, B44 broke at 58,500. Preserve that recording for diagnostics. The isolated Pidona [menu trial](work/teak-trade/index.html) 8c0da320 matches both normalized message traces and passes three regression tests. It is not included. Purslane passed ten follow-up tests.
+
+## 2026-12-26 — Purslane staged
+
+[Gallery](work/purslane/index.html) · [Evidence](work/purslane/verified.json) · [Build](docs/purslane.md)
+
+Use tools.purslane.read() for e87d14f2 and IPS 39514cb4. The first import resolves Cumin before the parent chain to keep the default Python recursion limit. The 11 Faros scripts add 15 records, including assisted war outcomes. The 23 paired visits check 41 panels, 325 marks and 65,537 samples. There are 7,069 marks in 75, 804 in 73 and 335 selector additions. All 735,749 routing probes and 27 reloads passed.
+
+The revised [palace fallback](docs/campanula-palace.md) keeps the old B4A behavior. All ten prior palace recordings agree. The 18 ordinary sword lists have two new commands and the assisted Mesen suite covers 135 requests. Both short Thomas logs match their longer counterparts. Their 529 changed samples include 475 already counted relative to Cumin. The updated total is 2,191 with no gameplay differences. Moss passed ten follow-up tests.
+
+## 2026-12-26 — Moss staged
+
+[Gallery](work/moss/index.html) · [Evidence](work/moss/verified.json) · [Build](docs/moss.md)
+
+Use tools.moss.read() for dec615fd and IPS c0420d93. Bank 73 holds the two cave scripts and both hesitant responses. The 804 markers bring the combined selector and marker test to 735,749 probes on 3,072 selectors. Each older edge sweep uses the active script marks for the added banks. Bank 75 keeps all 6,744 marks. The new reader has a second independent 147,912-case sweep. All 27 reloads passed.
+
+The [dark-room comparison](work/moss/index.html) verifies 20 variations and 31 initial probes. Raw controls differ on some lamp and prompt frames and one timer tick for three Julian spellings. The aligned controls all match. Compared with the separate English experiment, cumulative Moss agrees in 630 pictures, all 175,660 gameplay and input samples and every captured byte outside 14 stack addresses. The 43 records in four scripts replace two earlier partial translations. Acacia passed ten follow-up tests.
+
+## 2026-12-26 — Acacia staged
+
+[Gallery](work/acacia/index.html) · [Evidence](work/acacia/verified.json) · [Build](docs/acacia.md)
+
+Use tools.acacia.read() for b1499166 and IPS 9194e7d9. Three groups add 33 records in 21 scripts. The selector sweep covers 320 additions with 6,744 marks in 75 and 2,027 in 4F. All 670,213 probes and 27 reloads passed. The edge tests now derive the expected hit at 75:0FFF from the active Ryblov marks. The price reader retains the FE/FF name entries. The corrected default-name branch targets 67:A34D. See [the checks](work/acacia/index.html#names) across 93 assisted pairs. Reserve 75:EF58–F8F7 for this work.
+
+[Lily](docs/lily.md) and Amaranth stay experimental. The first new sword layer changes Katarina’s B4A trace. Its four diagnostic tests preserve the failure and exact screen match. Acacia omits this code and validates the complete previous battle reference. Daisy passed nine follow-up tests.
+
+## 2026-12-26 — Daisy staged
+
+[Gallery](work/daisy/index.html) · [Evidence](work/daisy/verified.json) · [Build](docs/daisy.md) · [Court](docs/larkspur-return.md)
+
+Use tools.daisy.read() for c475dc0a and IPS f845c847. The rebuilt 56C no longer needs the Geranium block or its 107 markers. Restore both from Fuchsia and replace its profile with the two chest entries. This leaves 6,002 markers in 75 and 299 direct additions. The two palace scripts and two chest scripts add seven unique active records. Sixty assisted chest pairs and fourteen palace visits pass, together with 27 reloads and 670,213 routing probes. Eleven focused tests passed. The earlier Violet follow-up passed nine tests.
+
+Zinnia cea10980 is excluded. The second sword command gate triggered on an earlier Julian row. Its Thomas replay disagreed at 80,950. Check the later campanula_order version against earlier command lists, the complete palace and all name and save controls. Keep the buyer’s new FD digit token in a separate experiment until the two existing FE and FF name paths have been rechecked.
+
+## 2026-12-26 — Violet staged
+
+[Gallery](work/violet/index.html) · [Evidence](work/violet/verified.json) · [Build](docs/violet.md) · [Rescue](docs/larkspur-rescue.md)
+
+Use tools.violet.read() for f6df97cf and IPS ef18c58a. Five scripts add 354 marks and 12 active records. The paired rescue matches the independent trial across 18,117 samples. Eight guard visits cover 36,624 samples and all 134 new guard marks. All 27 reloads and 670,213 routing probes passed, plus eight focused tests. The Geranium follow-up suite passed nine tests.
+
+Tulip 33447807 remains a failed experiment. The five-cell reader changed the return register in Khalid’s B49 fight at 52,746 and the subsequent campaign diverged. Its weapon edits do not belong to Violet. [Zweig’s draw](work/zweig-gate/draw/index.html) also changes on an override pointing directly to the original Japanese script. Only 5CF and 5D2 are active. Keep 5CC separate. In 5D2 the ellipsis stays in the same bubble. The final hold changes from 68 to 62 samples to preserve the original movement.
+
+## 2026-12-26 — Geranium staged
+
+[Gallery](work/geranium/index.html) · [Evidence](work/geranium/verified.json) · [Build](docs/geranium.md)
+
+Use tools.geranium.read() for c95ce86d and IPS b8f64cc8. The six scripts add 365 marks and 15 active Steam records. The combined trial matches the seven cave runs at f78965a1. The 24 paired chest checks include five refusals and three exact matches to the alternate fireplace frame. All 27 reloads and 670,213 routing probes passed. The previous Fuchsia follow-up suite passed nine tests.
+
+[Zweig explanation and refusal](work/zweig-gate/safe/index.html) pass in isolation on Fuchsia. The first explanation leaked an extra 00 after 5CF because its selector included the storage separator. Use the event end saved before appending the separator. A separate 5CC trial matched menu frames but changed the randomized bracket. The original draw reads 2137, 213E and 213C in C5:F66A. Keep registration out of the combined image while investigating. The B74 plural helper still adds 達 after setting just F319 to 1, so a party-count edit alone does not prove a solo route.
+
+## 2026-12-26 — Fuchsia staged
+
+[Gallery](work/fuchsia/index.html) · [Evidence](work/fuchsia/verified.json) · [Build](docs/fuchsia.md) · [Monika](docs/larkspur-monika.md)
+
+Use tools.fuchsia.read() for 973a2030 and IPS a116d720. The 19 records touch nine scripts, including the earlier translation in 4A0. All 670,213 routing probes and 27 reloads passed. The three sets of emulator comparisons cover 101,208 paired samples. Monika’s palace branch uses assisted party roles and retains Julian’s room sprites. Eight voices at the Pidona door use four different story stages. The two routes to Westos Forest and the one to Kyrdlund grant the map on the same samples as before. The bar opens its menu at 29,417 in all four cases.
+
+## 2026-12-26 — Dianthus staged
+
+[Gallery](work/dianthus/index.html) · [Verification](work/dianthus/verified.json) · [Build](docs/dianthus.md) · [Brunnera](docs/brunnera.md)
+
+Use tools.dianthus.read() for 7e842e8f and patch a962da74. The forest and dream overlays add 447 marks and 16 Steam records. The three original English lines of 49F stay in place so four selectors change but only three more scripts count. The combined controls use forest-complete for both callers and the original Delphinium doorway for the assisted Muse encounters. Periwinkle passed its additional nine tests. Dianthus passed 16 focused tests, the combined gallery check and 27 reloads.
+
+Brunnera first revealed 25 early red Goblin targets on the cold Thomas route. The legacy control originally expected 1,537 whole-memory changes relative to Cumin. The extra 600 came from exactly 25 groups of 24 frames, so the first staging attempt stopped. The second requires the entire 137,415-sample control on each image to match that image’s longer replay prefix. It checks every changed row against the 25 measured intervals before accepting the new total of 2,137. No allowance for other changes. Six unused formations show a one-scanline difference in the Mesen test. Keep those cases in the final timing pass.
+
+## 2026-12-26 — Periwinkle staged
+
+[Gallery](work/periwinkle/index.html) · [Verification](work/periwinkle/verified.json) · [Build](docs/periwinkle.md) · [Monika](docs/larkspur-quarters.md)
+
+Use tools.periwinkle.read() for 6b0e76f3 and IPS 9815c676. The three groups add 432 marks and 34 active records in 17 scripts. All 27 reloads, 670,213 probes, 15 focused tests and the report check passed. The previous Delphinium follow-up suite passed 14 tests.
+
+Verbascum 2d72e7f2 adds one more draw delay than the initial diagnostic on all seven menus. This restores every choice clock. The 36 one-frame taps distinguish longer greetings at Great Arch and Zweig. Record the alternative trip to Ache with an earlier shot because two stationary arrival images trigger the recorder’s repeated-frame guard. The two story writes in 8BC happen during the extra pages. Only the two documented nibbles differ until the closing pause. The paired pub tests include repeat visits. Later work on 49F should treat the palace comparison as the control.
+
+## 2026-12-26 — Delphinium staged
+
+[Gallery](work/delphinium/index.html) · [Evidence](work/delphinium/verified.json) · [Build](docs/delphinium.md) · [Lance](docs/larkspur-lance.md) · [Travel plans](docs/larkspur-cross.md)
+
+Use tools.delphinium.read() for 2988228b. The IPS is 322f3622. Four groups added 606 marks and 35 active records in 12 scripts. Exclude 49430, 49798 and 49830. The combined controls verify 36 pub visits in Loanne and 13 pairs for Pidona and Yarmouth. All 670,213 probes and 27 reloads passed. Fourteen focused tests and the combined report check passed.
+
+Hyacinth 1d17f520 put the Lance grant at 41,461. Reducing the padding to three skips restores 41,460 in 5853dd32 and Delphinium. Recreate the reference fire frame with tools.hyacinth_check.fire() on a fresh capture set. The extra press for the Steam page turn leaves 32 pixels one frame behind with no other exit difference. Child contact occurs at 40,554. The later trader and repeat discovery use assisted flags. The unchanged Pidona reply 8B9 is a separate target.
+
+## 2026-12-26 — Carnation staged
+
+[Gallery](work/carnation/index.html) · [Evidence](work/carnation/verified.json) · [Build](docs/carnation.md) · [Thomas and Sarah](docs/larkspur-table.md) · [Haworthia](docs/haworthia.md)
+
+Use tools.carnation.read() for 4acd8f5f. The patch is 0de9591a. The combined overlays give 24 additional active records in six scripts. Count 19 for 484 and leave the two pure stops out. The ordinary rescue skips 484, so this build also checks five separate visits and the recruitment flag. The new Pidona street branch tests and 260 changed battle frames passed. All 29 assisted speech cases and 27 save reloads passed. Alyssum finished 24 additional regression tests after its 14 focused tests.
+
+## 2026-12-26 — Alyssum staged
+
+[Three locations](work/alyssum/index.html) · [Results](work/alyssum/verified.json) · [Build](docs/alyssum.md) · [Fullbright](docs/foxglove.md) · [Loanne](docs/larkspur-pub.md)
+
+Use tools.alyssum.read() for c750043a and IPS 203a0128. Forty new records and 18 scripts include the first business contract, two bartender menus and the town conversations. The shared controls passed 670,213 routing probes and 27 reloads. Fourteen focused tests passed. The new combined control checks use a shared recording function for subsequent batches.
+
+Lupine’s first Seahawk menu opened four ticks early. Four additional draw steps restore tick 29818. The controlled 622 and 623 branches read the low nibble of F46A plus D9 divided by two. Set F4D6 to 04 at the assisted checkpoint to take 621 and 628. Both party outcomes at this bar leave two companions together. Loanne separately tests losing a companion. The final fire comparison uses an additional two-tick offset capture. The source scan of the original map records and event bodies still leaves the pub scripts 634 and 635 unexplained. No extra caller was inserted. The Myules clue is logged in docs/editorial.md.
+
+## 2026-12-26 — Calendula staged
+
+[Comparisons](work/calendula/index.html) · [Results](work/calendula/verified.json) · [Build and verification](docs/calendula.md) · [Daphne timings](docs/daphne.md)
+
+Use tools.calendula.read() for beecfab8. The IPS is af6a50a1. Four assignments add six records and 80 markers. Each layer has its own control and both composition orders produce the same image. The 169,771-tick power-on walk and 111 assisted combat pairs include the recruit fallback. The compact 56-pixel Firespit box preserves the flame. Reject 21d4ccbc and the earlier aligned diagnostic because an out-of-range BNE skips two fallback requests. Use tools.daphne.compact only. The first verification began before legacy save capture finished. Both recorder jobs finished cleanly before the successful full rerun. The shared field checks now take explicit expected marker counts.
+
+## 2026-12-26 — Flax staged
+
+[Full gallery](work/flax/index.html) · [Combined checks](work/flax/verified.json) · [ROM, IPS and reproduction](docs/flax.md)
+
+Flax 644a4cda adds 35 distinct records and 13 scripts. The 25 first-visit records include six already counted. Bank 75 now serves 54E and 521–526. Both halves use the existing live-name path. Town lines add 272 markers in 4F. The other 13 visitor checks against Lavatera kept all 76 panels. The power-on replay includes the introduction, three fights and the return to Old Town. The first route repeated a screenshot after enemy movement diverged. Only the return walk after the third victory needed adjusting. Each entrance state reproduces its own route on both builds. Separate the seated test at 150060, when the walk starts moving north. The earlier development logs remain for reproducing the original trials.
+
+Use tools.flax.read() as the new parent. Rebuild with tools.flax.build(). The evidence for the new bank includes 670,213 routing probes, a 27-reload save matrix and the IPS round trip. Check the four assignment scripts against a control with the battle work already applied. Check the battles against a control with the assignments already installed.
+
+## 2026-12-26 — Lavatera staged
+
+[50 captures](work/lavatera/index.html) · [Results](work/lavatera/verified.json) · [Build](docs/lavatera.md) · [Taftan flag and speaker checks](docs/taftan-square.md) · [Battle timing](docs/dogrose.md)
+
+Use tools.lavatera.read() as the verified parent. Lavatera 41ea470e and IPS e9fb2e9f add 18 records and 13 field scripts. The combined build matched the earlier 553 and Loanne trials over 46 paired visits. The nine new speaker references use a guarded fallback. The 4F checks now cover 1,755 markers. The Dogrose comparison runs both versions with the dialogue included and reaches both encounters. The paired field evidence, 27 save reloads and IPS round trip passed. The first verification ran ahead of the save recordings. The complete rerun passed after they finished.
+
+### Bank 75 trial and Thomas’s story
+
+The first reader slowed misses in bank 43. The revision branches on carry from the EF comparison and leaves the EF and higher paths at their old timing. Both halves use 6B:0B24 for live-name templates. [Mesen results and both sets of 14 Help replays](work/cosmos/live/results.json) cover all cursor values, blank and full bitmaps and 165 marks in each half. Keep this separate from Lavatera until exercised on real dialogue.
+
+The first 54E draft drew white blocks for the name and wrapped full-width lines twice. The revised trial routes through the live-name compositor. Removing an extra window clear before 66437 fixed stale tiles when the children interrupt. The two torch animations match the earlier cartridge four frames earlier at 146320 and 147420. work/firefly/timed is the isolated comparison on Nigella. All 132 panels and 42,332 paired gameplay samples passed. Recheck on Lavatera including 553. The [town conversations](work/foxglove/residents/index.html) are also ready for a combined trial. Hardware remains deferred.
+
+## 2026-12-26 — Nigella staged
+
+[Comparison](work/nigella/index.html) · [Results](work/nigella/verified.json) · [Checks](docs/nigella.md) · [Spacing](docs/spacing-review.md)
+
+Use tools.nigella.read() as the next parent. Nigella d5c3071f and IPS e50bfee3 add 25 distinct Steam records across 11 additional scripts. We changed 12 scripts in total. The earlier two replies in 554 count once. Steam 52332 in 447 leaves the short-window queue, now 152 candidates in 71 scripts. See [Old Town](docs/foxglove.md) and [Loanne](docs/orchid-staff.md) for the isolated layers. The data-only join uses 702 new markers in bank 4F. Mesen checked 74,184 cursors and 276 name edges.
+
+The [rescue](work/nigella/index.html#palace) uses both builds’ own opening recordings with no actor or flag edits. tools.gon_run.inputs() includes controller chords for the jumps. Resume at work/nigella/d5c3071f/journey/trial/s169770.bin with the corresponding trial.keys prefix and w169770.bin. Thomas has returned to map 010 with 2,624 aurums. Check Charl, エイミング, かまいたち and 鬼火 on the way there. The alternate 553 visit, 54E, 44F, Taftan square, and the Dogrose battle trial remain outside this build.
+
+### Orchid source recovery
+
+While creating the palace staff tool a parallel edit overwrote the existing untracked tools/orchid.py. The original Python source was unavailable. We reconstructed it from the surviving assembly, checks, notes and neighboring code. The new work uses tools/orchid_staff*.py. All 25 earlier regression tests passed. A fresh replay produced the original 56a51c759e6b7166cd17249e84ca5adcb1f7faff31eb2b7eefeab8d000d22080 image. Both sides’ screens.z, memory.z and boss.tsv matched work/orchid/final byte for byte. See [fresh checks](work/orchid/recovery-replay/results.json). This verifies the recorded behavior. It cannot establish textual identity with the lost module. Check existing filenames across the entire workspace before a new namespace and create new files exclusively.
+
+## 2026-12-26 — Anemone staged
+
+[Paired screens](work/anemone/index.html) · [Checks](work/anemone/verified.json) · [Route and source](docs/anemone.md) · [Spacing log](docs/spacing-review.md)
+
+Use tools.anemone.read() as the verified parent. Anemone b23a108e and IPS d1c530d5 add seven Steam records across 57C, 57D and 57E. Field coverage is now 949 records across 345 scripts. The 4F marker count is 360. The next aligned position is 4F:8B80. The 17 [release checks](work/anemone/release-tests.log) and six [progress checks](work/anemone/progress-tests.log) passed.
+
+The batch started around 02:36 EST. An initial forced 57C in the bedroom produced a black screen because 10 01 needs the palace map. The controller route reached the actual palace exit around 02:42. Step 6 revealed 57E and Steam 52828. The first trial moved Thomas back three frames late. The final script starts the movement between the seventh and eighth English blocks and now matches all positions and movement times. Both sides return control at 141196. The two cold runs, three palace exits and eight assisted replies were followed by full compatibility tests from 02:46 until staging around 02:50. No owner wait.
+
+Use tools.anemone_palace.approach() for the palace. Continue from frame 140762 with stage 6 for dungeon exploration. The bedroom tests give a child the native 57D interaction. They do not cover reaching Gon inside the palace. Both 57C returns and the 57E refusal are real gate triggers. Charl’s English thanks keeps all three Steam pauses, adding two advances at 141190 and 141370.
+
+The [palace exploration](work/anemone/path/replay.py) reproduces the entrance hall on Anemone. It changes only F4C5 to 46 at the checkpoint. Go up until 142471, wait 90 frames and follow the recorded left staircase past the enemies to map 019 at (104, 168) by 143029. [Hall checkpoint](work/anemone/path/staircase/t143044.png) · [inputs](work/anemone/path/staircase.keys). The top of the left stair appears to stop at (192, 104). Explore the east side or the central route. The earlier scratch probe in work/anemone/path/probe.py loads Petunia, so use Anemone for new traces.
+
+## 2026-12-26 — Petunia staged
+
+[Comparison](work/petunia/index.html) · [Evidence](work/petunia/verified.json) · [Battle timing](docs/bluebell-battle.md) · [Build and tests](docs/petunia.md)
+
+Use tools.petunia.read() as the parent. Petunia c403c1ce and IPS b742c8d6 add 47B and seven Yarmouth battle placements on Aster. The fields now cover 942 Steam records across 342 scripts, up 39 records in nine more scripts since Jonquil. The corrected overlay isolates the two Bluebell failures. The previous palace recordings and the 214,724-frame Sarah approach agree. Both layer orders agree. All 6,067 continuation frames across three visits preserve gameplay. The 200 changed battle frames and seven CPU samples during transfers are recorded. Keep the mismatched battle requests that cross one scanline in the regression suite.
+
+The 4F bitmap now contains 159 marks. The next free script byte is 4F:8714. Reserve through 6B:0CBF for live Sinon. A bank comparison at 54:2180 uses the existing accumulator on the way to 55:6003. Mesen verified 824 cases plus the name and marker sweeps. The integrated replays began around 02:28 EST and the ROM and IPS were staged around 02:33. The 27 reloads passed. Owner spacing review is deferred to polish.
+
+The [18 focused tests](work/petunia/release-tests.log) and [three progress tests](work/petunia/progress-tests.log) passed. For the next Old Town investigation, trace the callers of 57C at FB:8370 and 57D at FB:83E4. The candidate list shows 52726, 52731 and 52741 but omits the timed 52739 ellipsis, the eight hero variants in 52747 and the nearby 52698 thanks. Check the interpreter’s 0B substitutions and all speakers before counting the exchange.
+
+## 2026-12-26 — Aster staged
+
+[Review](work/aster/index.html) · [Full comparison](work/aster/c4c7c3e1/sisters/index.html) · [Verification](docs/aster.md) · [Layout choices](docs/spacing-review.md)
+
+Use tools.aster.read() as the new reference. Aster c4c7c3e1, IPS d252f022, adds 47C and 47E on Heather. The pair adds eight Steam records, bringing coverage to 940 distinct field records in 341 scripts. The 214,724-frame approach matches on every frame and all 15 images. Eight controller continuations and six assisted name cases bring the total to 257,114 frames per cartridge. The name remains attached to the question mark across the stock, typed and extreme-width cases. The 128 text panels, 12 manual waits, two decisions and two companion paths passed.
+
+Primula is active in this image. The 4F table in 74:41D0 has 144 marks. The one guarded 4F5C at 4F:85A1 chains from 6B:0A87 through 6B:0B00. The terminal stock jump is at 6B:0B1C. The reader at 54:20F4 takes the 4F template route through 6B:0B24. See [the study](docs/primula.md). The 276 new dispatch tests, all 4,713 earlier paths and both CPU sweeps passed. The save checks include nine writes and 27 reloads. No Bluebell battle changes are present.
+
+The Sarah study began around 02:01 EST alongside Heather. The combined replay began around 02:16 and the pair was verified at 02:22. No owner wait. Use the recalibrated Sarah route in tools.crocus_sisters_run for future battle checks. Follow up on 47B and Steam 49652 and 49664 separately. Its native place code 3B 0A at FB:29F3 inserts Sinon. Keep both branches to 47C and replay both companions.
+
+## 2026-12-26 — Heather staged, Bluebell held
+
+[Heather gallery](work/heather/index.html) · [Results](work/heather/verified.json) · [Bluebell diagnostics](work/bluebell/index.html) · [Layout log](docs/spacing-review.md)
+
+Heather 01cee513, patch 7ae1e040, uses the bedroom-only control from Bluebell. The final Shadow reply is 102 pixels wide on a single row. The previous attempt scrolled its first word away. The two FB entries retain the original guards. The five scripts add 14 active records, for 932 in 339 scripts. All 12 new room visits, 91 previous government visits, 4,713 dispatch cases, 10 palace comparisons, 12 workshop cases, Thomas’s kitchen, the outpost and 27 reloads passed. The full release procedure is in [Heather](docs/heather.md).
+
+The first bedroom study began around 01:50 EST in parallel with Crocus. The corrected combination began at 02:05. Bluebell 046863d9 passed all 200 changed Yarmouth frames but shifted RAM in two palace recordings at 27,211–27,436. No observed party, clock, input or picture change on those routes. On Sarah’s route the first difference was at 59,817, the clock changed at 63,830 and the random cursor at 63,900. The same inputs later missed a turn. The intermediate Safflower trial reproduced the Bluebell forest trace including the missed turn with its additional reader installed. These are diagnostic builds only. The revised battle overlay must check the earlier 153D request FD:2DA6 and the 1597 fallback FD:0F00.
+
+The separate bedroom run began around 02:15. The verified pair was staged at 02:21. The first general regression group passed 44 checks. No owner wait. The next speaker guard can chain at 6B:0A87. Hardware remains deferred.
+
+## 2026-12-26 — Crocus staged
+
+[Comparison](work/crocus/index.html) · [Proof](work/crocus/verified.json) · [Details](docs/crocus.md) · [New storage](docs/primula.md)
+
+Crocus 78d4b0f5 and patch 280053e8 add 15 visible Steam records in 560 and 561 after excluding the earlier greeting and a bare pause. The original bank 43 copy stays intact. Six paired runs, 188,100 frames per side, 115 panels and the two alternate callers passed. A seven-frame input adjustment matches quest updates exactly on the main route. The shared-input test also checks the original timing through convergence.
+
+Work overlapped from about 01:49 to 02:06 EST. The combined pilot started at 01:59. An initial cross-bank assertion at 02:04 failed on exactly two positive hits at 4D:B901. That is a new block in 561. The check now derives the 4D and 4F edge answers from the compiled positions while retaining all other baseline results. The separate [Primula trial](work/primula/final/index.html) reproduced all Help screenshots and has no effect on the Crocus count. No wait for owner decisions.
+
+Investigation of 634 and 635 found no matching direct calls in the scanned F8 map data or the original event ranges. F8:05F8 is part of an ascending pointer table, and the hit in 554 straddles two instructions. An indirect route remains possible. The saved field traces instead exposed 47C in a Sarah branch at 79,620. Future work should retain custom names and test both recruitment answers.
+
+## 2026-12-26 — Jonquil staged
+
+[Comparison](work/jonquil/index.html) · [Evidence](work/jonquil/verified.json) · [Checks and reproduction](docs/jonquil.md) · [Spacing review](docs/spacing-review.md)
+
+Use tools.jonquil.read() as the parent. ROM 9853717c and IPS c593adf6 join government 2901d9d7 and Robin 65fbaeba in either order. The two held cases from Marigold now pass. Net gain of 21 active Steam records in eight scripts brings the field totals to 903 and 333. The 43 product labels and three battle bubbles are separate. Normal access to the two exceptional item IDs still needs checking. The earlier unassigned proposal and deliberately invalid item IDs retain native lookups.
+
+The government overlay retains native conditions in seven scripts and uses a guarded 4F5C only when a message is active. The tax refusal is the one new direct selector. tools.azalea_routes now checks distinct ranges and markers for both kinds of call. Seven native addresses, 631 new marker positions, all six previous 4F5C calls and 3,667 dispatch probes are covered. The current fallback is at 6B:0967. Future Fatima studies must retain this chain. The original standalone Fatima reader and shifts in work/vervain did not establish a matched downstream forest fight. Do not transfer their hooks into a playable build.
+
+On the corrected trial, all 91 government cases reproduce the separate captures. All 53 earlier development purchases retain their complete traces and 318 pictures. The outpost test returns at 142,578 and matches all 15,700 frames. Robin preserves the previous filter, prior battle callers and all five earlier palace traces. The 27 additional palace samples match on CPU state and complete work RAM. Six artificial rejections shift by one scanline within the same frame. Real announcements retain 32 frames and the [chosen spacing](work/jonquil/9853717c/speech/index.html).
+
+The fixes overlapped the Sundew work from about 01:24 EST. The combined pilot began around 01:41. Parallel recordings ran until 01:46. The private pair and comparison were staged around 01:47. No wait for owner decisions. The previous handoff and palace failures remain reproducible. For the next field groups, keep 560 separate until its automatic sequence is timed and check the pub pair 634–635 against the unconfirmed trigger in [Freesia](docs/freesia.md). Other battle sightings include Tumble FD:2DC4 and Warbat at actor 15A6.
+
+## 2026-12-26 — Sundew staged
+
+[Comparison](work/sundew/index.html) · [Results](work/sundew/verified.json) · [Checks and reproduction](docs/sundew.md) · [Held trials](work/marigold/index.html)
+
+Use tools.sundew.read() as the parent. ROM 3c8607d7 and IPS 381dc034 include Pidona story c4e0de1c, dream 4e9d65c1 and Lightspeed 1d9c6c03. The three controls are 03399a03 without the bedroom changes, af4d0ffb without the dream, and c72a3eb5 without Lightspeed. Net gain of 33 Steam records and 22 scripts, reaching 882 and 325. The title counts separately. The two Pidona studies overlap on the walk and handoff. Their 361,378 frames per side include repeated visits. Six street conversations use ordinary controls. Flag-assisted visits cover the later quest, three answers, eight voices, the recruitment offer and party size. In 570 the extra drawing frame leaves the 132-frame hold intact. The translated handoff matches the independent dream trace through 145,499. The control’s four extra stack differences at that sample are checked explicitly.
+
+Work overlapped Verbena from roughly 01:12 EST. The first combined image at 01:20, 4d5f1b84, changed earlier palace memory despite identical pictures. Removing the three speech bubbles restored all five focused replays. The second image at 01:26, 363577c1, exposed dormant government checks in 95E and 959. At 01:34, extending the outpost fight to 152,000 reproduced a 533-frame early return. The government-only control agrees with that failure. Both trials stay out of the build folder. The original Loanne tests stay strict. New tests in tools.marigold_council check all 15,700 frames, RAM samples and ten screens. The [spacing log](docs/spacing-review.md) keeps the preferred bubble positions for polish.
+
+Sundew recording began about 01:35. Combined verification finished at 01:40 EST after replaying the earlier and new branches, checking the save matrix and regenerating both exports. The first verifier used the previous room’s exact memory differences during the new 570 handoff. The corrected comparison pins the changed direct-page byte and four stack bytes, plus the complete observed traces. No owner wait or hardware test. Continue with an active-message-only dispatch for the government and a narrower speech reader.
+
+## 2026-12-26 — Verbena staged
+
+[Combined gallery](work/verbena/index.html) · [Evidence](work/verbena/verified.json) · [Method and remaining issues](docs/verbena.md)
+
+Use tools.verbena.read() as the next parent. ROM 613cb629 and IPS d05da320 contain House Claudius 5ae28cc3, Lotan ca136c10, development 1b334894 and Warbat 5fdc72f5. The builds omitting House or Warbat are 86fe5b00 and 531b28d4. The 11 household records and six development messages bring coverage to 849 active Steam records across 303 scripts. The 41 development items reuse their existing Steam names. Battle titles are separate. The 4D bitmap now has 2,567 marks. Household uses B9D0–C3A2. Development uses A310–AA4E and AB70–B002.
+
+The Pidona study started around 00:36 EST, the kitchen investigation around 00:44 and the development and attack trials around 00:49. The first kitchen version passed long playback but failed a mode-16 synthetic fallback. The replacement limits the timing change among allocated text to 84B and guards every selector. The [reader study](docs/lotan.md) includes the synthetic timing exceptions. The first development replay cleared two unrelated bytes in both fixtures. The repeated 53 pairs preserve the original rating and return the same purchases and screens.
+
+The combined pilot started at 01:03. The matrix ran from about 01:05 to 01:09. The first matrix check expected a separate bank folder. We recorded a second independent sweep there and verified it agrees with the one under repair. The bank-55 8FFF test correctly detected 16 extra master clocks in the inactive fallback. The new explicit kitchen profile checks that exact cost, every unrelated prior timing tolerance and the complete 57,360-case trace. It rejects any new selector in the affected unused span. Existing builds keep the prior clock test. Pass kitchen=True to the Quince probe and Iris matrix on Verbena descendants, run lotan_check.selector on the combined selector table, and retain the separate repair/clocks captures. No hardware or owner wait. Staging completed at 01:11. The 22 isolated repair, component and reader tests passed in 45.4 seconds. The final 12 integration, coverage and progress tests passed in 88.7 seconds. All three retained Cumin pictures and all four isolated repair pictures of the long Thomas run match the new captures.
+
+Current follow-ups are Pidona Old Town, government threats and the separate right-aligned Lightspeed title and Robin announcements. Keep the earlier Fatima closing-page trial separate. The latest 42-bank experiments remain in work/lotan outside the accepted kitchen folder. Do not ship the earlier full or split variants. Keep the reported unassigned product case and the Japanese historical battle captions in the backlog.
+
+## 2026-12-26 — Redbud staged
+
+[Gallery](work/redbud/index.html) · [Combined evidence](work/redbud/verified.json) · [Verification](docs/redbud.md)
+
+Redbud 27adfede and its IPS cca8899d follow Rosehip 559cf439. The build applies Domestic and Diplomacy a6160d53 to Rosehip, yielding 0f4889c5. Military yields 03a994bd. The Pansy name layer produces the final image. The field total rises by 54 distinct active records and 28 scripts to 832 and 293. Count the four new battle labels and disabled Steam event 54385 separately. The combined marker count is 1,331. The price and early B timing findings are in the verification notes.
+
+Policy and Pansy began around 00:27 EST during Rosehip. Military work followed around 00:36. The combined pilot began at 00:46. The safety matrix ran from 00:49 to 00:53. An early export check stopped on a missing save receipt while that test was running. The complete run staged both files at 00:54. The first marker test assumed a separate markers55 folder. It now compares the four actual marker traces, with the separate high-edge fixture covering 55. The 35 component and offline tests passed in 40.9 seconds. The 13 combined, parent and progress tests passed in 96.8 seconds. No owner wait. These intervals overlap.
+
+[Thomas’s replay](work/lotan/kitchen/index.html) identified inherited drift from the Lotus name handler. Keep the first attempt with the invalid fallback out of all builds. The narrower replacement in [Lotan](docs/lotan.md) preserves the current meeting and restores the kitchen timing. The remaining work includes the approved Fatima pauses and separate Nora timing review. Leave hardware validation deferred.
+
+## 2026-12-26 — Rosehip staged
+
+[Gallery](work/rosehip/index.html) · [Combined evidence](work/rosehip/verified.json) · [Verification](docs/rosehip.md) · [Quince reader](docs/quince.md)
+
+Use tools.rosehip.read() as the next parent. The private ROM 559cf439 and IPS 7aa8aa3d include the corrected Quince reader 4c36eec3, the Divine Order layer from b65b7f79, advisors 9e02f5c7 and Oleander commands 04bb3641. The original Quince study is retained for the dialogue comparison. Its extra 54 master clocks on 5F4 were removed before integration. The new probe checks all 114 addresses of that event at four depths and all cursors in 4D. The 4D layer occupies 3,836 script bytes, including terminators. The earlier 510 selector has changed once, so the 26 Pidona and 11 Loanne records add 36 new IDs and 17 more scripts.
+
+Oleander ran from about 00:07 to 00:26 EST alongside Primrose and this batch. The reader work began around 00:14. The first combined pilot started around 00:25. It passed the 54,350-frame square battle comparison and the 32,830-frame workshop route. The save matrix ran from about 00:27 to 00:31 while the remaining story and menu branches were recorded. The first staging check caught a control recording being refreshed with an extra screenshot. After it finished, all 28 Pidona and 35 government visits passed. Staging finished at 00:34. The 28 combined and parent tests passed in 93.7 seconds. Seven additional Pidona tests passed. A link audit found a broken method link in the nested battle gallery. The generator now computes its relative path and the new test checks all 50 links in that gallery. There were no owner waits. Do not add overlapping intervals when comparing throughput.
+
+The [next policy trial](work/hibiscus/policy/aligned/index.html) is separate. tools.redbud.council() applies a6160d53 to Rosehip and yields 0f4889c5. Its combined 869 markers passed the 74,184 Quince checks. Keep its 32 records out of the playable totals until that release passes. Leave private hardware validation deferred.
+
+## 2026-12-26 — Primrose staged
+
+[Combined trial](work/primrose/index.html) · [Safety and route evidence](work/primrose/verified.json) · [Coverage notes](docs/primrose.md)
+
+Primrose remains available via tools.primrose.read(). The private ROM 2efd2de3 combines the workshop cc177ac2, Help 3c09240c and the Narcissus return fix a6e5a6df rebased on Lobelia. The IPS f7938808 reproduces it. Growth is 29 Steam workshop records across four scripts and three Help records across three scripts, plus 15 separate battle positions. The command comparison builds the two dialogue changes before adding the Defend layer.
+
+Work on the workshop began around 23:55 EST while Lobelia was in testing. Combined verification began around 00:08. The 32,830-frame workshop and 54,350-frame Yarmouth recordings ran first. Both agreed exactly. The matrix and battle recordings followed once those paths passed. Staging finished around 00:13 with no owner waits. All 28 focused tests passed in 76.479 seconds. The original Help prototype inserted a second newline after an automatic wrap. It was already corrected in the combined candidate. Two lights returned one frame apart under maximum ratings. Keep the separate assisted and unassisted limits in the report.
+
+## 2026-12-26 — Lobelia staged
+
+[Playable comparison](work/lobelia/index.html) · [Check results](work/lobelia/verified.json) · [Polish decisions](docs/spacing-review.md) · [Regression study](work/lobelia/diagnosis/index.html)
+
+Use tools.lobelia.read() for the next integration. The private cartridge e6a300de starts with Iris a3443179. Three batches added 42 distinct Steam records across four more scripts, reaching 710 and 241. Kalmia finished two already counted scripts. Hibiscus added 26 labels across four more. Keep three numeric format strings and Jasmine’s five battle commands separate. The patch f239c6d8 reproduces all 8 MiB from clean Japanese Rev 1.
+
+Work overlapped Iris packaging from roughly 23:32 EST on December 25. First combination around 23:53. The early government dispatch changed the subsequent battle on f2a03e1d. A threshold check on 9ffdb831 changed an earlier B6C call and the replay missed the inn. Both kept their recorded failures. A test initially counted the 391 existing low-bank marks in the 705 new ones. The corrected test checks the low bank byte for byte and counts the upper bank separately. The 132-clock version passed the Yarmouth run around 00:00. All 54,350 frames match the reference, including the full memory hashes. The compatibility matrix finished at 00:04 and export around 00:05. No waits for the owner. Two compatibility runs on failed candidates were avoidable. Run the most sensitive controller path first on future combined images. These runs still differ too much in scope to claim a throughput increase.
+
+The [second pilot](docs/lobelia.md) passed 12 boots, 3,072 selectors, 473,605 cursor tests, 12,288 extra edge cases, nine save writes, 27 reloads, 171 save screenshots and six imports. The 53 government cases are assisted. The Yarmouth route reaches a defeat. A victory remains open. Twenty-two component tests passed in 46.185 seconds. A separate 22-test integration, patch and reporting run passed in 79.678 seconds. The six main reports and notes passed 164 file and fragment link checks.
+
+The separate [Narcissus replay](work/narcissus/lobelia/index.html) now passes on e6a300de. Use tools.narcissus.apply on Lobelia for a6e5a6df. Five pairs cover 15 positions and 16,854 frames. Pidona workshop and government Help are next. The workshop uses the Kalmia parent and 55:B900–DC37 including masks in the unused sections, a jump through 55:6070 and the first section of the bank 55 bitmap. Reserve 55:EA90–EEAF and 6C:A632–A6B5 for government Help on Lobelia. Compare every edit to the appropriate parent before combining. [Fatima’s earlier relocation](work/fatima/index.html) has a negative regression test. It changes a later battle and stays out.
+
+## 2026-12-25 — Iris staged
+
+[Private build](docs/iris-pilot.md) · [Final polish log](docs/spacing-review.md)
+
+The user chose four pixels for Robin’s laugh, then delegated future spacing decisions to the team until final polish. Record comparisons there. The user deferred hardware checks to a later milestone. Iris a3443179 passed the targeted replay and nine edge captures, and its IPS reproduced the reviewed image. The initial safety matrix belongs to dfbed6e4. Preserve both sets of evidence and carry the four-byte adjustment forward when joining work based on the pilot.
+
+## 2026-12-25 — Iris pilot
+
+[Visual report](work/iris-pilot/index.html) · [Measurements and timings](docs/iris-pilot.md) · [Timed lettering](work/freesia/beats/index.html)
+
+Three independent candidates applied without overlap in either order. The joined cartridge dfbed6e4 passed boot, save, event routing and all three focused checks. Added 67 records across 18 additional scripts in about 17 minutes through joined verification. Twenty-two regression tests passed in 66.182 seconds. The remaining laughter choice affects four bytes. Preserve the baseline image for comparisons. The separate 847 relocation drew the correct text on five name and speed cases, but the forest outcome changed. It has not been merged.
+
+## 2026-12-25 — Private Azalea build and first combined pilot
+
+[Build and save checks](docs/hardware-azalea.md) · [Battle comparison](work/azalea/paired/index.html) · [Dahlia repair](work/dahlia-fix/narrow/index.html)
+
+The pilot began around 23:14 EST. The user selected Sorrel AB and four button pauses for Fatima. Both Sorrel choices were in Azalea. The approved standalone tavern scene conflicts with the Loanne allocation. It remains separate. The first attempted move into bank 42 loses the Naj Desert lettering and misreads the live name branch on tick 2667. Keep the failed recording for comparison.
+
+The first Dahlia B image changed a Lobo fallback and delayed Thomas’s encounter. Keep its failed captures. The narrower selector restored the routes. The corrected candidate passed five focused tests in 10.385 seconds. Thomas’s entire recording matched, and the two panel changes affected 1,951 of 22,124 frames. Its separate Snes9x save and reload captured identical data and screens to Azalea. No new field scripts.
+
+Azalea passed 12 cold starts, all 3,072 event selectors, 473,605 marker probes, nine save writes and 27 reloads. The new verifier compares source compiler output for all 54 changed event slots against the fresh Mesen traces. The first save check used a pre-Catalpa Funds reference for the new hash. After confirming that all 171 matrix screenshots matched Cumin, registered Azalea with the existing compact Funds and door checks. The original 4 MiB build is untouched. The new private ROM and IPS went into build/latest-build at about 23:22.
+
+## 2026-12-25 — Workflow pilot prepared
+
+[Batch procedure](docs/workflow.md) · [Progress and dialogue candidates](work/cumin/progress.html)
+
+Start measuring active time and accepted work on resumption. The Azalea baseline is 601 distinct Steam records in 219 scripts, up 90 and 42 since Pepper. The first review group has 185 possible passages in 82 scripts fitting the smaller sample window. These remain unverified. The two provisional Sorrel layouts still block staging. The workflow update leaves the ROMs, IPS files and paused goal untouched.
+
+## 2026-12-25 — Dahlia checkpoint
+
+The user chose **B** in the [two-panel comparison](work/dahlia/widths.html). Keep the 60-pixel interior and 6 / 7 pixel margins on both panels. The work in tools/dahlia.py, tools/dahlia_run.py, tools/dahlia_review.py and tests/mesen/dahlia.lua is provisional. Azalea remains the last verified emulator trial.
+
+Both widths completed Katarina’s cold boot and battle replay under work/dahlia/paired. Both Khalid recordings failed the Snes9x check for SRAM size or duplicate images. Diagnose the first difference from Azalea before promoting anything. Check the remaining Thomas, target menu and Mesen jobs from extra() for completed artifacts before resuming. Preserve the completed captures and use fresh folders for any retests. The selected trial’s SHA-256 starts with 304cf524. No change to the playable builds.
+
+## 2026-12-25 — Azalea and the last attacker
+
+[Both wins](work/azalea/paired/index.html) · [Name tests](work/azalea/paired/index.html#names) · [Technical notes](docs/azalea.md)
+
+Followed Steam final_battle 1 through the FD:9B3C command and its nested name lookup. The battle window now reuses the Bold name renderer and ten progressive strips for “is way too strong...”. Redrawing every letter of the phrase missed a text wait. Replacing the first name tile at column 32 left four stale pixels beside typed Katarina. The final 288-byte transfer starts one tile earlier. Tests compare the entire first line in RAM and require default and retyped Katarina to produce identical screenshots.
+
+The paired Azalea SHA-256 starts with 41f0348c. Katarina and Khalid both show the message for 138 frames and reach their earlier outcomes. Katarina’s work RAM rejoins Orchid at 29,910. Khalid’s party and RNG traces agree with Orchid, with differences in internal snapshot state. The remaining enemy panels still use different drawing routines. Keep the private builds unchanged while the two provisional Sorrel layouts await review.
+
+For the next panel experiment, Nutmeg’s old lower reader guard correctly rejects Azalea. Clove replaced FF:ECC0 with a jump to 5E:B300. Preserve this dispatch and retest existing attack labels. In Katarina’s winning trace, FD:0B78 first appears at 22,023 with origin 0105. The lower reader uses 1307 and actor 1597 at 23,075. The target width word varies with the preceding command menu, so it cannot identify the target panel alone.
+
+## 2026-12-25 — Orchid and the two spoken attacks
+
+[Comparison](work/orchid/final/index.html) · [Technical notes](docs/orchid.md) · [Overall report](work/cumin/progress.html)
+
+Extended Dill’s reader for Snake Shot and Artful Slash on the Peony cartridge. The new branches require the source, actor, origin, width, bank and caller observed on Katarina’s route. The first delay settings changed the random cursor and party data. Discarded that version. The revised Mesen probes agree on both return clocks and the earlier three cases.
+
+The winning Snes9x runs agree on the complete input and party traces. A separate checkpoint replay checks all 8,449 images and pins the work RAM stream through the return to field dialogue. Seven Snake Shot bubbles and five Artful Slash bubbles account for all 389 changed images. Khalid’s campaign and the Pidona route also match Peony. Orchid remains an emulator trial. The Evil Ogre uses separate name panels and a blue dialogue window at 29,715.
+
+## 2026-12-25 — Peony and Mikhail’s third-position commands
+
+[Two command lists](work/peony/final/index.html) · [Remaining battle text](work/peony/final/index.html#remaining) · [Technical notes](docs/peony.md)
+
+The escape route uses 155B for Mikhail and 154C for Khalid. The old list at 68:8800 accepted Estoc and Snake Shot for 154C only. The 15-entry table at 68:9900 keeps every existing row and adds the two 155B placements. Reuse both Fennel masks. Keep Snake Shot’s two entries last to fit the one-byte starting offsets. The new waits are 1,646 and 1,409. The 29 Mesen pairs preserve the original 13 commands’ return clocks. Both new command returns are on the original frames and scanlines. The alternate bank tests stop at C2:3813 before the postprocessor.
+
+Katarina’s winning replay matches the Lotus inputs through 30,977. Seven menu appearances change 346 of the 8,449 battle images. Five additional recordings cover cancellation, cursor movement and switching panels. The sliding test follows the on-screen ink and the locations of changed pixels in 32-pixel steps. Khalid’s 76,480-frame run has 55 changed stack samples at 1F5E. All 11,137 sampled pictures match. The Pidona controller replay has identical memory hashes through 34,700. Peony stays private with the other emulator trials.
+
+For the next spoken titles, the first visible examples in work/peony/final/win/trial/screens.z are at 22,624 and 22,860. The frame numbers in boss.tsv use the tape index. The matching power-on state at victory/s21790.bin has digest 1f48824358b6696909e407c9c0597f2a23888e4d9488216dcaa5d08668fc8052. Use tools.peony_run.tape('win') through the battle and tools.lotus_run.victory()[0] through B59. The separate target, lower attacker and enemy speech examples are at 22,435, 23,100 and 29,715.
+
+## 2026-12-25 — Lotus and Katarina’s escape to the throne room
+
+[The two windows](work/lotus-meeting/final/index.html) · [Name comparisons](work/lotus-meeting/final/index.html#live) · [Victory run](work/lotus-meeting/final/index.html#throne) · [Reproduction](docs/lotus.md)
+
+Event 414 occupies 53:9018–922B. The selector changes once and the Dill bitmap adds 81 markers. The event uses the existing variable reader for typed names and four new mask entries for the original member, Khalid, Baron and Godwin. The first layout scrolled the title away after filling the last cell. The final reflow fits 126, 122 and 127 pixels. Six native skips after the greeting and one after the last line preserve the movement and party timing.
+
+Seven paired Snes9x recordings verify both windows and the wait after B3C. The final line remains until A even with a ten-second delay. The usual Pidona walk still reaches the inn on the Lilac schedule. The separate 30,977-frame victory recording starts at power-on. Use the input in tools/lotus_run.py to reproduce the escape, fight and B59 without changing state. All 8,449 combat images and bank 7F digests match. The replay confirms 24 transient differences of one to four bytes in 7E:2000–AFFF during video refresh. Their effect remains unresolved. Party data, RNG cursor, victory frame and later speech all agree.
+
+The next command case is Mikhail at frame 22,416. The live command order here is Katarina, Khalid, Mikhail. The player has left Katarina’s gear hidden. Fennel’s Estoc and Snake Shot entries match a different panel on Khalid’s route. The control and trial checkpoints at 21,790 in work/lotus-meeting/final/victory are immediately before combat.
+
+## 2026-12-25 — Lilac and the dungeon key
+
+[Four Steam lines](work/lilac-key/final/index.html) · [Rescue or escape](work/lilac-key/final/index.html#escape) · [Test notes](docs/lilac.md)
+
+The four events 40E–411 occupy 53B120–53B315 with 87 new markers. Approach the southwest stairs from the right at Y 568. The key is on the table on map 257. Check both occupied cells, then the empty one twice. On the standard walk F4BD changes from 00 to 08 at 10,721 and to 09 at 12,063. Both builds preserve these frames. The first pause in 40E starts five frames later, the occupied and repeat messages seven later. The four power-on pairs cover 72,964 frames per build. Fourteen more pairs vary individual reading times.
+
+After the arrest, 412 takes the hidden-key route to 413 without changing any flags by hand. The escape leads to map 04E and then 04C. Event 414 begins on frame 18,623. The new recording in work/lilac-key/final/meeting/trial has a checkpoint three frames earlier. Keep the 414 meeting out of the English total until its own verification.
+
+On the older rescue tape, Tatyana arrived 369 frames later and the recording missed the ferry. The 410 slot check in tools/fennel_input.py moves the four-tick A press to 12,288 on the same completed speech. With those inputs the 34,700-frame Pidona route agrees on event, position and party throughout. Full memory agrees from frame 14,069. Both recordings are retained. The verified playable files remain unchanged while the two Sorrel layouts are pending.
+
+## 2026-12-25 — Iris and the five names in B59
+
+[Victory speech](work/iris-rescue/final/index.html) · [Edited names](work/iris-rescue/final/index.html#live) · [Test notes](docs/iris.md)
+
+The regular name lookup uses D51D. On Katarina’s rescue route, B59 is inside 412 and the active return is D522. The B63 comparison now passes a miss to the nested B59 reader. The five names reuse the direct route’s masks. Removing the duplicate Sarah call advances the final hold by four frames and preserves all five 36-frame holds.
+
+An early version missed the ferry with the established input. Keeping B63’s success path intact and using absolute addressing for the two name-end loads restored the full 34,700-frame Pidona walk. Across the three routes, 18 captures match the approved foreground. On the left cabinet walk Tatyana arrives 362 frames later. The event sequence, final position and party agree. Khalid’s direct route and nine assisted edited-name replays match Poppy.
+
+## 2026-12-25 — Poppy and Katarina’s equipment
+
+[Menus and storage](work/poppy-gear/final/index.html) · [Rescue comparison](work/poppy-gear/final/index.html#rescue) · [Test notes](docs/poppy.md)
+
+Five scripts use 53AD00–53AE2D and 53AE48–53B02C with 126 markers. The wide window keeps the 151-pixel Steam prompt visible above the choices. The smaller retrieval window still fits. All 118 English captures, 26 visits and 36 single-frame input comparisons passed. Four Clover replays matched again. The 57 regression tests passed.
+
+The two longer walks confirm the native item transfer on rescue. On the right cabinet walk, Tatyana arrives later and the player speaks to a local first. Final inventory and party data agree. Both builds show Japanese inside the translated B59 speech on this route. Check the second saved return at D522. The direct route reads D51D.
+
+## 2026-12-25 — Clover and Katarina’s palace walks
+
+[Explore Loanne](work/clover-palace/paired/index.html) · [Test notes](docs/clover.md) · [Progress](work/cumin/progress.html)
+
+Steam records 62420, 63087, 63094 and 63099 cover 402 and 415–417. The four scripts use 53AC38–53ACF6 and add 38 markers. The emulator trial reaches 580 Steam entries in 209 scripts. Four walks from power-on cover 43,997 frames per side. Three guards use 415 on maps 256, 255 and 25B. The two extra shouts were tested by replacing the corridor guard’s dialogue number. The twelve checkpoint pairs cover 11,666 frames per side. All 13 earlier Mallow recordings matched again.
+
+To reach Katarina’s throne scene, go around the northeast staircase from the right and descend to 255. Turn west to the double doors into 258. Event 908 selects 909 with the actual story bytes 00 FC. Her step back begins at 10,268 on both builds. Entering 25B from two sides also reaches the equipment interactions in 403 and 409. Keep the playable files unchanged pending the Sorrel layouts.
+
+## 2026-12-25 — Mallow and three throne branches
+
+[Compare the visits](work/mallow-throne/final/index.html) · [Test notes](docs/mallow.md) · [Progress](work/cumin/progress.html)
+
+Steam 53587, 53601, 53624 and 53626 bring the trial to 576 records in 205 scripts. Mallow uses 53AA00–53AC30 for scripts 909–90B. The new reader at 6AC300 handles variable text in 53AA00–53B35F using Salsify’s bitmap. A blank advance after the final visible pixel could consume a ninth tile for eight W’s. The encoder now checks the actual ink before omitting that empty tile. The default and typed Mikhail images match.
+
+The 13 assisted pairs cover 6,729 frames per build. The default step back starts at 136,351. With a substituted leader the step varies by up to four frames from Salsify, with the same final position and return. Monika’s three pauses accept all three button schedules. Work opens the original government menu, while rest and B return to play. Replaying both power-on visits, the eight voices and 19 pub visits reproduced the earlier recordings. The playable files remain unchanged.
+
+## 2026-12-25 — Salsify and the throne
+
+[Julian’s visit](work/salsify-throne/paired/index.html) · [Eight speaker settings](work/salsify-throne/paired/index.html#voices) · [Test notes](docs/salsify.md)
+
+Steam 53547 and 53553 now supply the ordinary throne visit. Both routes from power-on ran for a combined 273,954 frames per build. The four English replies are ready within two frames of the Japanese response. Julian sits and stands on the same frames. The three assisted redirects lead to the original first screens in 909, 90A and the 90B work menu. Follow the speaker setting at F4BE for the shared reply and the separate conditions at F484–F485 for the redirects.
+
+The ordinary text bitmap at 5D1100 is copied to 6AC000 and extended to cover the gap before 53B360. The 3,072 event selections and 229,379 marker results change only at 908 and its 36 text blocks. Nineteen earlier pub pairs reproduced the original captures and logs. Direct imports of the ROM assembly helper avoid exceeding Python’s import recursion depth when running the latest tests first. All 44 tests across twelve modules passed. The [overall report](work/cumin/progress.html) now shows 572 entries across 202 scripts.
+
+The [additional branch probe](work/salsify-throne/next/probe.py) uses the earlier frame 136,300 checkpoint. With the same assisted flags, 909 needs one A press and returns at 136,527. The prayer in 90A uses three advances, including a [middle page](work/salsify-throne/next/b/t136714.png) and a [closing page](work/salsify-throne/next/c/t136887.png). It returns at 136,893. Preserve the original three advances while wrapping Steam 53601. In 90B the [first choice](work/salsify-throne/next/work/t136704.png) opens the government menu at 910. The [second choice](work/salsify-throne/next/rest/t136704.png) returns to play at 136,530. The 90B choice bytecode lives in the caller while the active event ID remains 956 during the choice. These are untranslated checks on Salsify. No natural entry is claimed.
+
+## 2026-12-25 — Cress and the kitchen staff
+
+[Both walks](work/cress-kitchen/balanced/index.html) · [Default and typed names](work/cress-kitchen/balanced/index.html#names) · [Test notes](docs/cress.md)
+
+The cook’s 39 00 refers to the first member. Steam 52347 moves the name to the closing line. The new FF token handles all eight default spellings and keyboard entries. The first draft shifted the stack traces for earlier edited names. Matching the original memory accesses and internal cycle restored all 29 older recordings, including every saved memory snapshot. Both controller routes and the 64 added checkpoint pairs passed. The kitchen adds 52347 and 52419 in 448 and 44D. The combined kitchen suite passed 40 tests.
+
+## 2026-12-25 — Borage and the two guards
+
+[Power-on visits](work/borage-guards/paired/index.html) · [Names](work/borage-guards/paired/index.html#names) · [Test notes](docs/borage.md)
+
+Events 44B and 44C each use one Steam record. The four routes agree with Chicory over 543,830 frames per build. The second acceptance needs a 300-frame wait before the walk to reach both moving guards at the same positions. The 13 name pairs include separate substitutions for Julian and Monika. The only typed versus default difference is the advance arrow’s blink. All 36 tests across ten modules passed. The [overall report](work/cumin/progress.html) now counts 568 Steam entries across 199 scripts.
+
+The next three conversations can be reached from the frame 135,253 checkpoint after the first acceptance. The controller traces under work/borage-guards use `d30 w120 d50 w120` to leave room 051. For the kitchen add `l100 d150 r62 u40 w150`, then `u18 l24 u60 w125 d3 w12 a3 w160` for 448 or `r85 u57 w15 a3 w180` for 44D. For the throne use `l210 w90 d16 r32 u50 w160 u240 w60 a3 w160` after leaving room 051. The automatic story tracker missed the leader token in 448. Check its 39 00 bytes directly against Steam 52347.
+
+## 2026-12-25 — Chicory and the Princess Guard
+
+[Three decisions](work/chicory-palace/paired/index.html#choices) · [Name comparisons](work/chicory-palace/paired/index.html#names) · [Test notes](docs/chicory.md) · [Overall progress](work/cumin/progress.html)
+
+Chicory adds 13 Steam entries across nine scripts. Julian’s three power-on pairs covered 405,759 frames per build. One extra A press preserves the recommendation pause from Steam. All three outcomes return control at the same frames as Savory. The additional 16 checkpoint pairs cover 134,992 frames per build. They include a low-word carry in Mikhail’s treasury and a nested script return. Only the inactive cursor’s bank differs at the nested exit. All 19 final screens match.
+
+The checker now derives the native bank for selector comparisons and verifies all 186 additional text markers. The tests passed across 32 cases in nine modules. The next two guards in room 051 use 44B and 44C on Julian’s first acceptance route. The Borage comparison below the palace interview in the plan includes both Japanese captures.
+
+## 2026-12-25 — Savory and Sarah’s request
+
+[Ellen’s decision](work/savory-loanne/paired/index.html) · [Tests and placement](docs/savory.md)
+
+Ellen’s two answers at Thomas’s table lead to the original party changes on both power-on routes. Removing the duplicate menu command restored the original input sequence. All five timed holds still last 18 frames. The comparison covers 464,143 frames per build and 18 additional checkpoint pairs. The trial adds 20 text records across three scripts. Two further Steam records contain only spaces. The [progress report](work/cumin/progress.html) now shows 553 entries in 188 scripts. The Lovage notes now identify the recorded name as Luna.
+
+Julian’s next palace controls start from frame 133,047. [Accepting immediately](work/chicory-palace/yes/t135253.png) and [accepting after Monika asks](work/chicory-palace/later/t135253.png) lead to map 051 through B5B. [Refusing twice](work/chicory-palace/no/t135253.png) leads to map 04B. These are pre-translation checkpoint recordings on Savory.
+
+## 2026-12-25 — Lovage and Ellen’s second visit
+
+[Both visits](work/lovage/paired/index.html) · [Route, motion and checks](docs/lovage.md)
+
+Ellen first meets Khalid before seeing Julian. After talking with Julian, Thomas and Sarah she returns and Khalid joins. The unassisted recordings agree over 234,527 frames per cartridge. Moving the original movement commands around two English blocks and two native skips fixed a one-frame stall. Both versions reach the same destination in four frames. The new English passage uses two more advances. The trial adds seven Steam records in two scripts for a total of 533 in 185. The [overall report](work/cumin/progress.html) distinguishes this trial from Chervil and the eight-opening audit.
+
+## 2026-12-25 — Sumac pub invitations
+
+[Comparison](work/sumac/final/index.html) · [Implementation and checks](docs/sumac.md)
+
+Thomas and Khalid now ask Julian to join them in English. Their menus, travel instructions and farewells add 15 Steam records across six scripts. Both power-on routes match Pepper over 276,602 frames per cartridge. Another 73 assisted pairs caught a leftover Japanese line on Ellen’s path. Splitting the ship directions across three rows cleared it without changing the wording or the neighboring window. The trial totals 526 entries across 183 scripts.
+
 ## 2026-12-25 — Julian’s two pub visits
 
 [Controller gallery](work/pepper-walk/paired/index.html) · [Route and tests](docs/pepper-walk.md)

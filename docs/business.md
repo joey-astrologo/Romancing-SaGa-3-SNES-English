@@ -65,3 +65,17 @@ The exported game still shows Japanese here. Check all labels together with the 
 The English and Spanish runs select the same company, fee and opening bids. The English run raises 92,532. In the Spanish run another rival bid increases the opposing amount to 151,516 before the funding list appears. The replay advances once more, checks the list at frame 2220 and records 93,208 raised at frame 2340. These amounts belong to these specific replays. They do not establish a change to the game’s rules.
 
 Spanish v1.0 uses different readers at `C4:3A1B` and `C4:3A2F` and a common routine at `C4:3998`. Its company pointers start at `ED:EC40`, message pointers at `FD:5D99`. Company 89 reaches `FD:2FEB`. The text is garbled in this isolated Mesen setup, including a repeat from a cold start. Ordinary opening dialogue was legible. Check a normal route into the minigame before drawing conclusions about the patch. The suite checks the Spanish dispatches and state and saves diagnostic PNGs without treating their pixels as correct.
+
+## First live name trial
+
+[Company headings and 19 name cases](../work/teak-trade/names/index.html) compare the proposed prompt with Gentian. The isolated image is 3e0841f4. Steam system 1310 supplies the sentence, including the comma after the president’s name. Slot 175 uses “Company” from the ending of Steam company 57. The two live names retain the keyboard bytes. The trial covers four different gap widths.
+
+C4:C2C9 reaches the question at 6C:AB00. C4:7D90 and C4:C3C5 reach the header and asset row at 6C:B900 and 6C:B940. This experiment covers the Company suffix only. The other suffixes, negotiation screens and alternate company menus still need tests. This version remains a separate trial. Default Julian, typed Julian and all seven other stock names use five pixels between words. In the stress test eight W’s need two-pixel spaces to preserve the wording. The labels keep the original Bold shapes throughout. The $F300 name substitution runs only in the fixture.
+
+The [tests](../tests/test_teak_names.py) check the three lines pixel by pixel, company data, fees, amounts and the original dispatch times for the unaffected messages in the acquisition fixture. All nine screens agree outside the translated areas and the existing animation exclusions. The initial prompt trial was held after the first stock record underflowed its index. The corrected branch stops at the start of the table. The full space is also checked at compile time.
+
+## All fourteen business titles
+
+[Compare the fourteen SFC company endings](../work/teak-trade/suffix/789769e8/index.html#titles) and [the combined build](../work/cherimoya/00475eb3/trade/index.html). This supersedes the single-ending experiment. The current saved setting comes from the low nibble of FA94. C4:BDD0 offers settings 0 through 13. The fixtures set just that nibble and, for custom names, the eight player bytes. They do not test the company setup screen.
+
+The title begins at or after column 17 to keep the shared blank tile clear. An earlier trial with eight W’s and Conglomerate left stray ink elsewhere on the board. [The regression](../tests/test_teak_suffix.py) rejects that capture and checks both name variants for each setting. The title code and lookup table use 6C:B900–BCFF. Keep all endings open for final wording review against the SFC labels in slots 173–186. Steam does not provide a complete corresponding list in the local business tables.

@@ -1,18 +1,121 @@
 # Romancing SaGa 3 — Super Famicom English translation
 
-**[Overall progress report](work/cumin/progress.html)** — About 38% of estimated total effort, with a planning range of 35–40%. Later story and quest coverage is the largest uncertainty. The report separates the playable Chervil build from the latest emulator trials.
+The [Cherimoya effort review](work/cumin/progress.html#estimate) estimates **44% complete** across translation, engineering, testing and editing. [Growth since Iris](work/cumin/progress.html#overnight) tracks accepted additions.
 
-**Chervil · current private 8 MiB trial** — [Before and after](work/chervil/cage/index.html) · [Private ROM](work/chervil-hardware/RS3-Chervil-ExHiROM.sfc) · [Story tracker](work/story-map/chervil/index.html) · [Verification](docs/chervil.md) · [FXPak Pro checklist](docs/hardware-chervil.md)
+**[Overall progress report](work/cumin/progress.html)** — [Chamomile](work/chamomile/index.html) contains 1,418 distinct active Steam records across 550 field scripts. Twenty-nine builds have added 515 records and 217 more scripts since Jonquil. The last eight-opening audit reached 96 scripts with English out of 158 visited on Cumin.
+
+**Chamomile · current private 8 MiB build** — [ROM](build/latest-build/RS3-English-Chamomile-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Chamomile-ExHiROM.ips) · [Both routes](work/chamomile/index.html) · [Verification](docs/chamomile.md)
+
+Work is paused for a discussion of the workflow and weekly usage. No new workflow trial has started. Keep [the registration trial](work/zweig-gate/draw/index.html) out of the build. Hold [the dream items](work/foxglove/items/checked/index.html) for automatic reading time review. Hardware remains deferred. Record routine spacing decisions in the [polish log](docs/spacing-review.md).
+
+**Pomelo · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Pomelo-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Pomelo-ExHiROM.ips) · [Vanguard](work/pomelo/8a793e05/town/index.html) · [Unarmed commands](work/pomelo/8a793e05/battle/index.html) · [Verification](docs/pomelo.md)
+
+**Cherimoya · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Cherimoya-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cherimoya-ExHiROM.ips) · [The ship](work/cherimoya/index.html#ship) · [Company names](work/cherimoya/00475eb3/trade/index.html) · [Verification](docs/cherimoya.md)
+
+**Cassava · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Cassava-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cassava-ExHiROM.ips) · [Wilmington](work/cassava/c5e6b041/town/index.html) · [Farewells](work/cassava/index.html#ship) · [Verification](docs/cassava.md)
+
+**Cardoon · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Cardoon-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cardoon-ExHiROM.ips) · [Battle](work/cardoon/fa1a9ffc/battle/index.html) · [Verification](docs/cardoon.md)
+
+**Gentian · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Gentian-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Gentian-ExHiROM.ips) · [Workshop](work/gentian/d654ff7d/smiths/index.html) · [Business](work/gentian/d654ff7d/trade/index.html) · [Verification](docs/gentian.md)
+
+**Hyssop · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Hyssop-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Hyssop-ExHiROM.ips) · [Julian](work/hyssop/index.html#guard) · [Cargo hold](work/hyssop/index.html#hold) · [Verification](docs/hyssop.md)
+
+**Tamarind · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Tamarind-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Tamarind-ExHiROM.ips) · [Stanley](work/tamarind/64b0a1b4/stanley/index.html) · [Verification](docs/tamarind.md)
+
+**Purslane · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Purslane-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Purslane-ExHiROM.ips) · [Faros](work/purslane/e87d14f2/faros/index.html) · [Longsword](work/purslane/e87d14f2/battle/index.html) · [Verification](docs/purslane.md)
+
+**Moss · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Moss-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Moss-ExHiROM.ips) · [Dark room](work/moss/index.html#alone) · [Initials](work/moss/index.html#names) · [The Minstrel](work/moss/index.html#bard) · [Verification](docs/moss.md)
+
+**Acacia · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Acacia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Acacia-ExHiROM.ips) · [Ryblov](work/acacia/b1499166/town/index.html) · [House Rzhyev](work/acacia/b1499166/family/index.html) · [Zweig](work/acacia/index.html#buyer) · [Verification](docs/acacia.md)
+
+**Daisy · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Daisy-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Daisy-ExHiROM.ips) · [Loanne](work/daisy/index.html#pair) · [Treasure](work/daisy/c475dc0a/chests/index.html) · [Verification](docs/daisy.md)
+
+**Violet · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Violet-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Violet-ExHiROM.ips) · [Rescue](work/violet/index.html#rescue) · [Godwin](work/violet/index.html#boss) · [Tournament](work/violet/f6df97cf/gate/index.html) · [Verification](docs/violet.md)
+
+**Geranium · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Geranium-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Geranium-ExHiROM.ips) · [Cave](work/geranium/index.html#bard) · [Dream chests](work/geranium/c95ce86d/chest/index.html) · [Verification](docs/geranium.md)
+
+**Fuchsia · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Fuchsia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Fuchsia-ExHiROM.ips) · [Zweig](work/fuchsia/973a2030/streets/index.html) · [Muse’s door](work/fuchsia/973a2030/door/index.html) · [Monika](work/fuchsia/index.html#monika) · [Verification](docs/fuchsia.md)
+
+**Dianthus · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Dianthus-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Dianthus-ExHiROM.ips) · [Forest](work/dianthus/index.html#walk) · [Muse](work/dianthus/7e842e8f/muse/index.html) · [Battle](work/dianthus/7e842e8f/battle/index.html) · [Verification](docs/dianthus.md)
+
+**Periwinkle · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Periwinkle-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Periwinkle-ExHiROM.ips) · [Ferries](work/periwinkle/6b0e76f3/ports/index.html) · [Monika](work/periwinkle/index.html#palace) · [Rumors](work/periwinkle/6b0e76f3/news/index.html) · [Verification](docs/periwinkle.md)
+
+**Delphinium · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Delphinium-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Delphinium-ExHiROM.ips) · [Khalid and Sarah](work/delphinium/index.html#lance) · [Thomas and Ellen](work/delphinium/index.html#plans) · [Pidona](work/delphinium/2988228b/pub/index.html) · [Yarmouth](work/delphinium/2988228b/yarmouth/index.html) · [Verification](docs/delphinium.md)
+
+**Carnation · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Carnation-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Carnation-ExHiROM.ips) · [Sarah joins Thomas](work/carnation/index.html#sarah) · [Pidona](work/carnation/4acd8f5f/streets/index.html) · [Battle speech](work/carnation/4acd8f5f/battle/index.html) · [Verification](docs/carnation.md)
+
+**Alyssum · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Alyssum-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Alyssum-ExHiROM.ips) · [Fullbright](work/alyssum/c750043a/firm/index.html) · [Loanne](work/alyssum/index.html#loanne) · [Yarmouth](work/alyssum/c750043a/seahawk/index.html) · [Verification](docs/alyssum.md)
+
+**Calendula · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Calendula-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Calendula-ExHiROM.ips) · [Workshop assignments](work/calendula/beecfab8/orders/index.html) · [Charl, Aim and both enemy targets](work/calendula/beecfab8/battle/index.html) · [Verification](docs/calendula.md)
+
+**Flax · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Flax-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Flax-ExHiROM.ips) · [Thomas and Muse](work/flax/index.html) · [Seven residents](work/flax/644a4cda/town/index.html) · [Workshop](work/flax/644a4cda/workshop/index.html) · [Verification](docs/flax.md)
+
+**Lavatera · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Lavatera-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lavatera-ExHiROM.ips) · [Loanne](work/lavatera/index.html#town) · [Visitors](work/lavatera/index.html#visits) · [Wrapper and Acid](work/lavatera/41ea470e/battle/index.html) · [Verification](docs/lavatera.md)
+
+**Nigella · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Nigella-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Nigella-ExHiROM.ips) · [Muse](work/nigella/index.html#house) · [Ordinary rescue](work/nigella/index.html#palace) · [Loanne staff](work/nigella/index.html#staff) · [Checks](docs/nigella.md)
+
+**Anemone · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Anemone-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Anemone-ExHiROM.ips) · [Palace exits](work/anemone/index.html#gate) · [Eight replies](work/anemone/index.html#voices) · [Verification](docs/anemone.md)
+
+**Petunia · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Petunia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Petunia-ExHiROM.ips) · [Ellen and Sinon](work/petunia/c403c1ce/sinon/index.html) · [Battle labels](work/petunia/c403c1ce/battle/index.html) · [Verification](docs/petunia.md)
+
+Continue with the [field dialogue queue](work/cumin/progress.html#next) and the later Old Town scenes. Confirm the callers for 634 and 635 before counting either. Include Sarah’s forest route in future battle changes. Physical testing remains deferred. Record recommended spacing in the [final approval log](docs/spacing-review.md).
+
+**Aster · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Aster-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Aster-ExHiROM.ips) · [Sarah and Ellen](work/aster/c4c7c3e1/sisters/index.html) · [Verification](docs/aster.md)
+
+**Heather · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Heather-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Heather-ExHiROM.ips) · [Bedroom visits](work/hibiscus/shadow/final/index.html) · [Held battle study](work/bluebell/index.html) · [Verification](docs/heather.md)
+
+
+**Crocus · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Crocus-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Crocus-ExHiROM.ips) · [Staying with Muse](work/pidona-watch/paired/index.html) · [Verification](docs/crocus.md)
+
+**Jonquil · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Jonquil-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Jonquil-ExHiROM.ips) · [Before and after](work/jonquil/index.html) · [Verification](docs/jonquil.md)
+
+**[Batch workflow](docs/workflow.md)** — [Crisis decisions](work/hibiscus/gates/index.html) · [Workshop deliveries](work/hibiscus/gates/products/index.html) · [Robin’s three calls](work/jonquil/9853717c/speech/index.html) · [Outpost regression](work/marigold/index.html)
+
+Continue with the [field dialogue queue](work/cumin/progress.html#next), the later Old Town quest branches and remaining combat callers. Verify pub triggers for 634–635 before counting those scenes. Keep the extended outpost and palace comparisons. Preserve Steam wording and record recommended spacing for [final polish](docs/spacing-review.md). Keep [Nora’s automatic reply](work/pidona-workshop/exit/index.html) and [Fatima’s four pauses](work/fatima/index.html) separate until timing checks pass. Revisit the unassigned development proposal and run a complete Dream Eater playthrough. Physical testing is deferred.
+
+**Sundew · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Sundew-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Sundew-ExHiROM.ips) · [Before and after](work/sundew/index.html) · [Verification](docs/sundew.md)
+
+**[Batch workflow](docs/workflow.md)** — [Muse and Charl](work/sundew/3c8607d7/story/index.html) · [Old Town and the dream](work/sundew/3c8607d7/dream/index.html) · [Lightspeed](work/sundew/index.html#battle) · [Outpost regression](work/marigold/index.html)
+
+**Verbena · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Verbena-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Verbena-ExHiROM.ips) · [Before and after](work/verbena/index.html) · [Verification](docs/verbena.md)
+
+**[Batch workflow](docs/workflow.md)** — [Thomas’s route](work/lotan/kitchen/index.html) · [House Claudius](work/verbena/trial/house/index.html) · [Weapon and armor development](work/hibiscus/development/aligned/index.html) · [Warbat attacks](work/verbena/trial/battle/index.html)
+
+**Redbud · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Redbud-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Redbud-ExHiROM.ips) · [Before and after](work/redbud/index.html) · [Verification](docs/redbud.md)
+
+**[Batch workflow](docs/workflow.md)** — [Domestic and Diplomacy](work/hibiscus/policy/aligned/index.html) · [Military](work/hibiscus/military/final/index.html) · [Yarmouth names](work/redbud/27adfede/battle/index.html)
+
+**Rosehip · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Rosehip-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Rosehip-ExHiROM.ips) · [Before and after](work/rosehip/index.html) · [Verification](docs/rosehip.md)
+
+**[Batch workflow](docs/workflow.md)** — [Divine Order and forge](work/pidona-order/rose/index.html) · [Advisors](work/hibiscus/advisors/paired/index.html) · [Yarmouth battle](work/rosehip/559cf439/battle/index.html) · [More dialogue space](work/quince/final/index.html)
+
+**Primrose · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Primrose-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Primrose-ExHiROM.ips) · [Before and after](work/primrose/index.html) · [Verification](docs/primrose.md)
+
+**[Batch workflow](docs/workflow.md)** — [Nora’s workshop](work/pidona-workshop/final/index.html) · [Government Help](work/hibiscus/help/index.html) · [Returning from Defend](work/primrose/trial/battle/index.html)
+
+**Lobelia · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Lobelia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lobelia-ExHiROM.ips) · [Before and after](work/lobelia/index.html) · [Verification](docs/lobelia.md)
+
+**[Batch workflow](docs/workflow.md)** — [Weapon shop](work/kalmia/final/index.html) · [Government status](work/hibiscus/paired/index.html) · [Mikhail’s commands](work/jasmine/timed/index.html) · [Timing repair](work/lobelia/diagnosis/index.html)
+
+**Iris · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Iris-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Iris-ExHiROM.ips) · [Gallery](work/iris-pilot/index.html) · [Verification](docs/iris-pilot.md)
+
+Hardware testing is deferred to a later milestone at the user’s request. Keep new builds separate from existing saves.
+
+**Azalea · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Azalea-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Azalea-ExHiROM.ips) · [In-game comparison](work/azalea/paired/index.html) · [Verification](work/azalea-staging/41f0348c7d/verified.json) · [Hardware notes](docs/hardware-azalea.md)
+
+The selected Sorrel layouts are included. Fatima’s four manual pages are approved but require relocation before integration. The two wider Evil Ogre panels are a separate [Dahlia trial](work/dahlia-fix/narrow/index.html).
+
+**Chervil · earlier private 8 MiB trial** — [Before and after](work/chervil/cage/index.html) · [Private ROM](work/chervil-hardware/RS3-Chervil-ExHiROM.sfc) · [Story tracker](work/story-map/chervil/index.html) · [Verification](docs/chervil.md) · [FXPak Pro checklist](docs/hardware-chervil.md)
 
 Chervil adds the Myules pub replies and party menu, the wider Show of Wonders question, [eight reactions in the blue tent](work/chervil/show/index.html) and [ten battle notices](work/chervil/battle/index.html). Tatyana’s reply stays centered. Robin gets 2.23 seconds and the Minstrel gets 1.68 seconds in [version B](work/tarragon-party/larger/pace/index.html). The 13 new Steam entries bring English to ten more scripts. Four occur in Katarina’s opening recording. The night at the inn uses assisted quest flags. [Juniper Events](docs/preview-juniper-events.md) remains the standard 4 MiB ROM and IPS.
 
 **Sorrel · combined emulator trial** — [Before and after](work/sorrel/guarded/AB/campaign/index.html) · [Test notes](docs/sorrel.md) · [Story audit](work/sorrel/audit/index.html)
 
-The trial adds eight Steam records in Khalid’s exchange with Ellen, two army awards with live names and four growth notices. There are now 478 entries in 161 scripts in testing. The combined trial uses the wider [growth message](work/coriander-battle/layout.html) and clears the active [Loanne dialogue box](work/chervil-scene/windows.html). Both layouts are provisional. Keep Chervil available for play and the closing [tavern pages](work/marjoram-tavern/index.html#pace) under review.
+The trial adds eight Steam records in Khalid’s exchange with Ellen, two army awards with live names and four growth notices. There are now 478 entries in 161 scripts in testing. The combined trial uses the wider [growth message](work/coriander-battle/layout.html) and clears the active [Loanne dialogue box](work/chervil-scene/windows.html). Both layouts were approved. Keep the closing [tavern pages](work/marjoram-tavern/index.html#pace) on four manual pauses when transferring them to Azalea.
 
 **Cumin · combined emulator trial** — [Before and after](work/cumin/paired/index.html) · [Story tracker](work/story-map/cumin/index.html) · [Test notes](docs/cumin.md)
 
-Julian’s pub conversation, all eleven attack awards, three target names and the doorman at Thomas’s house passed together. The emulator trial uses 484 Steam records in 165 scripts. Of the 158 scripts visited across the eight openings, 96 contain English. The [extended checks](work/cumin/paired/extended.json) cover 42 spells, 360 forest exits, 27 reloads and the earlier menus and routes. Settle the two provisional Sorrel layouts before staging. Keep [Evil Ogre](work/nutmeg-ogre/index.html) open for a wider panel. Revisit the [optional battle report](docs/army-sitrep.md) with both input schedules before including it.
+Julian’s pub conversation, all eleven attack awards, three target names and the doorman at Thomas’s house passed together. The emulator trial uses 484 Steam records in 165 scripts. Of the 158 scripts visited across the eight openings, 96 contain English. The [extended checks](work/cumin/paired/extended.json) cover 42 spells, 360 forest exits, 27 reloads and the earlier menus and routes. The Sorrel selections and the [Evil Ogre width](work/dahlia/widths.html) are settled. Revisit the [optional battle report](docs/army-sitrep.md) with both input schedules before including it.
 
 **Loanne pub follow-up** — [Thomas and Julian](work/cumin-thomas/paired/index.html) · [Sarah and Ellen](work/cumin-sisters/paired/index.html) · [Branch and name checks](docs/cumin-sisters.md)
 
@@ -48,7 +151,71 @@ The emulator trial now covers 511 Steam entries across 177 scripts. Eleven entri
 
 [The two recruitment orders](work/pepper-walk/orders/index.html) now confirm Julian’s versions of 490 and 492 from power-on. Thomas first leads to 471 and 490. Khalid first leads to 468 and 492. Both Pepper recordings include the first recruitment and the other man’s farewell.
 
-Next, translate 466 and 46F along with their acceptance and departure scripts, using the recorded orders as controls. The two refusals in B5A and its palace calls are visible in Julian’s route and still need translation. Follow up the other branches of 477 and 482. Establish whether Khalid’s 490 version or Thomas’s 492 version occurs in ordinary play. Keep the invitation after the 48E return and the 48F follow-up inactive pending evidence of another entry. Keep assisted visits outside the opening totals.
+**Sumac · Thomas and Khalid** — [Before and after](work/sumac/final/index.html) · [Test notes](docs/sumac.md)
+
+The trial covers 526 Steam entries in 183 scripts. Both recruitment orders passed from power-on, including the second character’s farewell. The 73 assisted comparisons cover edited names, both choices and Ellen’s separate route to the ship directions. All 559 English windows passed. Chervil and Juniper Events remain the playable files.
+
+**Lovage · Ellen returns to Khalid** — [Before and after](work/lovage/paired/index.html) · [Test notes](docs/lovage.md)
+
+The experimental total reaches 533 Steam records across 185 scripts. Both visits in 474 and 475 passed from power-on. Ellen’s four movement frames, Khalid’s recruitment and all four returns to play match Sumac. The two additional presses allow the complete Steam conversation to fit. Three assisted checks isolate the alternate greetings and prior plans.
+
+**Savory · Ellen’s decision** — [Before and after](work/savory-loanne/paired/index.html) · [Five holds](work/savory-loanne/paired/index.html#words) · [Test notes](docs/savory.md)
+
+The trial reaches 553 Steam records in 188 scripts. Both answers in 46B and the follow-ups in 46C and 46D passed from power-on. Refusing leaves Ellen alone and she can still recruit Khalid. Agreeing recruits Thomas and Sarah. The 18 checkpoint comparisons include eight name cases and a separate entry after Sarah has left. The playable files remain Chervil and Juniper Events.
+
+**Chicory · The Princess Guard** — [Before and after](work/chicory-palace/paired/index.html) · [Three outcomes](work/chicory-palace/paired/index.html#choices) · [Test notes](docs/chicory.md)
+
+The emulator trial has 566 Steam entries across 197 scripts. All three Julian routes passed from power-on. Both acceptances use B5B and the double refusal returns him to Loanne. The extra manual pause follows Steam. Sixteen checkpoint comparisons cover names, the Mikhail and Monika branches, the treasury increase and a nested return. The playable files remain unchanged pending the two Sorrel layout decisions.
+
+**Borage · Two palace guards** — [Before and after](work/borage-guards/paired/index.html) · [Name tests](work/borage-guards/paired/index.html#names) · [Test notes](docs/borage.md)
+
+The trial reaches 568 entries in 199 scripts. The four power-on comparisons cover both guards after both acceptances. All 13 additional checkpoint pairs passed, including both live name slots in 44B tested separately. Keep the two Sorrel layout choices open before staging.
+
+**Cress · The palace kitchen** — [Before and after](work/cress-kitchen/balanced/index.html) · [Names](work/cress-kitchen/balanced/index.html#names) · [Test notes](docs/cress.md)
+
+The emulator trial has 570 records across 201 scripts. Both power-on routes visit the two kitchen staff. All 64 checkpoint pairs matched, including the default and typed spellings of all eight protagonists. The revised reader preserves 29 earlier guard and palace recordings.
+
+**Salsify · Julian tries the throne** — [Before and after](work/salsify-throne/paired/index.html) · [All voices](work/salsify-throne/paired/index.html#voices) · [Test notes](docs/salsify.md)
+
+The trial reaches 572 Steam entries across 202 scripts. Event 908 now selects the four Steam replies. The two power-on routes preserve Julian’s eight-pixel movement in each direction and the 18-frame seated hold. The eight voice tests and three alternate branches use a checkpoint. The 19 older pub visits matched after extending the ordinary text bitmap. Keep Chervil and Juniper Events available for play until the Sorrel choices are resolved.
+
+**Mallow · Three more visits to the throne** — [Before and after](work/mallow-throne/final/index.html) · [Name checks](work/mallow-throne/final/index.html#names) · [Test notes](docs/mallow.md)
+
+The emulator trial has 576 Steam records in 205 scripts. All 13 assisted pairs passed for Katarina’s live name reference, Monika’s three prayer screens and Mikhail’s work and rest choices. The two earlier routes from power-on and all eight ordinary throne replies still match Salsify. Keep the three new branches separate from the eight-opening totals.
+
+**Clover · Katarina explores Loanne** — [Before and after](work/clover-palace/paired/index.html) · [Guards](work/clover-palace/paired/index.html#guards) · [Test notes](docs/clover.md)
+
+The emulator trial reaches 580 Steam records across 209 scripts. Four power-on walks cover both locked doors in 402, three guards sharing 415 and Katarina’s natural throne visit through 908 and 909. The original wait boundaries and her step back match. Keep 416 and 417 classified as assisted until their original callers are found. The extra recordings remain separate from Cumin’s eight-opening audit.
+
+**Poppy · equipment before the arrest** — [Menus and hiding spots](work/poppy-gear/final/index.html) · [The rescue](work/poppy-gear/final/index.html#rescue) · [Checks](docs/poppy.md)
+
+Nine Steam records in 404 and 409–40C bring the emulator trial to 589 entries in 214 scripts. Four locations and two rejected spots work from power-on. The fifth location, 408, has assisted coverage. Two longer routes confirm the original equipment transfer during rescue.
+
+**Iris · names in the victory speech** — [Speech comparison](work/iris-rescue/final/index.html) · [Replay notes](docs/iris.md)
+
+When 412 calls B59 after the rescue, the five names now match Khalid’s direct route. Three power-on walks, one direct replay and nine assisted name edits cover this repair. The usual route reaches the Pidona inn on the original button schedule. The playable builds stay unchanged pending the two Sorrel decisions.
+
+**Lilac · the dungeon key** — [The four lines](work/lilac-key/final/index.html) · [The escape](work/lilac-key/final/index.html#escape) · [Test notes](docs/lilac.md)
+
+Steam 62777, 62796, 62810 and 62830 bring the emulator trial to 593 records in 218 scripts. Katarina can reach 413 from power-on by hiding the key in the empty cell. Simply taking the key leads to 412 and the usual rescue. All four walks match their controls. In the older Pidona replay, use the Lilac controller adjustment for B59. The earlier press leaves the speech intact and restores the trip to the inn.
+
+**Lotus · the reunion outside the throne room** — [Before and after](work/lotus-meeting/final/index.html) · [Live names](work/lotus-meeting/final/index.html#live) · [Victory](work/lotus-meeting/final/index.html#throne) · [Test notes](docs/lotus.md)
+
+Eight Steam records in 414 bring the emulator trial to 601 records across 219 scripts. Katarina can escape with the hidden key, join Khalid and Mikhail, win the throne fight and hear the English victory speech. The final reunion line waits for A after B3C. Default and typed Katarina match. The private playable builds remain unchanged pending the Sorrel layouts.
+
+**Peony · Mikhail’s command list** — [Before and after](work/peony/final/index.html) · [Changing commands](work/peony/final/index.html#return) · [Verification](docs/peony.md)
+
+Estoc and Snake Shot now appear in English with Mikhail acting third on Katarina’s route. The original four-row list on Khalid’s route remains intact. The three power-on routes cover the escaped party’s victory, Khalid’s palace campaign and the earlier rescue through Pidona. The field dialogue count stays at 601 records across 219 scripts.
+
+**Orchid · Snake Shot and Artful Slash** — [Before and after](work/orchid/final/index.html) · [Verification](docs/orchid.md)
+
+Mikhail and Khalid now call out both Steam technique names on Katarina’s escape route. All 12 announcements keep their original duration and the approved three clear pixels before the exclamation mark. The field count stays at 601 Steam records across 219 scripts.
+
+**Azalea · the Evil Ogre’s last words** — [Both victories](work/azalea/paired/index.html) · [Last-attacker checks](work/azalea/paired/index.html#names) · [Verification](docs/azalea.md)
+
+The Steam line now names the character who finished the fight. Both recorded wins end with Mikhail. Seven assisted checks cover all three combatants and four edited names. Each pair preserves the original reveal and dismissal frames. Count this battle line separately from the 601 field records. Azalea remains an emulator trial.
+
+Use [Dahlia B](work/dahlia/widths.html) for both Evil Ogre panels. Diagnose the failed Khalid capture against Azalea before accepting the 60-pixel interior. Continue looking for ordinary access to 90A and 90B. The government menu after choosing work remains Japanese. Keep 476 pending evidence of a caller. Follow up the other branches of 477 and 482. Establish whether Khalid’s 490 version or Thomas’s 492 version occurs in ordinary play. Keep the invitation after the 48E return and the 48F follow-up inactive pending evidence of another entry. Keep assisted visits outside the opening totals.
 
 **Rosemary · earlier private 8 MiB trial** — [Before and after](work/rosemary/campaign/index.html) · [Private ROM](work/rosemary-hardware/RS3-Rosemary-ExHiROM.sfc) · [Story tracker](work/story-map/rosemary/index.html) · [Verification](docs/rosemary.md) · [FXPak Pro checklist](docs/hardware-rosemary.md)
 
@@ -202,7 +369,7 @@ Follow the [FD2FSMB project](../shiren-fd2fsmb/DEVELOPMENT.md) by growing the su
 - Before editing a feature, record how to reach it and what the original game does. Trace the relevant data and capture the screen.
 - Add a failing case for each bug. When the English build changes the display, review the new pixels and independently check the game state, choices and effects against the original.
 - Allow a different dialogue reading time when English needs it. Compare button presses around the wait, delayed input, subsequent scene state, automatic cues and any later random rolls. Preserve gameplay behavior and flag a lost input or unintended timing change.
-- Check variable-width font spacing in context, especially letter pairs, punctuation, numbers and the joins around default and edited names. Flag uneven spacing between batches with side-by-side screenshots and pixel measurements, even when the line fits. Ask for a visual preference when multiple treatments look reasonable. Continue unrelated work while awaiting feedback.
+- Check variable-width font spacing in context, especially letter pairs, punctuation, numbers and the joins around default and edited names. Use the recommended spacing for new cases and save labeled comparisons and measurements in the [final polish log](docs/spacing-review.md). The user delegated these decisions until final polish. Preserve prior explicit choices.
 - For each release candidate, rebuild from pristine inputs, run the full matrix without skips, and keep a report with emulator versions, ROM hashes and reproducible failures. Record manual route checks, proofreading and hardware results separately.
 
 ## First decision — how much can we match reliably?
@@ -430,7 +597,7 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 ## Delivery
 
-Recheck the [Juniper Events](tools/juniper_journal.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_journal --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Use `python3 -B -m tools.chervil_preview --stage` for the current private 8 MiB trial. Keep it separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
+Recheck the [Juniper Events](tools/juniper_journal.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_journal --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Use `python3 -B -m tools.iris_stage --stage` for the verified private 8 MiB Iris ROM and IPS. Keep it separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
 
 ## Technical references
 

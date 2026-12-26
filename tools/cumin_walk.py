@@ -50,7 +50,7 @@ def sister(hero):
     return bytes(data)
 
 
-def worker(digest,path,settings):
+def worker(digest,path,settings,*,before_sample=None,decode=None):
     settings=json.loads(settings)
     tape=Path(path).read_bytes()
     lo,hi=settings['lo'],len(tape)
@@ -70,6 +70,8 @@ def worker(digest,path,settings):
             check(lib.retro_serialize(state,len(state)),'Cannot save')
             Path(f's{tick}.bin').write_bytes(state.raw)
         ptr=lib.retro_get_memory_data(2)
+        if before_sample is not None:
+            before_sample(tick,ptr)
         ram=ctypes.string_at(ptr,0x20000)
         if tick in checkpoints or tick in settings['ram']or tick==hi-1:
             Path(f'w{tick}.bin').write_bytes(ram)
@@ -78,6 +80,8 @@ def worker(digest,path,settings):
         print(tick,f'{val(0xd51b):03X}',f'{val(0xd0a7):03X}',val(0xd9aa),val(0xd9ac),
               f'{val(0x78,3):06X}',f'{val(0x7b):04X}',val(0x76,1),val(0x77,1),
               val(0x914),val(0xf30a,4),val(0xf31a),r.sha(ram[0xf000:0xf500]),r.sha(ram),tape[tick],file=log)
+        if decode is not None:
+            return decode(tape[tick])
         return None if tape[tick]==255 else tape[tick]
     with open('field.tsv','w')as log,patch.object(road.core,'button',press),patch.dict(road.core.NATURAL,{'field-thomas':shots}):
         road.core.run(r.CORES/'snes9x_libretro.dylib',cart,r.fills()['FF'],'field-thomas')

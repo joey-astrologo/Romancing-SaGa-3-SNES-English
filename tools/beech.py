@@ -301,9 +301,9 @@ def verify(root):
 
 
 def compact_profiles():
-    from . import chestnut,dogwood,hemlock,redwood,sequoia,cinnamon,nutmeg,clove,anise,saffron_trial,basil,thyme,sage,dill,fennel,marjoram,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel,cumin
+    from . import chestnut,dogwood,hemlock,redwood,sequoia,cinnamon,nutmeg,clove,anise,saffron_trial,basil,thyme,sage,dill,fennel,marjoram,oregano,parsley,rosemary,tarragon,coriander,chervil,sorrel,cumin,azalea_run,iris_pilot,lobelia,primrose,rosehip,redbud,verbena,sundew,jonquil,crocus,bluebell,heather,aster,petunia,anemone,nigella,lavatera,flax,calendula,alyssum,carnation,delphinium,periwinkle,dianthus,fuchsia,geranium,tulip,violet,zinnia,daisy,lily,amaranth,acacia,moss,purslane,tamarind,hyssop,bergamot,gentian,cardoon,cassava,cherimoya,pomelo,chamomile
     return (FINAL,chestnut.EXILE,chestnut.FINAL,chestnut.RESTORED,chestnut.GUARD,
-            dogwood.SHA,dogwood.TIMED,dogwood.GATE,hemlock.SHA,hemlock.BALANCED,redwood.SHA,sequoia.COMBINED,cinnamon.REPAIR,nutmeg.SHA,clove.SHA,clove.FIRST_FIX,clove.RESTORED,anise.SHA,*saffron_trial.DIGESTS.values(),basil.SHA,thyme.SHA,thyme.TUNED,sage.SHA,dill.SHA,fennel.SHA,marjoram.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA,cumin.SHA)
+            dogwood.SHA,dogwood.TIMED,dogwood.GATE,hemlock.SHA,hemlock.BALANCED,redwood.SHA,sequoia.COMBINED,cinnamon.REPAIR,nutmeg.SHA,clove.SHA,clove.FIRST_FIX,clove.RESTORED,anise.SHA,*saffron_trial.DIGESTS.values(),basil.SHA,thyme.SHA,thyme.TUNED,sage.SHA,dill.SHA,fennel.SHA,marjoram.SHA,oregano.SHA,parsley.SHA,rosemary.SHA,tarragon.SHA,coriander.SHA,chervil.SHA,sorrel.SHA,cumin.SHA,azalea_run.SHA,iris_pilot.SHA,lobelia.SHA,primrose.SHA,rosehip.SHA,redbud.SHA,verbena.SHA,sundew.SHA,jonquil.SHA,crocus.SHA,bluebell.SHA,heather.SHA,aster.SHA,petunia.SHA,anemone.SHA,nigella.SHA,lavatera.SHA,flax.SHA,calendula.SHA,alyssum.SHA,carnation.SHA,delphinium.SHA,periwinkle.SHA,dianthus.SHA,fuchsia.SHA,geranium.SHA,tulip.SHA,violet.SHA,zinnia.SHA,daisy.SHA,lily.SHA,amaranth.SHA,acacia.SHA,moss.SHA,purslane.SHA,tamarind.SHA,hyssop.SHA,bergamot.SHA,gentian.SHA,cardoon.SHA,cassava.SHA,cherimoya.SHA,pomelo.SHA,chamomile.SHA)
 
 
 def age_panel(a,b,actor,image,*,candidate=FINAL):

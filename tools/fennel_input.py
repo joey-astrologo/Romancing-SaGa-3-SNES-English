@@ -50,4 +50,9 @@ def town(image):
             if image[0x41145a:0x41145f]==bytes.fromhex('00d05396d3'):
                 from . import oregano_escape_town
                 keys.update(oregano_escape_town.town())
+                # The door also runs when the player never took the key.
+                # Keep the same recorded town encounters after that lookup.
+                if image[0x411450:0x411455]==bytes.fromhex('dbb153abb2'):
+                    keys.update(dict.fromkeys(range(12293,12297)))
+                    keys.update(dict.fromkeys(range(12288,12292),8))
     return keys

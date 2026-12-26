@@ -1,0 +1,19 @@
+{
+  "core": "Snes9x",
+  "version": "1.63 af870e0",
+  "route": "field-thomas",
+  "frames": 7,
+  "captures": {
+    "7": "/Users/joey/Documents/Workplace/romancing saga 3/work/campanula/quick/x/result"
+  },
+  "state": {
+    "7": {
+      "event": "84E",
+      "pc": "FC2445",
+      "end": "24B3",
+      "active": 1,
+      "hero": 2,
+      "name": "A497878E00000000"
+    }
+  }
+}
