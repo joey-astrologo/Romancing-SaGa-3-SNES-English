@@ -89,6 +89,8 @@ def capture(folder,image,*,script="spell_menu.lua",last=15330,watch_ranges=None,
                                     cwd=tmp,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=255)
         check(result.returncode==0 and target.read_bytes()==image,f"Spell replay failed in {folder}")
     (folder/"sha256.txt").write_text(r.sha(image)+"\n")
+    from . import trace_space
+    trace_space.completed(folder)
 
 
 def replay(root,base,image):

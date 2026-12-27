@@ -15,9 +15,19 @@ local n,started,entered=0,nil,0
 local main=256*#edges*#modes
 local count=main+114*#modes
 local bank,at,mode
+local extra=os.getenv('RS_STORY_BANKS')
+local spans={}
+local total=count+131072
+if extra then
+    for b,a,z in extra:gmatch('(%x+):(%x+):(%x+)') do
+        local lo,hi=tonumber(a,16),tonumber(z,16)
+        spans[#spans+1]={bank=tonumber(b,16),first=total,at=lo,limit=total+hi-lo}
+        total=total+hi-lo
+    end
+end
 hook(0xc01c20,function()
     assert(not started)
-    if n==count+131072 then
+    if n==total then
         clocks:close()
         out:close()
         trace:close()
@@ -30,8 +40,15 @@ hook(0xc01c20,function()
         mode=modes[n%#modes+1]
     elseif n<count then
         bank,at,mode=0xef,0x892c+(n-main)//#modes,modes[n%#modes+1]
-    else
+    elseif n<count+131072 then
         bank,at,mode=0x75-2*((n-count)//65536),(n-count)%65536,0
+    else
+        for _,s in ipairs(spans) do
+            if n<s.limit then
+                bank,at,mode=s.bank,s.at+n-s.first,0
+                break
+            end
+        end
     end
     local cursor=(at+1)%65536
     write(0x78,cursor)

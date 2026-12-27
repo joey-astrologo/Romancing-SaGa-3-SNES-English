@@ -194,7 +194,7 @@ def save_state(ram):
                 hp=int.from_bytes(c.string_at(ram+0xF014, 2), "little"))
 
 
-def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
+def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None, extra_frames=None):
     if route not in ("", "wait", "prepare", "save", "load", "ride", "arrival", "exchange", "kitchen", "ship", "ending", "equipment", *OPENING, *NATURAL):
         raise ValueError("Unknown replay route")
     persistence = route in ("save", "load")
@@ -263,7 +263,7 @@ def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
     @register("video_refresh", None, P, U, U, S)
     def video(ptr, w, h, pitch):
         nonlocal capture
-        if ptr and frame in checkpoints:
+        if ptr and (frame in checkpoints or (extra_frames and frame in extra_frames)):
             capture = (c.string_at(ptr, pitch*h), w, h, pitch, fmt)
 
     @register("input_state", c.c_int16, U, U, U, U)
@@ -339,6 +339,12 @@ def run(core, rom, data, route="", *, extra_save_shots=None, tavern_hold=None):
                 report.setdefault("sram", {})[frame] = hashlib.sha256(c.string_at(ptr, size)).hexdigest()
         elif ram and (frame in checkpoints or frame in (4060, 9276, frames)):
             report["state"][frame] = room_state(ram)
+        # A fixture can request repeated screens (e.g. two uses of the
+        # same order) in addition to the route's distinct checkpoints.
+        if extra_frames and frame in extra_frames:
+            if not capture:
+                raise ValueError(f"Missing fixture frame {frame}")
+            png(Path(extra_frames[frame]), *capture)
         if frame in checkpoints:
             if not capture:
                 sys.exit(f"missing video at {frame}")

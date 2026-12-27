@@ -25,10 +25,10 @@ def cases(info):
             yield 0xfc,pos,lim,n+delta,lo
 
 
-def probe(folder,image,info):
+def probe(folder,image,info,*,samples=None):
     folder=folder.resolve()
     folder.mkdir(parents=True)
-    rows=''.join(' '.join(map(str,row))+'\n'for row in cases(info))
+    rows=''.join(' '.join(map(str,row))+'\n'for row in (cases(info) if samples is None else samples))
     (folder/'cases.txt').write_text(rows)
     fixture=bytearray(image)
     for reset in (0xff00,0x40ff00):

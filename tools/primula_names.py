@@ -50,8 +50,13 @@ def check_installed(cart):
         first=0x6b0a87
     signature=r.sha(cart[FIRST:FIRST+53])
     standard='32cc259d04ae3aaae552e3105f575a2052c0e35a98cad633c220e74592c0e429'
+    # The Pidona label selector extends only the last rejection of the
+    # Taftan chain. Pin both the original and extended forms independently.
+    chain=r.sha(cart[0x6b0f00:0x6b1100])
+    smiths=(chain=='54438a844c360050b9b9acd7ff535f8b6c697733cfa3d544bd109921dc55e4da' and
+            r.sha(cart[0x6bce00:0x6bcf18])=='defbdfff31e8afa4a1a666e9bb4cd7436ee44ef613c2572ba0968409274ce4ad')
     taftan=(signature=='769965881a0d457721d9ab50a11aeb1ece486a63031d1a1510d57b8338644d13' and
-            r.sha(cart[0x6b0f00:0x6b1100])=='ab64df21059b0a4af4e7a215b3774d68cd494df890a5ee5ba4392a4669d36c7d')
+            (smiths or chain=='ab64df21059b0a4af4e7a215b3774d68cd494df890a5ee5ba4392a4669d36c7d'))
     check(cart[first:first+4]==h('5c000b6b') and cart[EXIT:EXIT+4]==h('5c240b6b') and
           (signature==standard or taftan) and
           cart[0x4f85a1:0x4f85a4]==h('4f5c02') and

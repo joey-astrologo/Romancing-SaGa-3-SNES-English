@@ -13,7 +13,7 @@ SHA='4c36eec3fc8471981a527ba56d72945331a9101adf4696eb508e51c65e4a9dcc'
 TEST='d0d69d3089961e7384b96739df31dd42fb1c107d58d8b0a5eaf50a6f5f5c9f88'
 
 
-def probe(folder,cart,full=False,*,fixture='quince.lua'):
+def probe(folder,cart,full=False,*,fixture='quince.lua',story_banks='',timeout=75):
     folder.mkdir(parents=True)
     image=bytearray(cart)
     if full:
@@ -23,7 +23,12 @@ def probe(folder,cart,full=False,*,fixture='quince.lua'):
     init=q.h('7818fba97e48abc230a2ff1f9aa25aa5a0a55a4c201c')
     image[0x1c00:0x1c00+len(init)]=init
     image[0x1c20:0x1c26]=q.h('e2205cf71fff')
-    for pc in (k.mc.mb.LATIN,k.cartridge.EXCHANGE_CODE):
+    # Include the original room dispatch when surveying the full event archive.
+    stock=k.cartridge.EXCHANGE_CODE
+    if fixture=='field_inventory.lua':
+        stock=0x3a5c13
+        check(cart[stock:stock+9]==q.h('c2209c3fd35cfc1fff'),'Changed native dispatch')
+    for pc in (k.mc.mb.LATIN,stock):
         image[pc:pc+4]=q.h('5c201cc0')
     name=cart.index(q.h('c220e678a58d0a0a0a0a'),0x67a200,0x67a280)
     image[name+2:name+6]=q.h('5c1c5cfa')
@@ -31,9 +36,9 @@ def probe(folder,cart,full=False,*,fixture='quince.lua'):
         path=Path(tmp)/'test.sfc'
         path.write_bytes(image)
         with (folder/'run.log').open('w')as log:
-            subprocess.run([r.MESEN,'--testrunner','--timeout=75',path,r.TEST/fixture],
-                           env=dict(os.environ,HOME=tmp,RS_OUT=str(folder)),cwd=tmp,
-                           stdout=log,stderr=subprocess.STDOUT,timeout=90,check=True)
+            subprocess.run([r.MESEN,'--testrunner',f'--timeout={timeout}',path,r.TEST/fixture],
+                           env=dict(os.environ,HOME=tmp,RS_OUT=str(folder),RS_STORY_BANKS=story_banks),cwd=tmp,
+                           stdout=log,stderr=subprocess.STDOUT,timeout=timeout+15,check=True)
     (folder/'sha256.txt').write_text(r.sha(cart))
 
 

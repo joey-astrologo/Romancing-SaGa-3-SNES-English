@@ -37,18 +37,18 @@ def center(text):
     return ' '*max(0,(144-f.batch.width(text)+4)//8)+text
 
 
-def event(cart,*,hold=32):
-    check(r.sha(cart)==m.d.SHA and hold in (32,80,112),'Wrong dream trial')
+def script(cart,hold):
+    """Build relocatable bytes and marker offsets for the five dream records."""
+    from .field_blocks import Script
+    check(hold in (32,80,112),'Wrong dream trial')
     source(cart)
     stock=r.rom_bytes()
-    check(any(x<=FIRST<STOP<=y for x,y in p.free(p.n.read()))and
-          cart[FIRST:STOP]==stock[FIRST-0x400000:STOP-0x400000],'Occupied dream block')
     check(cart[0x3b80c7:0x3b8182]==stock[0x3b80c7:0x3b8182]and cart[0x3b7fad:0x3b7fb2]==h('057236b70e'),
           'Changed post-dream call')
     marks,paths=[],{}
     data=bytearray(cart[0x3b80c7:0x3b80cf])
     def pc():
-        return FIRST+len(data)
+        return len(data)
     def draw(line,budget=0):
         at=len(marks)
         for i,row in enumerate(WORDS[line]):
@@ -77,10 +77,24 @@ def event(cart,*,hold=32):
             draw(68036)
             data[begin-1]=len(data)-begin
     data.extend(cart[0x3b812e:0x3b8182])
-    end=pc()
-    data.append(0)
+    result=Script()
+    result.raw(data)
+    result.marks=marks
+    return result,paths
+
+
+def event(cart,*,hold=32):
+    check(r.sha(cart)==m.d.SHA,'Wrong dream trial')
+    stock=r.rom_bytes()
+    check(any(x<=FIRST<STOP<=y for x,y in p.free(p.n.read()))and
+          cart[FIRST:STOP]==stock[FIRST-0x400000:STOP-0x400000],'Occupied dream block')
+    body,offsets=script(cart,hold)
+    data=body.data+b'\0'
+    marks=[FIRST+j for j in body.marks]
+    paths={k:[FIRST+j for j in row]for k,row in offsets.items()}
+    end=FIRST+len(body.data)
     slot=f.slot(0x572)
-    check(pc()<=STOP and cart[slot:slot+5]==bytes(5),'Occupied 572')
+    check(end+1<=STOP and cart[slot:slot+5]==bytes(5),'Occupied 572')
     at=p.HIGH+(FIRST-0x758000)//8
     bits=bytearray((len(data)+7)//8)
     for x in marks:

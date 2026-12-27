@@ -1,5 +1,6 @@
 """Report separately on the playable trial and the latest emulator evidence."""
 import json
+from importlib import import_module
 import re
 from . import cumin as c, field_progress, project_progress, story_map, sorrel_audit
 from .marjoram_progress import counts, STYLE, pic
@@ -37,7 +38,7 @@ def tracker():
     (TRACKER/'audit.json').write_text(json.dumps(rows,indent=2)+'\n')
 
 
-def render():
+def render(*, ledger=None, history=None):
     builds={k:counts(k)for k in ('nutmeg','parsley','rosemary','chervil','sorrel','cumin')}
     proof=json.loads((root/'extended.json').read_text())
     check(proof['sha256']==c.SHA and proof['spells']['summary']['distinct']==42 and
@@ -286,7 +287,50 @@ def render():
     check(calendula.totals()==(1033,386),f'Unexpected Calendula coverage {calendula.totals()}')
     check(flax.totals()==(1027,382),f'Unexpected Flax coverage {flax.totals()}')
     check(lavatera.totals()==(992,369),f'Unexpected Lavatera coverage {lavatera.totals()}')
+    from . import prologue, training, fusion
+    if history is not None:
+        history.extend(chamomile.batches)
+    oxalis=chamomile.extend((prologue.IDS,prologue.LINES))
+    check(oxalis.totals()==(1422,554),'Oxalis event coverage')
     M=field_progress.Milestone
+    meadowsweet=oxalis.extend((training.FIRST,training.SPANS))
+    check(meadowsweet.totals()==(1430,556),'Training event coverage')
+    starflower=meadowsweet.extend((fusion.LINES,[line for rows in fusion.LINES.values() for line in rows]))
+    check(starflower.totals()==(1455,566),'Fusion event coverage')
+    from . import residents, town_choices, voyages, recruits, fairies, captain, launch, anchors, shorts, moses, professor, minstrel, contracts, dragon, east, huang
+    bellflower=starflower.extend((residents.LINES,residents.LINES.values()))
+    check(bellflower.totals()==(1541,652),'Bellflower event coverage')
+    catmint=bellflower.extend((town_choices.LINES,[line for rows in town_choices.LINES.values() for line in rows]))
+    check(catmint.totals()==(1686,725),f'Catmint event coverage {catmint.totals()}')
+    feverfew=catmint.extend((voyages.LINES,[line for rows in voyages.LINES.values() for line in rows]))
+    check(feverfew.totals()==(1807,780),'Feverfew event coverage')
+    lunaria=feverfew.extend((recruits.LINES,[line for rows in recruits.LINES.values() for line in rows]))
+    check(lunaria.totals()==(1923,826),'Lunaria event coverage')
+    vervain=lunaria.extend((fairies.LINES,[line for rows in fairies.LINES.values() for line in rows]))
+    check(vervain.totals()==(2024,895),'Vervain event coverage')
+    samphire=vervain.extend((captain.LINES,[line for rows in captain.LINES.values() for line in rows]))
+    check(samphire.totals()==(2061,903),'Samphire event coverage')
+    seafoam=samphire.extend((launch.LINES,[line for rows in launch.LINES.values() for line in rows]))
+    check(seafoam.totals()==(2075,908),'Seafoam event coverage')
+    seagrass=seafoam.extend((anchors.LINES,[line for rows in anchors.LINES.values() for line in rows]))
+    check(seagrass.totals()==(2104,922),'Seagrass event coverage')
+    begonia=seagrass.extend((shorts.LINES,[line for rows in shorts.LINES.values() for line in rows]))
+    check(begonia.totals()==(2174,937),'Begonia event coverage')
+    mullein=begonia.extend((moses.LINES,[line for rows in moses.LINES.values() for line in rows]))
+    check(mullein.totals()==(2232,959),'Mullein event coverage')
+    elder=mullein.extend((professor.LINES,[line for rows in professor.LINES.values() for line in rows]))
+    check(elder.totals()==(2343,968),'Elder event coverage')
+    harebell=elder.extend((minstrel.LINES,[line for rows in minstrel.LINES.values() for line in rows]))
+    check(harebell.totals()==(2378,979),'Harebell event coverage')
+    goldenrod=harebell.extend((contracts.LINES,[n for ids in contracts.LINES.values() for n in ids
+                                                if n not in (73277,63309)]))
+    check(goldenrod.totals()==(2409,993),'Goldenrod event coverage')
+    jacaranda=goldenrod.extend((dragon.LINES,[n for ids in dragon.LINES.values() for n in ids]))
+    check(jacaranda.totals()==(2430,996),'Jacaranda event coverage')
+    peach=jacaranda.extend((east.LINES,[n for ids in east.LINES.values() for n in ids]))
+    check(peach.totals()==(2478,1009),'Peach event coverage')
+    bramble=peach.extend((huang.LINES,[n for ids in huang.LINES.values() for n in ids]))
+    check(bramble.totals()==(2488,1016),'Bramble event coverage')
     milestones=[
         M('Azalea',current,'../azalea/paired/index.html',''),
         M('Iris',joined,'../iris-pilot/index.html','Yarmouth, government choices and both Evil Ogre panels.'),
@@ -325,9 +369,74 @@ def render():
         M('Cassava',cassava,'../cassava/index.html','Visit Fullbright in Wilmington and compare both departures for Zweig.'),
         M('Cherimoya',cherimoya,'../cherimoya/index.html','Follow Julian and Monika to the reunion and try the company menu.'),
         M('Pomelo',pomelo,'../pomelo/index.html','Visit Vanguard by ferry or switch Julian to his unarmed commands.'),
-        M('Chamomile',chamomile,'../chamomile/index.html','Compare both stair warnings and the two landings.')]
-    groups=field_progress.group_candidates(field_progress.scan(),chamomile)
-    change='Chamomile adds both solo warnings and the remaining landing dialogue. Pomelo adds the Vanguard residents, pub and unarmed battle commands. Cherimoya adds the reunion and live business names. Cassava adds Wilmington, the shared farewell and Julian’s cabin visit. Cardoon adds Broadsword after checking Thomas and Julian. Gentian adds four workshop recruits and three business choices. Hyssop adds Monika’s voyage and the conversation in the hold. Tamarind adds Stanley and its map discoveries. Purslane adds Faros and two sword commands. Moss adds the dark-room conversations and Monika’s changing initial. Acacia adds Ryblov, House Rzhyev and the animal buyer in Zweig. Daisy adds two audiences and completes the three dream chest rewards. Violet adds Monika’s rescue, Godwin’s replies and the Zweig guard’s explanation and refusal. Geranium adds the cave bard and two dream rewards in eight voices. Fuchsia adds Zweig residents and the pub, all door replies at Muse’s house and the palace and cave on Monika’s branch. Dianthus adds five forest and cave lines, eleven records for Muse and five combat labels. Periwinkle adds seven ferry routes, five shared rumors and five palace conversations. Delphinium adds six Loanne pub scripts, the Pidona bartender, the Maximus clue and four Yarmouth replies. Carnation adds Thomas’s conversation with Sarah, the Pidona junction and eight spoken attacks. Alyssum adds both pubs, Yarmouth residents and Fullbright’s first business proposal. Calendula adds both workshop assignments and their capacity redirects plus four battle labels. Flax adds 35 distinct records in Pidona, including the full story Thomas hears at Muse’s. Lavatera adds 13 scripts in Loanne and Pidona and the Wrapper and Acid battle positions. Nigella adds the search for Gon and eight Loanne palace staff scripts. Anemone adds Gon’s rescue dialogue and both palace exit messages. Petunia adds the Sinon lead-in, the solo reply and seven Yarmouth battle labels. Aster adds both answers at Ellen’s table. Heather adds the two palace bedroom doors and both of Shadow’s reports. Crocus adds the Dream Eater warning, the children’s conversation and the exchange when Muse wakes. Jonquil brings government warnings, workshop deliveries and Robin’s three spoken moves. Sundew adds the Dream Eater choice, street conversations and the Lightspeed title. Verbena restores Thomas’s kitchen timing and adds House Claudius, weapon and armor development, Poison Fangs and Ultrasonic Wave. Redbud adds price tiers, diplomatic choices, donations, military proposals and research awards, plus the Souffle, Robin and Warbat labels. Rosehip adds Cain’s follow-up, Nora’s options, the Divine Order, government invitations and five Yarmouth commands. Primrose adds the Pidona workshop and government Help, and keeps 15 command positions in English after Defend. Lobelia adds two Robin scenes, the government status panel and five commands for Mikhail. Iris combines Yarmouth dialogue, the government menus and both Evil Ogre panels. Azalea gained 90 records and English in 42 more scripts since Pepper. The later recordings cover three visits to Julian, Julian recruiting each of four companions, Ellen’s return to Khalid, both answers to Sarah at Thomas’s table and all three outcomes of the Princess Guard offer. Both acceptances now reach the guards, the kitchen staff and Julian’s visit to the throne. Battle checks also cover eleven attack awards, four growth notices, three enemy names, four more commands, Mikhail’s shorter list and two attack announcements on Katarina’s route. The Evil Ogre now names the last attacker in English in both recorded wins.'
+        M('Chamomile',chamomile,'../chamomile/index.html','Compare both stair warnings and the two landings.'),
+        M('Celandine',chamomile,'../celandine/index.html','Check Events, hold Y on a formation or open a full bag in Equipment.'),
+        M('Cyclamen',chamomile,'../cyclamen/index.html','Check Leonid’s Skills and the Inventory and Warehouse figures.'),
+        M('Cornflower',chamomile,'../cornflower/index.html','Search the 320 enemy slots and compare both battle panels.'),
+        M('Buttercup',chamomile,'../buttercup/index.html','Search 576 battle move records or compare both sides of the action panel.'),
+        M('Snapdragon',chamomile,'../snapdragon/index.html','Compare selectable commands and backing out of Defend or Flee.'),
+        M('Nasturtium',chamomile,'../nasturtium/index.html','Compare spoken moves, item receipts and breakage messages.'),
+        M('Honeysuckle',chamomile,'../honeysuckle/index.html','Compare level increases, skill mastery and ward messages.'),
+        M('Gladiolus',chamomile,'../gladiolus/index.html','Compare encounters, defeat names and battle dialogue.'),
+        M('Camellia',chamomile,'../camellia/index.html','Compare Commander Mode, its seven strategies, the Backpack and shortcut redraws.'),
+        M('Gazania',chamomile,'../gazania/index.html','Compare the 27 named army formations and shared awards.'),
+        M('Arnica',chamomile,'../arnica/index.html','Compare live captains and soldier counts on both sides.'),
+        M('Cleome',chamomile,'../cleome/index.html','Compare 62 army notices and search all 87 lines.'),
+        M('Cowslip',chamomile,'../cowslip/index.html','Search every fixed army message and open any of the 205 captures.'),
+        M('Bergenia',chamomile,'../bergenia/index.html','Play the 16 timed reports and compare the live counter.'),
+        M('Scilla',chamomile,'../scilla/index.html','Compare live orders, formations and the scrolling challenge.'),
+        M('Myrtle',chamomile,'../myrtle/index.html','Check all six army awards and the custom name crash repair.'),
+        M('Lantana',chamomile,'../lantana/index.html','Compare the castle gate, siege reports and three diversion times.'),
+        M('Amaryllis',chamomile,'../amaryllis/index.html','Check live names in the forest, rendezvous and failed diversion reports.'),
+        M('Lobularia',chamomile,'../lobularia/index.html','Compare both gate scenes and all eight army titles.'),
+        M('Caladium',chamomile,'../caladium/index.html','See the two commander losses and the surprise strategy.'),
+        M('Heliotrope',chamomile,'../heliotrope/index.html','Compare the final four army reports.'),
+        M('Forsythia',chamomile,'../forsythia/index.html','Compare Battle Prep and its two lists.'),
+        M('Polyanthus',chamomile,'../polyanthus/index.html','Compare the tournament results and review the Phase 3 inventory.'),
+        M('Ageratum',chamomile,'../ageratum/index.html','Review the first business screens and all 203 company names.'),
+        M('Impatiens',chamomile,'../impatiens/index.html','Compare monetary amounts, bids and funding responses.'),
+        M('Calathea',chamomile,'../calathea/index.html','Search the 536 business entries and compare the information and funding screens.'),
+        M('Asphodel',chamomile,'../asphodel/index.html','Compare the negotiation messages and search all 255 property names.'),
+        M('Wisteria',chamomile,'../wisteria/index.html','Compare the purchase, learned skill, quarterly results and 20 news notices.'),
+        M('Mimosa',chamomile,'../mimosa/index.html','Compare company setup, a takeover challenge and the full directory.'),
+        M('Oxalis',oxalis,'../oxalis/index.html','The four new records are the automatic prologue. Leave the controller idle to see all four.'),
+        M('Hollyhock',oxalis,'../hollyhock/index.html','Compare the 16 tournament teams, winner panels and the formation at the first fight.'),
+        M('Edelweiss',oxalis,'../edelweiss/index.html','Use this or later builds for the eastern map. Compare 52 place names and the star selection check.'),
+        M('Snowdrop',oxalis,'../snowdrop/index.html','Compare all 18 original staff cards and the final logo.'),
+        M('Meadowsweet',meadowsweet,'../meadowsweet/index.html','Eight training records include the menu, four guide pages and three cards.'),
+        M('Starflower',starflower,'../starflower/index.html','Anna’s two menus and spell lessons include all four formation diagrams.'),
+        M('Bellflower',bellflower,'../bellflower/index.html','86 complete dialogue runs across 118 pages. The comparison shows 11 assisted cases including the actual quest flag changes.'),
+        M('Catmint',catmint,'../catmint/index.html','67 choices and 78 other passages. Compare shared replies and conditional choices in 22 assisted scenes.'),
+        M('Feverfew',feverfew,'../feverfew/index.html','Vanguard navigation, the Arctic Lake job and red coral. Compare 32 paired cases including the three depths.'),
+        M('Lunaria',lunaria,'../lunaria/index.html','Companions and trials. Compare 39 paired cases including two palace prompts with edited names.'),
+        M('Vervain',vervain,'../vervain/index.html','The six butterfly routes, Zelnam and Huang. The latter part of the gallery has final battle spoilers.'),
+        M('Samphire',samphire,'../samphire/index.html','All eight protagonists negotiate with the captain and ask Harman about the dolphin. The 108 versions count as 37 distinct records.'),
+        M('Seafoam',seafoam,'../seafoam/index.html','Vanguard at night, the bartender, placing the figurine and the failed launch. The earlier English question counts once.'),
+        M('Seagrass',seagrass,'../seagrass/index.html','Vanguard launches. Compare both destination exchanges, all four Abyss Gate choices and the eight warnings.'),
+        M('Begonia',begonia,'../begonia/index.html','Compare the bandit’s three offers, Yarmouth, the temple, the circus and the Everfrost Crystal. The Japanese third payout is preserved.'),
+        M('Mullein',mullein,'../mullein/index.html','Compare the Moses offers, rewards, help for Vanguard and both replies after the dispute at Deadman’s Well.'),
+        M('Elder',elder,'../elder/index.html','The Professor’s dance, pets, rat and machine, plus the eight Moses gate replies. The 111 new entries include 63 fragments in the performance.'),
+        M('Harebell',harebell,'../harebell/index.html','The Minstrel’s old and new songs, the choice to hear Dora’s story and a list of relics. Compare 44 pairs including the invitation to join.'),
+        M('Goldenrod',goldenrod,'../goldenrod/index.html','Compare both mercenary offers, defeat and victory, the dolphin clue, the storeroom and bank withdrawals.'),
+        M('Jacaranda',jacaranda,'../jacaranda/index.html','Gwayne’s alliance, the return with greater skill and Sarah’s meeting with the Young Boy.'),
+        M('Peach',peach,'../peach/index.html','Bai Meiniang, Zhi Ling, the Zelnam Tribe and Rashkuta. Three exchanges have separate versions for all eight protagonists.'),
+        M('Bramble',bramble,'../bramble/index.html','The rooftop confrontation and the live party list at the eastern gate.')]
+    updates=[]
+    for build in project_progress.STORY_BUILDS:
+        index=import_module('.'+build.module,__package__).LINES
+        previous=milestones[-1].coverage
+        current=previous.extend((index,[n for ids in index.values() for n in ids]))
+        check(current.totals()==build.totals,build.name+' event coverage')
+        milestones.append(M(build.name,current,'../'+build.name.lower()+'/index.html',build.summary))
+        updates.append(f'{build.name} adds {len(current.records-previous.records)} records. {build.summary} ')
+    if ledger is not None:
+        latest = milestones[-1]
+        ledger.update(build=latest.name,records=sorted(latest.coverage.records),
+                      scripts=sorted(latest.coverage.scripts))
+    groups=field_progress.group_candidates(field_progress.scan(),milestones[-1].coverage)
+    remaining = {i:sorted(ids) for rows in groups.values() for i,ids in rows.items()}
+    check(remaining=={0x48e:[50543,50562],0x48f:[50588]},'New nearby dialogue requires review')
+    change=''.join(reversed(updates))+'Bramble adds ten records and English in seven more scripts. All five gate choices use live English names. Peach adds 48 records across 14 scripts, one of which already contained English. Jacaranda adds 21 records and English in three more scripts. Goldenrod adds 31 records in 14 scripts including the two contracts and bank transactions. Harebell adds 35 records and 11 scripts for the Minstrel. Elder adds 111 entries in 11 scripts, including two partly translated events. Mullein adds 58 entries across 22 scripts in Moses. Begonia adds 70 entries across 15 town scripts. Seagrass adds the successful launch and the four Abyss Gate entrances. Seafoam adds the discovery, stolen dolphin and first launch attempt. Samphire adds the captain’s offers, hidden entrance, control room and Harman. Vervain adds fairy hints, the eastern campaign and late party replies. Lunaria adds recruitment, trial instructions and the Abyss Gates account. Feverfew adds the hunt, treasure hints and submarine choices. Catmint adds town choices, shared replies and branching requests. Bellflower adds town conversations, two guarded gates and branch replies. Starflower adds Anna’s spell menus and diagrams. Meadowsweet adds the training guide and drills. Snowdrop adds the original 1995 staff roll. Edelweiss adds the English map labels and restores the eastern list boundary. Hollyhock adds the tournament bracket and formation. Oxalis adds all four automatic prologue panels. Mimosa adds company setup and defensive bidding. Wisteria covers the quarterly results, funding and property notices, partner list and news. Asphodel adds 68 negotiation patterns and 52 more properties. Calathea adds 253 business entries and a live question. Impatiens adds grouped business amounts and first funding responses. Ageratum includes the first English account and bidding screens. Polyanthus completes the battle inventory with both tournament results. Forsythia covers the Battle Prep menus and help. Heliotrope completes all 153 army messages. Caladium covers commander losses and the surprise strategy. Lobularia adds two castle scenes and the challenge with eight titles. Amaryllis covers the forest, rendezvous and failed diversion. Lantana adds the castle gate, siege and diversion reports. Myrtle adds the six strategy awards and fixes the custom-name matchup crash. Scilla adds five army messages with live orders and formation names. Bergenia completes the timed reports and scrolling messages. Cowslip completes the 103 fixed army messages. Cleome adds 62 army messages, including 12 SFC drafts. Arnica translates the captains and soldier counts in the matchup. Gazania extends army formations from two to all 27 named slots. Camellia translates Commander Mode. Gladiolus adds seven notices and 20 battle scripts. Honeysuckle extends growth and mastery notices. Nasturtium adds spoken techniques and both item notifications. Snapdragon covers the command list and cancellations. Buttercup covers battle move titles. Cornflower covers enemy targets and attackers. Cyclamen completes the Phase 2 menu inventory. Celandine and Cyclamen leave field scripts unchanged. Chamomile adds both solo warnings and the remaining landing dialogue. Pomelo adds the Vanguard residents, pub and unarmed battle commands. Cherimoya adds the reunion and live business names. Cassava adds Wilmington, the shared farewell and Julian’s cabin visit. Cardoon adds Broadsword after checking Thomas and Julian. Gentian adds four workshop recruits and three business choices. Hyssop adds Monika’s voyage and the conversation in the hold. Tamarind adds Stanley and its map discoveries. Purslane adds Faros and two sword commands. Moss adds the dark-room conversations and Monika’s changing initial. Acacia adds Ryblov, House Rzhyev and the animal buyer in Zweig. Daisy adds two audiences and completes the three dream chest rewards. Violet adds Monika’s rescue, Godwin’s replies and the Zweig guard’s explanation and refusal. Geranium adds the cave bard and two dream rewards in eight voices. Fuchsia adds Zweig residents and the pub, all door replies at Muse’s house and the palace and cave on Monika’s branch. Dianthus adds five forest and cave lines, eleven records for Muse and five combat labels. Periwinkle adds seven ferry routes, five shared rumors and five palace conversations. Delphinium adds six Loanne pub scripts, the Pidona bartender, the Maximus clue and four Yarmouth replies. Carnation adds Thomas’s conversation with Sarah, the Pidona junction and eight spoken attacks. Alyssum adds both pubs, Yarmouth residents and Fullbright’s first business proposal. Calendula adds both workshop assignments and their capacity redirects plus four battle labels. Flax adds 35 distinct records in Pidona, including the full story Thomas hears at Muse’s. Lavatera adds 13 scripts in Loanne and Pidona and the Wrapper and Acid battle positions. Nigella adds the search for Gon and eight Loanne palace staff scripts. Anemone adds Gon’s rescue dialogue and both palace exit messages. Petunia adds the Sinon lead-in, the solo reply and seven Yarmouth battle labels. Aster adds both answers at Ellen’s table. Heather adds the two palace bedroom doors and both of Shadow’s reports. Crocus adds the Dream Eater warning, the children’s conversation and the exchange when Muse wakes. Jonquil brings government warnings, workshop deliveries and Robin’s three spoken moves. Sundew adds the Dream Eater choice, street conversations and the Lightspeed title. Verbena restores Thomas’s kitchen timing and adds House Claudius, weapon and armor development, Poison Fangs and Ultrasonic Wave. Redbud adds price tiers, diplomatic choices, donations, military proposals and research awards, plus the Souffle, Robin and Warbat labels. Rosehip adds Cain’s follow-up, Nora’s options, the Divine Order, government invitations and five Yarmouth commands. Primrose adds the Pidona workshop and government Help, and keeps 15 command positions in English after Defend. Lobelia adds two Robin scenes, the government status panel and five commands for Mikhail. Iris combines Yarmouth dialogue, the government menus and both Evil Ogre panels. Azalea gained 90 records and English in 42 more scripts since Pepper. The later recordings cover three visits to Julian, Julian recruiting each of four companions, Ellen’s return to Khalid, both answers to Sarah at Thomas’s table and all three outcomes of the Princess Guard offer. Both acceptances now reach the guards, the kitchen staff and Julian’s visit to the throne. Battle checks also cover eleven attack awards, four growth notices, three enemy names, four more commands, Mikhail’s shorter list and two attack announcements on Katarina’s route. The Evil Ogre now names the last attacker in English in both recorded wins.'
     body=[f'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>RS3 · Overall progress</title>
 <style>{STYLE}
@@ -335,17 +444,32 @@ article{{overflow:auto}}table{{width:100%;border-collapse:collapse;font-variant-
 td,th{{padding:.5em;border-bottom:1px solid #38565b;text-align:right}}th:first-child{{text-align:left}}
 summary{{cursor:pointer;padding:.55em 0;color:#93eac7}}
 meter{{width:100%;accent-color:#93eac7}}tbody tr:last-child{{color:#ffdaa1}}
-</style><main><small>ROMANCING SAGA 3 / PRIVATE TRANSLATION / 26 DECEMBER</small>
+</style><main><small>ROMANCING SAGA 3 / PRIVATE TRANSLATION / 27 DECEMBER</small>
 <h1>Translation progress</h1>
-<p><a href="#estimate">About 44% complete</a> · Cherimoya estimate, up about six percentage points from 38% · <a href="#overnight">Growth since Iris</a></p>
+<aside><b>Phase 7A.2 · Japanese resource search</b>
+<p><a href="../phase7a2/index.html">Open the search report</a> · <a href="../phase7a2/index.html#follow">Two leads for playtesting</a>. A forced diagnostic showed Japanese. No additional untranslated line was confirmed in ordinary play.</p>
+<b>Phase 7A · Automated audit</b>
+<p><a href="../phase7a/index.html">Inspect the translation audit</a> · <a href="../blackberry/ending/index.html">Ending and credits</a>. Blackberry remains the private playtest build. The 93% planning estimate includes earlier checks. Full playthroughs, editing and final hardware verification are still ahead.</p>
+<p><a href="../../build/latest-build/RS3-English-Blackberry-ExHiROM.sfc">Private ROM</a> · <a href="../../build/latest-build/RS3-JP-v1.1-to-English-Blackberry-ExHiROM.ips">IPS for unheadered Japanese v1.1</a> · <a href="../blackberry/index.html">21 screenshot pairs</a></p></aside>
+<p><a href="#estimate">About {project_progress.OVERALL:.0f}% complete</a> · {milestones[-1].name} · <a href="#pace">Speed since the workflow change</a> · <a href="#inventory">Original script inventory</a> · <a href="#overnight">Growth since Iris</a></p>
 <nav><a href="{milestones[-1].gallery}">Latest comparison</a><a href="../jonquil/index.html#letters">Government</a><a href="../jonquil/index.html#checks">Outpost replay</a><a href="../carnation/4acd8f5f/battle/index.html">Carnation battle comparison</a><a href="../lotan/kitchen/index.html">Latest repair</a><a href="../lotus-meeting/final/index.html">Palace dialogue</a><a href="../azalea/paired/index.html">Last attacker</a><a href="paired/index.html">Cumin in pictures</a><a href="../story-map/cumin/index.html">Explore all scripts</a>
 <a href="../chervil/progress.html">Chervil playtest</a><a href="../../docs/{milestones[-1].name.lower()}.md">Build notes</a></nav>
+{project_progress.pivot(milestones)}
+{field_progress.inventory_panel(milestones)}
 {field_progress.dashboard(milestones,builds['cumin'][0])}
 {project_progress.growth(milestones)}
 <details open id="estimate"><summary>Overall effort estimate and remaining work</summary>
-<p>The Cherimoya review kept the original weights. Story and quests moved from 10% to 22%, battles from 55% to 62%, minigames and graphics from 15% to 20%, and testing and editing from 25% to 30%. Tools and menus stayed at their previous estimates. There are 5,997 Steam dialogue and choice records in the source index. Some are remaster-only or lack a Japanese counterpart, so this is a rough comparison for the story estimate.</p>
-{project_progress.overview(areas=project_progress.CHERIMOYA,spell_folder='../chervil/cage',changes='<details><summary>Build history</summary>'+change+'</details>')}</details>
-{field_progress.queue_html(groups)}
+<p>We estimated <strong>44%</strong> (40–45%) at Cherimoya and <strong>50%</strong> at Cyclamen.
+Closing tools and menus added six points, including work already present before the pivot.
+The first six battle builds lifted our estimate for battles and army commands from 62% to 80%.
+That closes about half of the previously outstanding work in this area and adds 1.8 points overall.
+<a href="../camellia/index.html">Commander Mode</a> and <a href="../gazania/index.html">army formations</a>, plus the <a href="../arnica/index.html">matchup</a>, followed that review.
+<a href="../heliotrope/index.html">Heliotrope</a> completes all 153 army messages with wording.
+<a href="../forsythia/index.html">Forsythia</a> adds Battle Prep. We held the estimate at <strong>52%</strong> through that checkpoint.
+<a href="../polyanthus/index.html">Polyanthus</a> closes the known battle inventory, bringing the weighted total to 53.8%.
+The business builds, prologue, tournament bracket, destination labels, staff roll, army training and spell tutorials bring Phase 4 from 20% to an estimated 65%. The <a href="../phase4/index.html">combined review</a> closes the known Phase 4 inventory and brings the weighted total to 61.8%. The first story batch moves our planning estimate for that phase from 22% to 23%, bringing the total to 62.2%. Town choices and replies bring the story estimate to 25% and the weighted total to 63%. Feverfew moves the story estimate to 26% and overall effort to 63.4%. Lunaria brings story and quests to 27% and the weighted estimate to 63.8%. Vervain takes these estimates to 28% and 64.2%. Samphire takes them to 29% and 64.6%.</p>
+{project_progress.overview(areas=project_progress.LATEST,spell_folder='../chervil/cage',changes='<details><summary>Build history</summary>'+change+'</details>')}</details>
+{field_progress.queue_html(groups,dormant=True)}
 <section>''']
     for path,title in [('julian/trial/walk/page0','Julian at the pub'),('home/trial/ordinary/t28590','The doorman in Pidona'),
                        ('army/trial/luna/new2','An award after victory'),('targets/trial/thomas/Helldiver','Choosing a target')]:
@@ -481,4 +605,6 @@ if __name__=='__main__':
     parser.add_argument('--report-only',action='store_true',help='Use the existing opening audit')
     if not parser.parse_args().report_only:
         tracker()
-    (c.ROOT/'progress.html').write_text(render())
+    ledger = {}
+    (c.ROOT/'progress.html').write_text(render(ledger=ledger))
+    (c.ROOT/'coverage.json').write_text(json.dumps(ledger)+'\n')

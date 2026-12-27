@@ -1,5 +1,7 @@
 # Pidona Fisheries
 
+[The Ageratum build](ageratum.md) supersedes the earlier width trials and opening screen below. See the [company inventory](../work/ageratum/index.html) for the current labels. The Japanese amounts remain under review.
+
 The Japanese Super Famicom game draws ピドナ水産 from company **89** at file offset `3D431E`. The matching Japanese entry in the remaster is `companies` ID **90**, paired with **Pidona Fisheries**. The company picker, the confirmation screen and the first negotiation all request that name. The older English patch displays “Pidona water prod”.
 
 ## Replay

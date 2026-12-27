@@ -99,9 +99,14 @@ def panels(mask,hold):
             for tick,rows in ledger.items()}
 
 
-def verify(root=ROOT,hold=80,*,control=None,image=None):
-    base=t.m.d.read()
-    info=t.event(base,hold=hold)
+def verify(root=ROOT,hold=80,*,control=None,image=None,relocated=None,control_root=None):
+    control_root = root if control_root is None else control_root
+    if relocated is None:
+        base=t.m.d.read()
+        info=t.event(base,hold=hold)
+    else:
+        check(control is not None and image is not None,'Missing relocated item pair')
+        base,info=control,relocated
     if control is None:
         control=base
     if image is None:
@@ -115,13 +120,14 @@ def verify(root=ROOT,hold=80,*,control=None,image=None):
         for speed,cart in ((0,control),(hold,image)):
             lo,tape,shots=u.inputs(mask,speed)
             side=u.SIDES[speed]
-            folder=root/str(mask)/side
+            source = root if speed else control_root
+            folder=source/str(mask)/side
             rows=q.c.wc.kc.read(folder,r.sha(cart),tape,shots,lo)
             if mask==7:
                 movie(folder)
                 check(rows[144853-lo][1:2]==['56A']and rows[144853-lo][5]=='FB7FAB','Wrong caller')
             else:
-                check(rows[0][13]==r.sha((root/'7'/side/f'w{lo}.bin').read_bytes()),'Wrong items checkpoint')
+                check(rows[0][13]==r.sha((source/'7'/side/f'w{lo}.bin').read_bytes()),'Wrong items checkpoint')
             w=(folder/f'w{u.INSERT}.bin').read_bytes()
             end=(folder/'w149599.bin').read_bytes()
             bag=u.bag(mask)
@@ -148,7 +154,7 @@ def verify(root=ROOT,hold=80,*,control=None,image=None):
             pair.append(rows)
         q.c.wc.gameplay(*pair)
         check(pair[0][:147920-lo]==pair[1][:147920-lo],'Changed dream approach')
-        check((folder/'t149600.png').read_bytes()==(folder.parent/'base/t149600.png').read_bytes(),
+        check((folder/'t149600.png').read_bytes()==(control_root/str(mask)/'base/t149600.png').read_bytes(),
               'Changed item handoff')
         ticks+=len(rows)
     return dict(pairs=len(u.ALL),ticks=ticks,panels=pictures,marks=len(info['marks']))

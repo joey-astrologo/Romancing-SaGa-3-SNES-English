@@ -1,12 +1,288 @@
 # Romancing SaGa 3 — Super Famicom English translation
 
-The [Cherimoya effort review](work/cumin/progress.html#estimate) estimates **44% complete** across translation, engineering, testing and editing. [Growth since Iris](work/cumin/progress.html#overnight) tracks accepted additions.
+**Phase 7A.2 · Japanese resource search complete.** [Report and screenshots](work/phase7a2/index.html) · [Method and follow-up](docs/phase7a2.md). One Japanese army diagnostic requires a forced branch in the test. Track the rank tiles and second formation table during playtesting. No new ordinary-play translation defect was confirmed.
 
-**[Overall progress report](work/cumin/progress.html)** — [Chamomile](work/chamomile/index.html) contains 1,418 distinct active Steam records across 550 field scripts. Twenty-nine builds have added 515 records and 217 more scripts since Jonquil. The last eight-opening audit reached 96 scripts with English out of 158 visited on Cumin.
+**Phase 7A · Automated audit complete.** [Review the results](work/phase7a/index.html) · [Method and limitations](docs/phase7a.md). Blackberry remains the private playtest build. Full routes and editing are still ahead.
 
-**Chamomile · current private 8 MiB build** — [ROM](build/latest-build/RS3-English-Chamomile-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Chamomile-ExHiROM.ips) · [Both routes](work/chamomile/index.html) · [Verification](docs/chamomile.md)
+**Blackberry · current private 8 MiB build** — [ROM](build/latest-build/RS3-English-Blackberry-ExHiROM.sfc) · [IPS for unheadered Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Blackberry-ExHiROM.ips) · [21 screenshot pairs](work/blackberry/index.html) · [Inventory and checks](docs/blackberry.md)
 
-Work is paused for a discussion of the workflow and weekly usage. No new workflow trial has started. Keep [the registration trial](work/zweig-gate/draw/index.html) out of the build. Hold [the dream items](work/foxglove/items/checked/index.html) for automatic reading time review. Hardware remains deferred. Record routine spacing decisions in the [polish log](docs/spacing-review.md).
+[Overall progress](work/cumin/progress.html#estimate) is estimated at **93%** using the existing effort weights. The [workflow comparison](work/cumin/progress.html#pace) covers 75 private builds since Chamomile. This estimate credits earlier testing. It cannot establish how much of each route a player can finish without encountering an issue.
+
+The [script inventory](work/cumin/progress.html#inventory) covers all 3,072 slots. Of 1,198 original scripts with writing outside the numbered series, irregular triples and helper range, 1,191 have English in the source ledger. Six more are included in their callers. One invitation follows an early return. The remaining 912 slots with writing outside the ledger comprise 784 numbered entries, nine irregular triples and 119 helpers. [Opening and quest checks](work/damson-scope/index.html#scope) compare historical Cumin visits against the installed scripts. Full routes and hardware remain for Phase 7.
+
+Blackberry has 3,022 distinct Steam records across 1,220 scripts, including four prologue cards and 33 tutorial records. The [Damson snapshot](work/damson-scope/index.html) preserves the comparison before the last release.
+
+**Damson · pub replies** — [ROM](build/latest-build/RS3-English-Damson-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Damson-ExHiROM.ips) · [Pub replies in fifteen scripts](work/damson/index.html#scenes) · [Actor references and verification](docs/damson.md)
+
+**Medlar · Leonid and Monika** — [ROM](build/latest-build/RS3-English-Medlar-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Medlar-ExHiROM.ips) · [Grail and forest comparisons](work/medlar/index.html#scenes) · [Field inventory and verification](docs/medlar.md)
+
+**Persimmon · palace and army** — [ROM](build/latest-build/RS3-English-Persimmon-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Persimmon-ExHiROM.ips) · [Godwin’s forces and Julian’s summons](work/persimmon/index.html#scenes) · [Verification](docs/persimmon.md)
+
+**Citron · Kyrdlund and the party’s final statistics** — [ROM](build/latest-build/RS3-English-Citron-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Citron-ExHiROM.ips) · [Kyrdlund, hunters and final statistics](work/citron/index.html#scenes) · [Verification](docs/citron.md)
+
+**Fig · general treasure receipts** — [ROM](build/latest-build/RS3-English-Fig-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Fig-ExHiROM.ips) · [Items, money and locked doors](work/fig/index.html#scenes) · [Verification](docs/fig.md)
+
+**Plum · Pidona and Vanguard** — [ROM](build/latest-build/RS3-English-Plum-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Plum-ExHiROM.ips) · [Pidona smithing and the Vanguard inn](work/plum/index.html#scenes) · [Verification](docs/plum.md)
+
+**Apricot · the Masquerade and the Holy Grail** — [ROM](build/latest-build/RS3-English-Apricot-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Apricot-ExHiROM.ips) · [The Masquerade, Frostburg, Gwayne and the Holy Grail](work/apricot/index.html#scenes) · [Verification](docs/apricot.md)
+
+**Kiwi · fusion scrolls and field conversations** — [ROM](build/latest-build/RS3-English-Kiwi-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Kiwi-ExHiROM.ips) · [Fusion scrolls, Sarah and Ellen, Faros and trade](work/kiwi/index.html#scenes) · [Verification](docs/kiwi.md)
+
+**Lychee · Loanne and merchant rewards** — [ROM](build/latest-build/RS3-English-Lychee-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lychee-ExHiROM.ips) · [Loanne and merchant rewards](work/lychee/index.html#scenes) · [Verification](docs/lychee.md)
+
+**Papaya · Maximus’s tower** — [ROM](build/latest-build/RS3-English-Papaya-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Papaya-ExHiROM.ips) · [Maximus’s tower and the five relics](work/papaya/index.html#scenes) · [Verification](docs/papaya.md)
+
+**Guava · Ake and Tatyana** — [ROM](build/latest-build/RS3-English-Guava-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Guava-ExHiROM.ips) · [The Ake trade and Tatyana’s eight aliases](work/guava/index.html#scenes) · [Verification](docs/guava.md)
+
+**Marula · Show of Wonders** — [ROM](build/latest-build/RS3-English-Marula-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Marula-ExHiROM.ips) · [Show of Wonders and the Dolphin Figurine](work/marula/index.html#scenes) · [Verification](docs/marula.md)
+
+**Acorn · shipwreck reunion** — [ROM](build/latest-build/RS3-English-Acorn-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Acorn-ExHiROM.ips) · [The shipwreck, Pidona ruins and the northern inn](work/acorn/index.html#scenes) · [Verification](docs/acorn.md)
+
+**Pecan · palace and castle dialogue** — [ROM](build/latest-build/RS3-English-Pecan-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Pecan-ExHiROM.ips) · [Loanne, Myules, Castle Leonid and Pidona](work/pecan/index.html#scenes) · [Verification](docs/pecan.md)
+
+**Oak · Monika’s wedding** — [ROM](build/latest-build/RS3-English-Oak-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Oak-ExHiROM.ips) · [Monika’s wedding and palace invitations](work/oak/index.html#scenes) · [Verification](docs/oak.md)
+
+**Walnut · Paul in the hideout** — [ROM](build/latest-build/RS3-English-Walnut-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Walnut-ExHiROM.ips) · [Paul in the bandit hideout](work/walnut/index.html#scenes) · [Verification](docs/walnut.md)
+
+**Mulberry · Nina after the rat battle** — [ROM](build/latest-build/RS3-English-Mulberry-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Mulberry-ExHiROM.ips) · [Nina after the battle](work/mulberry/index.html#scenes) · [Verification](docs/mulberry.md)
+
+**Hickory · The cave at Kyrdlund** — [ROM](build/latest-build/RS3-English-Hickory-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Hickory-ExHiROM.ips) · [Kyrdlund and Nina](work/hickory/index.html#scenes) · [Verification](docs/hickory.md)
+
+**Locust · Khalid and Fatima** — [ROM](build/latest-build/RS3-English-Locust-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Locust-ExHiROM.ips) · [Khalid and Fatima](work/locust/index.html#scenes) · [Verification](docs/locust.md)
+
+**Wintergreen · The fifth gate** — [ROM](build/latest-build/RS3-English-Wintergreen-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Wintergreen-ExHiROM.ips) · [Johannes and Anna](work/wintergreen/index.html#scenes) · [Verification](docs/wintergreen.md)
+
+**Honeydew · Fourth gate** — [ROM](build/latest-build/RS3-English-Honeydew-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Honeydew-ExHiROM.ips) · [The fourth Abyss Gate](work/honeydew/index.html#scenes) · [Verification](docs/honeydew.md)
+
+**Snowberry · All eight epilogues** — [ROM](build/latest-build/RS3-English-Snowberry-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Snowberry-ExHiROM.ips) · [All eight epilogues](work/snowberry/index.html#scenes) · [Verification](docs/snowberry.md)
+
+**Thistle · Reunion in the Abyss** — [ROM](build/latest-build/RS3-English-Thistle-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Thistle-ExHiROM.ips) · [Reunion in the Abyss](work/thistle/index.html) · [Verification](docs/thistle.md)
+
+**Bramble · Huang City and the eastern gate** — [ROM](build/latest-build/RS3-English-Bramble-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Bramble-ExHiROM.ips) · [Huang City and the eastern gate](work/bramble/index.html) · [Verification](docs/bramble.md)
+
+**Peach · Bai Meiniang and Rashkuta** — [ROM](build/latest-build/RS3-English-Peach-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Peach-ExHiROM.ips) · [Bai Meiniang and Rashkuta](work/peach/index.html) · [Verification](docs/peach.md)
+
+**Jacaranda · Gwayne and the Young Boy** — [ROM](build/latest-build/RS3-English-Jacaranda-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Jacaranda-ExHiROM.ips) · [Gwayne and the Young Boy](work/jacaranda/index.html) · [Verification](docs/jacaranda.md)
+
+**Goldenrod · mercenaries and money** — [ROM](build/latest-build/RS3-English-Goldenrod-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Goldenrod-ExHiROM.ips) · [Mercenaries and money](work/goldenrod/index.html) · [Verification](docs/goldenrod.md)
+
+**Harebell · the Minstrel’s tales** — [ROM](build/latest-build/RS3-English-Harebell-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Harebell-ExHiROM.ips) · [The Minstrel’s tales](work/harebell/index.html) · [Verification](docs/harebell.md)
+
+**Elder · the Professor** — [ROM](build/latest-build/RS3-English-Elder-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Elder-ExHiROM.ips) · [The Professor and the Moses gates](work/elder/index.html) · [Verification](docs/elder.md)
+
+**Mullein · rival mages** — [ROM](build/latest-build/RS3-English-Mullein-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Mullein-ExHiROM.ips) · [Moses and Deadman’s Well](work/mullein/index.html) · [Verification](docs/mullein.md)
+
+**Begonia · town conversations** — [ROM](build/latest-build/RS3-English-Begonia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Begonia-ExHiROM.ips) · [Town conversations](work/begonia/index.html) · [Verification](docs/begonia.md)
+
+**Seagrass · Vanguard and the gates** — [ROM](build/latest-build/RS3-English-Seagrass-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Seagrass-ExHiROM.ips) · [Vanguard launches and the Abyss Gates](work/seagrass/index.html) · [Verification](docs/seagrass.md)
+
+**Seafoam · Vanguard at night** — [ROM](build/latest-build/RS3-English-Seafoam-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Seafoam-ExHiROM.ips) · [Vanguard at night and the stolen dolphin](work/seafoam/index.html) · [Verification](docs/seafoam.md)
+
+**Samphire · captain and Harman** — [ROM](build/latest-build/RS3-English-Samphire-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Samphire-ExHiROM.ips) · [Vanguard and Harman](work/samphire/index.html) · [Verification](docs/samphire.md)
+
+**Vervain · fairy village and the eastern campaign** — [ROM](build/latest-build/RS3-English-Vervain-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Vervain-ExHiROM.ips) · [Fairies and the eastern campaign](work/vervain/index.html) · [Verification](docs/vervain.md)
+
+**Lunaria · companions and trials** — [ROM](build/latest-build/RS3-English-Lunaria-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lunaria-ExHiROM.ips) · [Companions and trials](work/lunaria/index.html) · [Verification](docs/lunaria.md)
+
+**Feverfew · voyages and requests** — [ROM](build/latest-build/RS3-English-Feverfew-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Feverfew-ExHiROM.ips) · [Voyages and requests](work/feverfew/index.html) · [Verification](docs/feverfew.md)
+
+**Catmint · town choices** — [ROM](build/latest-build/RS3-English-Catmint-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Catmint-ExHiROM.ips) · [Town choices and replies](work/catmint/index.html) · [Verification](docs/catmint.md)
+
+**Bellflower · first Phase 5 build** — [ROM](build/latest-build/RS3-English-Bellflower-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Bellflower-ExHiROM.ips) · [86 conversations](work/bellflower/index.html) · [Verification](docs/bellflower.md)
+
+**Starflower · Phase 4 checkpoint** — [ROM](build/latest-build/RS3-English-Starflower-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Starflower-ExHiROM.ips) · [Anna’s lessons](work/starflower/index.html) · [Verification](docs/starflower.md)
+
+**Meadowsweet · army training** — [ROM](build/latest-build/RS3-English-Meadowsweet-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Meadowsweet-ExHiROM.ips) · [Army training](work/meadowsweet/index.html) · [Verification](docs/meadowsweet.md)
+
+**Snowdrop · staff roll** — [ROM](build/latest-build/RS3-English-Snowdrop-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Snowdrop-ExHiROM.ips) · [Staff roll](work/snowdrop/index.html) · [Verification](docs/snowdrop.md)
+
+**Edelweiss · map destinations** — [ROM](build/latest-build/RS3-English-Edelweiss-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Edelweiss-ExHiROM.ips) · [Map labels](work/edelweiss/index.html) · [Verification](docs/edelweiss.md)
+
+Use Edelweiss or later for the eastern map. An older setup graphic overwrote the end marker after Xuan, Huang and the two exits.
+
+**Hollyhock · Zweig tournament** — [ROM](build/latest-build/RS3-English-Hollyhock-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Hollyhock-ExHiROM.ips) · [Tournament bracket](work/hollyhock/index.html) · [Verification](docs/hollyhock.md)
+
+**Oxalis · automatic prologue** — [ROM](build/latest-build/RS3-English-Oxalis-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Oxalis-ExHiROM.ips) · [Opening panels](work/oxalis/index.html) · [Verification](docs/oxalis.md)
+
+**Mimosa · company setup and defense** — [ROM](build/latest-build/RS3-English-Mimosa-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Mimosa-ExHiROM.ips) · [Company setup and defense](work/mimosa/index.html) · [Verification](docs/mimosa.md)
+
+**Wisteria · quarterly results** — [ROM](build/latest-build/RS3-English-Wisteria-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Wisteria-ExHiROM.ips) · [Results and trade news](work/wisteria/index.html) · [Verification](docs/wisteria.md)
+
+**Asphodel · negotiations** — [ROM](build/latest-build/RS3-English-Asphodel-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Asphodel-ExHiROM.ips) · [Negotiations and all 255 property names](work/asphodel/index.html) · [Verification](docs/asphodel.md)
+
+**Calathea · information and funding** — [ROM](build/latest-build/RS3-English-Calathea-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Calathea-ExHiROM.ips) · [Business menus and funding](work/calathea/index.html) · [Verification](docs/calathea.md)
+
+**Impatiens · business amounts** — [ROM](build/latest-build/RS3-English-Impatiens-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Impatiens-ExHiROM.ips) · [Business amounts and contributions](work/impatiens/index.html) · [Verification](docs/impatiens.md)
+
+**Ageratum · business names** — [ROM](build/latest-build/RS3-English-Ageratum-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Ageratum-ExHiROM.ips) · [Companies and bidding](work/ageratum/index.html) · [Verification](docs/ageratum.md)
+
+**Polyanthus · Phase 3 playtest** — [ROM](build/latest-build/RS3-English-Polyanthus-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Polyanthus-ExHiROM.ips) · [Phase 3 and Zweig results](work/polyanthus/index.html) · [Verification](docs/polyanthus.md)
+
+**Forsythia · Battle Prep** — [ROM](build/latest-build/RS3-English-Forsythia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Forsythia-ExHiROM.ips) · [Battle Prep](work/forsythia/index.html) · [Verification](docs/forsythia.md)
+
+**Heliotrope · final army messages** — [ROM](build/latest-build/RS3-English-Heliotrope-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Heliotrope-ExHiROM.ips) · [Final four army reports](work/heliotrope/index.html) · [Verification](docs/heliotrope.md)
+
+**Caladium · commander losses** — [ROM](build/latest-build/RS3-English-Caladium-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Caladium-ExHiROM.ips) · [Commander losses and surprise strategy](work/caladium/index.html) · [Verification](docs/caladium.md)
+
+**Lobularia · the castle gate and the challenge** — [ROM](build/latest-build/RS3-English-Lobularia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lobularia-ExHiROM.ips) · [Castle and army titles](work/lobularia/index.html) · [Verification](docs/lobularia.md)
+
+**Amaryllis · four unit reports** — [ROM](build/latest-build/RS3-English-Amaryllis-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Amaryllis-ExHiROM.ips) · [Rendezvous, forest and diversion](work/amaryllis/index.html) · [Verification](docs/amaryllis.md)
+
+**Lantana · gate and siege** — [ROM](build/latest-build/RS3-English-Lantana-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Lantana-ExHiROM.ips) · [Siege and diversion messages](work/lantana/index.html) · [Verification](docs/lantana.md)
+
+**Myrtle · six awards and custom name repair** — [ROM](build/latest-build/RS3-English-Myrtle-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Myrtle-ExHiROM.ips) · [Six strategy awards and custom name fix](work/myrtle/index.html) · [Verification](docs/myrtle.md)
+
+Use Polyanthus for army testing. Scilla can crash when showing specific custom names during a matchup.
+
+**Scilla · live formations and orders** — [ROM](build/latest-build/RS3-English-Scilla-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Scilla-ExHiROM.ips) · [Live formations and orders](work/scilla/index.html) · [Verification](docs/scilla.md)
+
+**Bergenia · timed army messages** — [ROM](build/latest-build/RS3-English-Bergenia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Bergenia-ExHiROM.ips) · [Timed message playback](work/bergenia/index.html) · [Verification](docs/bergenia.md)
+
+**Cowslip · fixed army messages** — [ROM](build/latest-build/RS3-English-Cowslip-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cowslip-ExHiROM.ips) · [All 103 fixed army messages](work/cowslip/index.html) · [Verification](docs/cowslip.md)
+
+**Cleome · army notices** — [ROM](build/latest-build/RS3-English-Cleome-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cleome-ExHiROM.ips) · [62 army messages](work/cleome/index.html) · [Verification](docs/cleome.md)
+
+**Arnica · army matchup** — [ROM](build/latest-build/RS3-English-Arnica-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Arnica-ExHiROM.ips) · [Army matchup](work/arnica/index.html) · [Verification](docs/arnica.md)
+
+**Gazania · army formations** — [ROM](build/latest-build/RS3-English-Gazania-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Gazania-ExHiROM.ips) · [Army formations](work/gazania/index.html) · [Verification](docs/gazania.md)
+
+**Camellia · Commander Mode** — [ROM](build/latest-build/RS3-English-Camellia-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Camellia-ExHiROM.ips) · [Commander Mode](work/camellia/index.html) · [Verification](docs/camellia.md)
+
+**Gladiolus · battle notices and dialogue** — [ROM](build/latest-build/RS3-English-Gladiolus-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Gladiolus-ExHiROM.ips) · [Battle dialogue and notices](work/gladiolus/index.html) · [Verification](docs/gladiolus.md)
+
+**Honeysuckle · growth and mastery** — [ROM](build/latest-build/RS3-English-Honeysuckle-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Honeysuckle-ExHiROM.ips) · [Growth and mastery](work/honeysuckle/index.html) · [Verification](docs/honeysuckle.md)
+
+**Nasturtium · speech and items** — [ROM](build/latest-build/RS3-English-Nasturtium-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Nasturtium-ExHiROM.ips) · [Speech and rewards](work/nasturtium/index.html) · [Verification](docs/nasturtium.md)
+
+**Snapdragon · selectable commands** — [ROM](build/latest-build/RS3-English-Snapdragon-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Snapdragon-ExHiROM.ips) · [Commands and cancellations](work/snapdragon/index.html) · [Verification](docs/snapdragon.md)
+
+**Buttercup · move titles** — [ROM](build/latest-build/RS3-English-Buttercup-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Buttercup-ExHiROM.ips) · [Battle move comparison](work/buttercup/index.html) · [Verification](docs/buttercup.md)
+
+**Cornflower · enemy names** — [ROM](build/latest-build/RS3-English-Cornflower-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cornflower-ExHiROM.ips) · [Compare and search all enemy names](work/cornflower/index.html) · [Verification](docs/cornflower.md)
+
+**Cyclamen · Phase 2 playtest** — [ROM](build/latest-build/RS3-English-Cyclamen-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Cyclamen-ExHiROM.ips) · [Comparison](work/cyclamen/index.html) · [Menu coverage](docs/cyclamen.md)
+
+**Celandine · earlier menu checkpoint** — [ROM](build/latest-build/RS3-English-Celandine-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Celandine-ExHiROM.ips) · [Comparison](work/celandine/index.html) · [Build notes](docs/celandine.md)
+
+**Chamomile · Phase 1 baseline** — [ROM](build/latest-build/RS3-English-Chamomile-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Chamomile-ExHiROM.ips) · [Both routes](work/chamomile/index.html) · [Verification](docs/chamomile.md)
+
+## Approved work order
+
+**Phase 6 discussion complete.** The owner approved the automated audit only. Preserve Steam wording and the [workflow](docs/workflow.md). Reopen the appropriate implementation phase if playtesting identifies missing text or a regression. The phase order supersedes older batch plans.
+
+| Phase | Implementation target |
+| --- | --- |
+| 1 · Tools, fonts and cartridge | Verify the shared Bold font and text rendering, document usable expansion space, and consolidate build, patch and fast validation tools. |
+| 2 · Menus and descriptions | Inventory and finish player-facing menus, creation, inventory, equipment, help, shops, formations, system prompts, save/load and approved compact high-resolution digits. Deliver a build for menu playtesting. |
+| 3 · Battles and army commands | Finish combat menus, messages, enemy and skill labels, rewards, battle graphics, tactics and army commands. Exercise them with reusable fixtures. |
+| 4 · Business, other minigames and graphics | Finish company setup, accounts, negotiation, business numbers, other minigames, tutorials, credits and remaining graphical text. |
+| 5 · Story and quests | Cover all eight protagonists, towns, optional branches and endings. Match and insert shared Steam text in groups, then resolve exceptions. |
+| 6 · Pause for discussion | Stop automatic work after the Phase 5 report. Agree on validation and editing scope with the owner before continuing. |
+| 7 · Full testing and editing | After discussion, run the agreed playthroughs, regression and hardware checks, proofreading and final polish. |
+
+**Phase completion** means every in-scope item in the inventory is implemented and the relevant checks pass. Record exceptions, deferred polish and untested routes explicitly. Missing text, corruption or unresolved gameplay defects keep the affected phase open. Full playthroughs belong to Phase 7. Earlier estimates are planning judgments.
+
+### Phase 1 · Verified on Chamomile
+
+- [x] Establish a reproducible baseline from [Chamomile](docs/chamomile.md). Verify the staged ROM and IPS against the recorded hashes and confirm that applying the IPS to Japanese v1.1 reproduces the ROM. Inventory existing build entry points and identify reusable checks before adding code.
+- [x] Consolidate build and validation steps so an ordinary text change can use one shared procedure and report. Check source, encoding, controls, layout, allocation, protected bytes and patch integrity. Retain existing long tests for targeted use and final validation.
+- [x] Audit the approved Bold glyphs, spacing, substitutions and shared paging routines. Use representative captures and boundary cases. Keep screen-specific menu fixes in Phase 2.
+- [x] Inventory used and free cartridge ranges, including the [bank 73 reader](docs/larkspur-pool.md). Document capacity and any concrete blockers. Avoid speculative expansion.
+- [x] Publish the phase summary with its evidence, open polish items and measured cost. Then begin the menu inventory.
+
+### Phase 2 · Menus and descriptions
+
+- [x] [Inventory the menu screens and description table](work/menu-inventory/index.html). Celandine adds 36 Events objectives, 21 Formation help entries and the full-bag warning. The 185 native help records are accounted for.
+- [x] Cover all equipped starting skills, including [Leonid’s four innate skills](work/cyclamen/index.html).
+- [x] Finish the inventoried menu labels, shops, prompts and descriptions. Check compact preview statistics and Warehouse counts, both item transfers and the unaffected shop.
+- [x] Issue the [Cyclamen playtest build](docs/cyclamen.md). Full routes and hardware remain for Phase 7.
+
+### Phase 3 · Battles and army commands
+
+- [x] [Inventory the battle readers](tools/battle_inventory.py) and SFC records for commands, targets, announcements, messages, rewards, graphics and army controls. Track implementation separately from encountered cases.
+- [x] [Enemy names](docs/cornflower.md) in both the upper selector and lower attacker panels. 320 slots, 274 distinct labels and 46 paired Mesen cases.
+- [x] [Battle move titles](docs/buttercup.md) for all 576 ten-byte action slots. 387 distinct labels, 23 paired Mesen examples and one Defend replay.
+- [x] [Selectable commands](docs/snapdragon.md) and B restores. 403 sources, 18 assisted comparisons and six controller sequences.
+- [x] [Spoken moves and item rewards](docs/nasturtium.md). Check 306 speech entries and both notices for every item slot. Retain the [disk space safeguards](docs/workflow.md#recording-storage).
+- [x] [Growth and mastery](docs/honeysuckle.md). All 14 notices, 220 ordinary and 36 ward slots.
+- [x] [Battle notices and events](docs/gladiolus.md). Seven notices, 20 scripts, two alternate speech bubbles and custom defeat names.
+- [x] [Commander Mode](docs/camellia.md), including the Strategy menu, Backpack, formation skill list, field title and command redraws.
+- [x] [Army formation names](docs/gazania.md). All 27 named rows and the award regression checks.
+- [x] [Army matchup](docs/arnica.md). Captains, edited names and live troop counts in battle 235.
+- [x] [Army message directory](work/army-text/index.html). Match all 255 records to the remaster and flag 25 Japanese or mixed English entries for editing.
+- [x] [First 62 static messages](docs/cleome.md). All 87 lines checked.
+- [x] [Remaining 41 fixed messages](docs/cowslip.md). The 103 fixed messages have 205 captures. Including the earlier prompt, victory and matchup, 106 of 153 entries with wording are complete.
+- [x] [Timed message survey](tools/army_beats.py). Reached all 440 draws in the 16 scripts. [Control-only 36](work/army-beats/301c0a69/survey/36-1.png) calls the live number printer. It contains no words.
+- [x] [Sixteen timed entries](docs/bergenia.md). All 440 text draws are translated. Verified the scrolling, sound cues, input arrows and number in 36. The directory has 122 of 153 entries with wording complete.
+- [x] [Live orders and formation names](docs/scilla.md) in 6, 7, 67, 192 and 237. The 171 named combinations fit at full width. The directory has 127 of 153 complete.
+- [x] [All six strategy awards](docs/myrtle.md), including 43 for all eight commanders. Verify 40 combinations and repair the matchup crash for custom names. The directory has 133 of 153 complete.
+- [x] [Gate, siege and diversion messages](docs/lantana.md) in 51, 79, 115, 116, 122 and 188. Verified all eight name lengths. The directory has 139 of 153 complete.
+- [x] [Possessive commander names](docs/amaryllis.md) in 15, 52, 53 and 114. Checked eight defaults and seven edited names. The directory has 143 of 153 complete.
+- [x] [Castle and challenge](docs/lobularia.md) in 19, 76 and 191. The directory has 146 of 153 complete. All 48 opponent slots and eight army titles were tested.
+- [x] [Commander losses and surprise strategy](docs/caladium.md) in 0, 1 and 22. All 49 order slots were verified. The directory has 149 of 153 complete.
+- [x] [Survivors and siege totals](docs/heliotrope.md) in 2, 3, 9 and 42. All 153 messages with wording have English. Retain the value check for 36.
+- [x] [Battle Prep](docs/forsythia.md) including the high-resolution lists, live titles, prompts, pages and help. Verified 60 help records in the emulator and checked four numbered placeholders offline.
+- [x] Complete common renderers in groups. Sample standard and exceptional widths and actions in Mesen. Preserve native effects and targeting.
+- [x] [Both Zweig results](docs/polyanthus.md) checked with 18 assisted cases and the ordinary forest regression. Close the known battle inventory and issue the [Phase 3 playtest](work/polyanthus/index.html).
+
+### Phase 4 · Business, other minigames and graphics
+
+- [x] [Inventory the first negotiation and business directory](work/ageratum/index.html). Check all 203 company labels in the grid, add 26 town labels and 120 message entries. Preserve both recorded contribution outcomes.
+- [x] [Group the first business amounts](work/impatiens/index.html). Cover the market and forecast captions, the first contribution sentence and the day counter.
+- [x] [Implement information screens and the remaining funding choices](work/calathea/index.html). Include town and goods descriptions, negotiation skills, group help, rankings, the live partner menu and return paths. Exercise the two additional funding methods.
+- [x] [Implement the action and reaction sentences](work/asphodel/index.html) and extend the exported property table through slot 254. Verify the two sides, live names, immunity messages and full grid.
+- [x] [Translate the quarterly results and news](work/wisteria/index.html), acquisitions, learned skills, both group calls, the sale and partner notices. Compare the purchase outcome and 20 news cases.
+- [x] [Complete company setup and the defensive takeover window](work/mimosa/index.html). Resolve all 536 directory slots including unit callers. Compare the amounts and auction state on both sides. Review the 19 provisional labels and natural triggers during Phase 7.
+- [x] [Translate the four automatic opening panels](work/oxalis/index.html). Compare the overlays, normal transition and Start skip.
+- [x] [Translate the tournament bracket](work/hollyhock/index.html) and the formation in the first fight. Check all 16 teams, signup draw and assisted winner panels.
+- [x] [Translate all 52 map destinations](work/edelweiss/index.html). Restore the eastern list boundary, check all 64 placements and compare cursor movement.
+- [x] [Translate the 18 original staff cards](work/snowdrop/index.html). Check all 63 rows, the battle sequences and logo. [Sample the idle demonstration](docs/snowdrop.md).
+- [x] [Translate the army training menu, guide and three notices](work/meadowsweet/index.html). Compare the four choices, battle calls and first formation.
+- [x] [Check both tank entrances](docs/meadowsweet.md#tank-entrances). The scripts use battle calls without text. The separate Professor sequence remains in Phase 5.
+- [x] [Translate Anna’s spell lessons and four formation diagrams](work/starflower/index.html). Verify both menus, all four grants, both unavailable replies and the powerful spells explanation.
+- [x] [Combined cartridge and inventory](docs/phase4.md). Verify all twelve layers, title loop, company and defense redraws, tournament draw and map travel. Keep natural routes and the 19 provisional business labels for Phase 7.
+
+### Phase 5 · Story and quests · Verified on Blackberry
+
+- [x] [Bellflower](docs/bellflower.md) adds 86 complete dialogue runs over 118 English pages. Verify 11 paired examples including both window sizes, two branch destinations and the two flag write commands.
+- [x] [Catmint](docs/catmint.md) adds 67 choices and 78 other passages across 73 scripts. Check 22 paired samples including two conditional pub menus and both sizes of the shared Kyrdlund reply.
+- [x] [Feverfew](docs/feverfew.md) adds 121 records in 55 scripts. Check the Arctic Lake hunt, Vanguard controls, three submarine prompts, four treasure prices, two red coral variants and the reward branches through the mountain encounter.
+- [x] [Lunaria](docs/lunaria.md) adds 116 Steam records in 46 scripts. Check invitations, palace prompts with edited names, conditional replies, trial directions and the Abyss Gates account. Vervain continues the handoff to 9FF.
+- [x] [Vervain](docs/vervain.md) adds 101 records in 69 additional scripts. Check the tea offer, all butterfly directions, the mountain menus, three party sizes at the Zelnam council, both entrances to 9FF, the alternate letter scene and selected replies before the last battle.
+- [x] [Samphire](docs/samphire.md) adds 37 Steam records in eight scripts, including 108 versions across the party. Verify the captain’s three amounts, repeat negotiations, Harman’s offer and both approaches to the Mahzoz directions.
+- [x] [Seafoam](docs/seafoam.md) adds 14 Steam records and five scripts. Check the three timed reactions, the bartender, all eight figurine replies and the previously Japanese warning during the failed launch.
+- [x] [Seagrass](docs/seagrass.md) adds 29 records in 14 scripts. Verify both successful launch routes, all four gate menus and the five pre-battle commands. Leave battle outcomes and later scenes on the Phase 5 list.
+- [x] [Begonia](docs/begonia.md) adds 70 entries across 15 scripts. Verify Yarmouth, the bandit’s three offers, the temple, the circus and the crystal. Recheck Seahawk actors during natural play and discuss the original third payout in editing.
+- [x] [Mullein](docs/mullein.md) adds 58 Steam records in 22 scripts. Verify both offers, payments, rumors, calls for help and the shield argument. Recheck the actors, transfers and fights in natural play. Elder covers the separate gate pass in 663.
+- [x] [Elder](docs/elder.md) adds 111 entries in 11 scripts, including 63 short dance cues. Verify the two Moses gates, both replies to the Professor, her pets, Algernon and the machine. Replay the introduction and performance together in the mansion during Phase 7.
+- [x] [Harebell](docs/harebell.md) adds 35 entries in 11 scripts for the Minstrel, including both halves of Dora’s story and all five new verses. Check the five new storage regions, live names, flag changes, conditional ending and return to recruitment.
+- [x] Reconcile multi-part conversations, shared replies, alternate paths and [the nearby matches](work/cumin/progress.html#next). The three remaining source matches are beyond the return in the original invitation sequence. [Pace and coverage](work/cumin/progress.html#pace) count each accepted Steam record once.
+- [x] [Citron](docs/citron.md) covers the two greetings, six inherited rumor layouts and the closing party statistics before the credits. Check actual ending backgrounds in Phase 7.
+- [x] [Persimmon](docs/persimmon.md) checks Julian’s summons in B70 and the optional Godwin report in 85D. Preserve the ordinary battle entry through 85C and compare the alternate input schedules in [the earlier experiment](docs/army-sitrep.md).
+- [x] [Medlar](docs/medlar.md) restores the Grail explanation and moving forest cry. [Damson](docs/damson.md) checks all 16 pub call paths and the numbered actor references.
+- [x] [Sloe](docs/sloe.md) checks 44 indirect map and movement calls, both final battle handoffs and the ending scripts. [Nine comparisons with spoilers](work/sloe/index.html) cover the ship through the first staff card.
+- [x] [Bilberry](docs/bilberry.md) reconciles 556 choice sites and 802 source matches. Blackberry includes the diagnostic labels.
+- [x] [Opening and quest review](work/damson-scope/index.html#scope) covers 158 historical opening events, six speaker redirects, 64 selected scripts and 18 business entrances. Repeat the checks on Blackberry. The sample includes the Minstrel, Professor, Matriarch trials, training and business conversations.
+- [x] [Blackberry](docs/blackberry.md) checks partial scripts, shared speakers, SFC-only branches, 17 queued action words, 28 random destinations and 44 map and movement calls. The owner approved the original Zweig draw logic with timing-dependent opponents and the 2.7-second dream message.
+- [x] Publish the verified private ROM, IPS and comparison report. Check the eight protagonists, towns, optional routes and endings against the known inventory. Keep natural playthroughs for Phase 7.
+
+### Phase 6 · Owner discussion
+
+The owner plans a separate full playthrough. Preserve the Steam wording and log every small correction. The other testing and editing stages remain separate. See [regression evidence](docs/regression.md), [editing notes](docs/editorial.md) and [spacing decisions](docs/spacing-review.md).
+
+### Phase 7A · Automated audit
+
+- [x] Check the staged ROM, IPS, script controls, known assets, field lettering and live templates. [Review the measurements and source comparison](work/phase7a/index.html).
+- [x] Record the [remaining questions](docs/phase7a.md), including 126 partial matches and eight records with no fixed words. Inspect these in context during the next approved stage.
+
+### Phase 7A.2 · Japanese resource search
+
+- [x] Search the source ROM independently of the English ledger and inspect pointer tables, reader paths and compressed graphics. [Review the evidence](work/phase7a2/index.html).
+- [ ] During playtesting check the [two remaining leads](work/phase7a2/index.html#follow) in later tournament rounds and with smaller parties.
+
+## Historical builds and investigations
+
+Earlier suggestions below describe their own checkpoints. Use the approved work order above for new work.
 
 **Pomelo · earlier private 8 MiB build** — [ROM](build/latest-build/RS3-English-Pomelo-ExHiROM.sfc) · [IPS for Japanese v1.1](build/latest-build/RS3-JP-v1.1-to-English-Pomelo-ExHiROM.ips) · [Vanguard](work/pomelo/8a793e05/town/index.html) · [Unarmed commands](work/pomelo/8a793e05/battle/index.html) · [Verification](docs/pomelo.md)
 
@@ -360,15 +636,14 @@ Cover all eight protagonists, optional quests, dialogue branches, endings, menus
 
 **Wording policy** — Preserve Steam’s words and punctuation. Reflow the text, allow more reading time and add pages when necessary. Preserve live substitutions and the SFC’s event logic. Flag apparent errors and awkward sentences for [later review](docs/editorial.md). This supersedes earlier choices to condense lines for space. Record conflicts with approved wording or dynamic names before changing those lines.
 
-**Status** — The Japanese event rebuild is byte-exact. Runtime checks from milestone 2 continue alongside script matching, the English pilot and route testing. The [Chervil tracker](work/story-map/chervil/index.html) counts 470 distinct Steam entries across 160 scripts. Controller recordings reach 154 scripts, 91 of them containing English. Assisted speaker substitutions are excluded. Counts now exclude interpreter pointers equal to the end address of the current script. Earlier coverage reports can overstate visits at shared boundaries. These counts include short conditional fragments and exclude pause-only records. The verified private Juniper Events preview contains 130 translated passages beyond the pilot in 56 relocated events. Skills and Spells cover 176 skills, 42 spells and 145 native help entries. Four tavern passages now use the full Steam wording. The revised scene uses 1,335 of its 1,341 reserved bytes. The [expanded layout](docs/rowan-expansion.md) remains experimental. See the [development history](DEVELOPMENT.md).
+**Earlier Chervil status** — The Japanese event rebuild is byte-exact. Runtime checks from milestone 2 continue alongside script matching, the English pilot and route testing. The [Chervil tracker](work/story-map/chervil/index.html) counts 470 distinct Steam entries across 160 scripts. Controller recordings reach 154 scripts, 91 of them containing English. Assisted speaker substitutions are excluded. Counts now exclude interpreter pointers equal to the end address of the current script. Earlier coverage reports can overstate visits at shared boundaries. These counts include short conditional fragments and exclude pause-only records. The verified private Juniper Events preview contains 130 translated passages beyond the pilot in 56 relocated events. Skills and Spells cover 176 skills, 42 spells and 145 native help entries. Four tavern passages now use the full Steam wording. The revised scene uses 1,335 of its 1,341 reserved bytes. The [expanded layout](docs/rowan-expansion.md) remains experimental. See the [development history](DEVELOPMENT.md).
 
 ## Testing throughout the project
 
 Follow the [FD2FSMB project](../shiren-fd2fsmb/DEVELOPMENT.md) by growing the suite with every change. Keep the Japanese reference, the expected English result and the evidence from the latest run separate. The [coverage matrix](docs/regression.md) tracks what each test actually proves.
 
-- Before editing a feature, record how to reach it and what the original game does. Trace the relevant data and capture the screen.
-- Add a failing case for each bug. When the English build changes the display, review the new pixels and independently check the game state, choices and effects against the original.
-- Allow a different dialogue reading time when English needs it. Compare button presses around the wait, delayed input, subsequent scene state, automatic cues and any later random rolls. Preserve gameplay behavior and flag a lost input or unintended timing change.
+- Use the [phase workflow](docs/workflow.md) to choose checks. Verify every changed record offline. Use focused emulator evidence for representative layouts, riskier changes and exceptions. Preserve automated routes for relevant regressions and final testing.
+- Add a regression for each confirmed bug. For changed choices, state or timing, check the affected inputs and outcomes. Allow extra reading time where needed. Investigate lost inputs, changes to gameplay or unexpected shifts in timing.
 - Check variable-width font spacing in context, especially letter pairs, punctuation, numbers and the joins around default and edited names. Use the recommended spacing for new cases and save labeled comparisons and measurements in the [final polish log](docs/spacing-review.md). The user delegated these decisions until final polish. Preserve prior explicit choices.
 - For each release candidate, rebuild from pristine inputs, run the full matrix without skips, and keep a report with emulator versions, ROM hashes and reproducible failures. Record manual route checks, proofreading and hardware results separately.
 
@@ -384,7 +659,9 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 
 **Hardware** — Aligned Rowan passed the reported Julian playthrough and a cold save reload on FXPak Pro. The two [keyboard regressions](docs/creation-delete.md) also occurred at 4 MiB. The [corrected 8 MiB comparison](work/creation-delete/index.html) passed emulator checks. Further hardware coverage is recorded separately in the [log](docs/hardware-rowan.md).
 
-## Milestones
+## Historical milestones and remaining tasks
+
+Assign remaining tasks to the approved phases above. The original milestone numbers below are retained for reference.
 
 ### 1. Inventory the sources
 
@@ -596,6 +873,10 @@ Use the Japanese text common to both releases to connect each SFC event to its o
 - [ ] Use Mesen for repeatable gameplay tests. Check boot, rendering and save compatibility in bsnes, bsnes 2014 Accuracy and Snes9x. Require an owner-confirmed full FXPak Pro playthrough and representative checks of other routes before release.
 
 ## Delivery
+
+Use the current verified private ROM and IPS linked at the top of this plan. Keep earlier builds and saves intact.
+
+### Historical preview commands
 
 Recheck the [Juniper Events](tools/juniper_journal.py) recordings and refresh both private test files with `python3 -B -m tools.juniper_journal --preview`. Use `python3 -B -m tools.creation_delete --stage` for the isolated Rowan keyboard comparison. Use `python3 -B -m tools.iris_stage --stage` for the verified private 8 MiB Iris ROM and IPS. Keep it separate from the standard cartridge. The older `python3 -m tools.build --latest` command refreshes the four-event pilot. The [playtest guide](docs/playtest.md) covers the two routes, required source revision and hashes. The [exporter](tools/latest.py) verifies that applying the patch to the original recreates the tested image. Keep official scripts out of public artifacts. Review redistribution permissions before publishing any patch containing commercial text. Include build instructions, supported hashes, credits, test results and known limitations. Never distribute a ROM.
 

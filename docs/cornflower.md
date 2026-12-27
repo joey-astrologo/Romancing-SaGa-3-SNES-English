@@ -1,0 +1,14 @@
+# Cornflower · Battle target and attacker names
+
+[Comparison and searchable list](../work/cornflower/index.html) · [Checks](../work/cornflower/verified.json) · [ROM](../build/latest-build/RS3-English-Cornflower-ExHiROM.sfc) · [IPS for Japanese v1.1](../build/latest-build/RS3-JP-v1.1-to-English-Cornflower-ExHiROM.ips)
+
+The private build extends [Cyclamen](cyclamen.md). The two readers cover all 320 name slots in FD:0A80–147F. There are 274 distinct English labels. The builder checks all original eight-byte records, 303 direct Steam matches and four duplicate bosses by Japanese name. The 13 numbered placeholders use Foe plus the hexadecimal digits spelled out in kana. Their use in ordinary play is unknown. See [editing notes](editorial.md).
+
+The [reader](../asm/battle_targets.asm) shares Bold letter tiles between the upper red selector and the lower attacker label. The directory and code are in an unused gap of bank 76, with artwork in checked runs of bank 7B. The original name data remains intact. Eight upper labels retain prior artwork. Earlier placements for Lobo, Faye and the palace Evil Ogre use the prior lower path. The variable lower position follows the monster and is bounded at the right edge. Both panels use the game's borders and colors.
+
+- [Offline checks](../tools/battle_targets.py) verify the text, pointer, masks and all four alignments of the lower grid for every record. [Ten checks](../work/battle-targets/checks.log) include guarded builds and retained menu tests.
+- [Panel captures](../tests/mesen/battle_targets.lua) substitute the displayed record at measurement time. Each of 23 IDs passed in both panels. Tests compare all glyph pixels and the surrounding work buffer. The forest sprites stay the same. This covers names independent of where the enemies ordinarily appear.
+- The ordinary Defend recording from an existing checkpoint matches all 2,800 state samples. The two final images match earlier forest lighting phases 13,197 and 13,199. [The assisted round](../tests/mesen/battle_enemy_round.lua) substitutes Demonic Presence and Buné’s Faerie. All ten combat states and the last 2,308 bytes of state agree between builds. Transitions differ by up to three frames between those runs and four relative to ordinary Defend. An early extended run reached a different subsequent random encounter with edited display pointers. That was outside the first fight. The focused case ends after the first victory. No encounter logic changed.
+- Tests cover these two panels. Other readers, moves, rewards, messages, army commands, full routes and hardware remain separate. The unchanged field count is 1,418 records in 550 scripts.
+
+Run `python3 -B -m tools.cornflower` to check the evidence and private files, and `python3 -B -m unittest tests.test_battle_targets` for focused regressions. ROM 29e53a8c and IPS ea8fadef. Verified against clean Japanese v1.1.

@@ -73,6 +73,14 @@ def edits(base,marks=()):
 def check_reader(cart):
     base=b.read()
     check(cart[0x415841:0x415849]==base[0x415841:0x415849],'Changed odd-bank filter')
+    # Oxalis assigns four non-field selectors to the separate FF:39E9
+    # renderer. Exempt only its exact entries after verifying that renderer.
+    first=f.slot(0x805)
+    if cart[first+2]==0x59:
+        from . import prologue
+        for a,data in prologue.layout(prologue.base.read()).items():
+            check(cart[a:a+len(data)]==data,'Changed prologue at %06X'%a)
+        cart=cart[:first]+bytes(20)+cart[first+20:]
     for n in range(3072):
         bank=cart[f.slot(n)+2]
         check(not(0x56<=bank<0xef and bank not in (0x73,0x75)),f'New unhandled bank at {n:X}')
@@ -125,8 +133,24 @@ def images():
 
 def map_edits(parent,first,end,marks):
     """Map [first,end) glyphs plus one NUL, splitting runs at bitmap boundaries."""
-    check_reader(parent)
+    return map_many(parent,[(first,end,marks)])
+
+
+def map_many(parent,spans):
+    """Validate the reader and load the original mirror once for an entire batch."""
+    from . import story_space
+    story_space.check_reader(parent)
     base=b.read()
+    edits=[]
+    stop=FIRST
+    for first,end,marks in sorted(spans,key=lambda item:item[0]):
+        check(first>=stop,'Overlapping script markers')
+        edits.extend(_map_span(parent,base,first,end,marks))
+        stop=(end+8)&~7
+    return edits
+
+
+def _map_span(parent,base,first,end,marks):
     check(first%8==0 and any(a<=first<end<z for a,z in free(base)),'Misaligned or unsafe script')
     check(parent[first:end+1]==base[first:end+1],'Script bytes already in use')
     data=bytearray((end+1-first+7)//8)

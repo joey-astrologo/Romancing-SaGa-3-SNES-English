@@ -1,31 +1,52 @@
 # Translation workflow
 
-Use this procedure when the translation goal is active. The [development log](../DEVELOPMENT.md) identifies the current verified parent, unfinished tests and user decisions. The [progress report](../work/cumin/progress.html) separates that parent from the playable build.
+Follow the [approved phase order](../PLAN.md#approved-work-order). Read the current handoff at the top of [DEVELOPMENT.md](../DEVELOPMENT.md). Start with one verified private image and work on one phase at a time. After the Phase 6 discussion the owner authorized [Phase 7A](phase7a.md) and the [7A.2 Japanese resource search](phase7a2.md). Keep later stages separate.
 
-## Work in batches
+## Work within a phase
 
-1. Start from one verified ROM hash. Reserve the scripts, ROM ranges, shared files and a fresh output folder for each task before writing. Reuse existing routes and checkpoints when their inputs and state are compatible. Keep original recordings intact.
-2. Prioritize story coverage. Review [candidate groups](../work/cumin/progress.html#next) by location, caller and common window. Aim for dozens of records together when they share a proven layout. Check Japanese boundaries, event logic, speaker, control codes and real window dimensions. Split uncertain branches into a follow-up list so ordinary dialogue can proceed.
-3. Use Steam verbatim by default. Reflow and paginate with the existing Bold renderer. Reuse layout and replay tools across scenes. Log wording concerns for [later editing](editorial.md). Attach evidence for exceptions.
-4. When parallel work is available and authorized, divide independent tasks among dialogue, menus and descriptions, and battle graphics. One lead owns the shared allocator, combined image, report and build promotion. Each contributor returns parent hash, edits, distinct record and script IDs, test results, captures and unresolved risks. Recheck overlaps and affected scenes on the combined image.
-5. Keep one visual report per batch with representative before/after captures and all exceptions. Apply settled preferences. For new spacing and VWF choices use the recommended treatment, keep labeled comparisons and measurements in the [final polish log](spacing-review.md) and defer owner approval to polish. Continue without spacing prompts. Ask before departing from Steam, changing gameplay or model effort, destructive operations or external release. Continue unrelated work while awaiting a decision. Track harmless polish separately. Hold affected work on wrong text, clipping, corruption, lost input, changed outcomes or unexplained failures.
+1. Inventory what the player sees, what already works and what is missing. Track completed items, remaining implementation, exceptions and deferred polish separately. Keep a separate record of what has been tested through normal play.
+2. Use a single primary agent at High effort by default. Consider a specialist only for substantial independent work in the same phase when authorized. Reuse existing compilers, fixtures, checks and report templates. Keep new outputs separate from prior work and check ownership before writing.
+3. Group work by shared data format, renderer or screen. For Phase 5, aim for 100–300 records when compatible. Check Japanese boundaries, speakers, control codes and actual window sizes. Separate ambiguous matches for individual review. Resolve them before closing the phase.
+4. Preserve Steam wording and punctuation for shared content, the approved Bold font, live names, game mechanics and save compatibility. Reflow or paginate as needed. Correct only spelling and small, clear mistakes. Record both readings and the reason in the editing log. Translate SFC-only text directly into natural English using Steam names and terms. Log it in [the editing list](editorial.md). Log wording concerns for [editing](editorial.md). Use settled preferences for routine spacing and record new comparisons in the [polish log](spacing-review.md). Ask about major visual or editorial decisions, gameplay changes, material departures from Steam, effort changes, destructive actions or external release. Keep all files private.
+5. Publish at meaningful checkpoints. Use one consolidated HTML report with representative before/after captures, exceptions, test scope and the remaining inventory. Update the plan and development log. Refresh the private ROM and IPS in `build/latest-build` only after the relevant checks pass. Retain the last verified pair and the owner’s saves.
 
-## Test according to exposure
+## Select checks by risk
 
-| When | Evidence to collect |
+| Scope | Checks |
 | --- | --- |
-| Each edit | Run relevant offline tests for source matches, encoding, actual layout bounds, protected bytes, pointers, allocation and round trips. Add a regression for each bug. |
-| Each related batch | Exercise changed branches and the return to play. Use saved Snes9x automation where available and Mesen for focused traces, rendering and timing. Compare screenshots, choices and resulting state. Check substitutions, delays and boundary input where relevant. |
-| Combined checkpoint | Pilot a broader integration run after three accepted batches or sooner for changes to shared rendering, timing, event logic, memory mapping, bank allocation or saves. Repeat affected cold boots, routes, menus, battles and save/reload checks. Bring forward other cores immediately for compatibility risks or inconsistent results. |
-| Release candidate | Rebuild from pristine inputs and run the [full matrix](regression.md) without skips, including Mesen, Snes9x, bsnes and bsnes 2014 Accuracy. Record versions and hashes. Retain the FXPak Pro playthrough and route checks in the [project plan](../PLAN.md). |
+| Every changed record and build | Check source matches, encoding, controls and substitutions, pixel bounds, references, protected bytes, allocations and collisions. Verify the target hash and IPS round trip against the original Japanese v1.1 image. |
+| Menus, battles and minigames | Use focused Mesen captures. Reuse Lua, checkpoints or test-only memory fixtures for representative states, edge values, redraws and changed controls. Label assisted coverage. Keep all fixture changes out of the playable ROM. |
+| Ordinary story text | Verify every record offline. Sample each layout and inspect exceptions in the emulator. Reuse nearby checkpoints. A natural controller route for every conversation is unnecessary. |
+| Shared code, mapping, save or timing changes | Exercise affected callers, state and input boundaries. Use the relevant earlier routes and save checks. Expand coverage for unexplained differences. Use existing Snes9x automation where useful and additional cores for actual compatibility questions. |
+| Phase checkpoint | Review the inventory and run the relevant broader checks once. Record omissions explicitly. Keep unrelated long replays, full gameplay validation and the full multi-emulator suite out of routine releases. |
+| Phase 7 after discussion | Use the [regression archive](regression.md) for the agreed final matrix, clean rebuild, playthroughs, proofreading, missing text audit and hardware work. |
 
-A test failure stays open until reproduced or explained against the parent. Keep assisted visits separate from controller routes. Preserve the last working playable files until staging checks pass.
+Hold affected work on wrong text, clipping, corruption, lost input, changed outcomes or unexplained failures. Add focused regression cases. Preserve the earlier [Lobelia failures](../work/lobelia/diagnosis/index.html) as examples of shared reader changes that warrant checking other callers.
 
-For shared text readers, replay a route with existing callers before spending time on the combined save matrix. The [Lobelia comparison](../work/lobelia/diagnosis/index.html) shows why. Both rejected candidates passed local menu tests. One changed an earlier palace lookup. The other changed the fight after entering and leaving the inn. Keep those cases in the regression suite.
+## Recording storage
 
-## Measure the first three batches
+Check actual free space with `df -h .` before a large recording and at phase checkpoints. Finder and `du` can count shared APFS blocks more than once. Keep full routes and per-frame video out of routine checks. Prefer one checkpoint, a narrow state sample and selected screenshots. Reuse prior recordings. Preserve the source, saves, build pairs, reports and regression evidence.
 
-Record the start and end of active work, waits, time spent testing, net new distinct records and scripts, UI or battle results, failures and rework in the development log. Count overlapping work once. Compare accepted dialogue per active hour across comparable tasks and check for regressions. Revisit the cadence after the pilot. There is no measured speedup yet.
+The [Mesen capture helper](../tools/spell_menu.py) now calls [trace compression](../tools/trace_space.py) after the emulator exits. This handles closed bin, tsv and log files of at least 256 KiB inside work. On macOS it verifies the compressed copy byte for byte and checks the original is unchanged before replacing its storage. Unsupported compression keeps the original. For a separate completed recording, run `python3 -B -m tools.trace_space <folder-relative-to-work> --minimum-mib 1` to inspect candidates and add `--apply` to compact them.
+
+For large historical archives, [APFS sharing](../tools/replay_storage.py) compares z streams and generated test.sfc files under work. Run `python3 -B -m tools.replay_storage` for a comparison or add `--apply` to share exact matches. Each path keeps an independent file. The command reports logical bytes, which can already share space. Prefer `replay_storage.share` with a specific reference for new large streams. Skip another archive-wide pass unless a new storage issue warrants it.
+
+## Measure the next checkpoint
+
+Record goal token and time counters at the beginning and end, accepted work, failures, rework and test scope. Compare similar work using verified screens or checks completed for infrastructure and UI, and distinct accepted records per million goal tokens for dialogue. Count overlapping time once. Goal token counts do not reveal the share of a weekly subscription used.
+
+## Offline checkpoint
+
+Run `python3 -B -m tools.checkpoint` to verify the Chamomile baseline without a gameplay replay. Use `python3 -B -m tools.cartridge_audit` to regenerate the [baseline report](../work/phase1/index.html) and range inventory. Run `python3 -B -m unittest tests.test_checkpoint` for positive and negative examples.
+
+For subsequent features use the [shared functions](../tools/checkpoint.py) from the feature compiler.
+
+1. Confirm the caller, source ID, window size and original ROM bytes. Use `text_rows` for plain Steam labels and `field_pages` for matched plain dialogue. Keep live substitutions and special control paths in their dedicated encoders.
+2. Combine guarded writes as triples of file offset, expected bytes and same-length replacement. Use `compose` with the verified parent and hash. Use `verify` with the independently produced candidate and expected digest to check the entire byte scope, headers, Bold data and IPS round trip.
+3. For field allocation use the [survey](../tools/cartridge_audit.py) on the current parent. Ranges use file offsets and exclusive upper bounds. Recheck references, reservations, separators and bitmap ownership. The map covers field storage only.
+4. Use `report` for one gallery with measured results and representative paired images. After focused checks pass, `expanded_patch.export(source, image, digest, name)` writes the verified private pair without overwriting different files. Keep the original long-run stage modules for historical reproduction.
+
+## Existing story report commands
 
 The report derives its counts from the Cumin opening ledger and the accepted field batches registered in [the report generator](../tools/cumin_progress.py). Register new field IDs and script sets only after validating the parent, result and captures. Keep historical checkpoints fixed. Refresh the controller count only from a new opening audit. The overall effort estimate is a planning judgment.
 

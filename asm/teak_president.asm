@@ -13,6 +13,24 @@
 .ENDRO
 .BANK 0 SLOT 0
 .IFDEF COMPANY
+.IFDEF BID
+.IFDEF HERO
+.ORG $2a00
+.ELSE
+.ORG $bd00
+    lda.w $fa94
+    and.w #15
+    cmp.w #14
+    bcc ValidSetting
+    lda.w #$f300
+    ldx.w #$087e
+    jml $c47b48
+ValidSetting:
+.ENDIF
+    lda.b $bf
+    pha
+    bra Question
+.ELSE
 .ORG $b900
     ; Title fallback. Preserve all other company suffixes for now.
     lda.w $fa94
@@ -50,8 +68,13 @@ Paint:
     lda.w #$f300
     ldx.w #$087e
     jml $c4c3cb
+.ENDIF
+.ELSE
+.IFDEF PARTNERS
+.ORG $8fc0
 .ELSE
 .ORG $ab00
+.ENDIF
 .ENDIF
 Question:
     ldx.w #0
@@ -81,6 +104,7 @@ Matched:
     lda.b #0
     pha
 .IFDEF SUFFIX
+.IFNDEF HERO
     rep #$20
     lda.w $fa94
     and.w #15
@@ -97,17 +121,26 @@ PushSuffix:
     inx
     bra PushSuffix
 FinishedSuffix:
+.ENDIF
 .ELSE
 .IFDEF COMPANY
     ldx.w #7
 .ELSE
+.IFDEF PARTNERS
+    ldx.w #22
+.ELSE
     ldx.w #27
+.ENDIF
 .ENDIF
 Suffix:
 .IFDEF COMPANY
     lda.l $6cb660,x
 .ELSE
+.IFDEF PARTNERS
+    lda.l $6c8c30,x
+.ELSE
     lda.l $6cb640,x
+.ENDIF
 .ENDIF
     pha
     dex
@@ -187,6 +220,45 @@ Budget:
     bra Budget
 Center:
 .IFDEF COMPANY
+.IFDEF BID
+    lda.b $c3
+    bne AtPen
+    ; Native centering pass. Discard text up to the terminator, then
+    ; advance by the actual combined width of the name and suffix.
+    txs
+    pla
+    clc
+    adc.b $bf
+    sta.b $bf
+    jml $c47b58
+AtPen:
+    ; Allow the extra paint time of long native titles in the full
+    ; draw pass. The measurement and outline passes need no padding.
+    lda.b $c3
+    cmp.w #$42
+    bne PlaceBid
+    lda.b $bf
+    sec
+    sbc.w #84
+    bcc PlaceBid
+    beq PlaceBid
+    asl a
+    asl a
+    asl a
+    asl a
+    asl a
+    asl a
+    asl a
+    phx
+    tax
+BidPace:
+    dex
+    bne BidPace
+    plx
+PlaceBid:
+    lda.w $0001,x
+    sta.b $bf
+.ELSE
     ; Saved pen lies beyond the zero terminator addressed by X.
     lda.w $0001,x
     cmp.w #$0c00
@@ -208,6 +280,7 @@ CenterTitle:
 .ENDIF
 SetPen:
     sta.b $bf
+.ENDIF
 .ELSE
     lsr a
     sta.b $bf
@@ -223,6 +296,9 @@ Draw:
     rep #$20
 .IFDEF COMPANY
     pla
+.IFDEF BID
+    jml $c47b58
+.ELSE
     clc
     adc.w #108
     sta.b $bf
@@ -234,12 +310,19 @@ WaitTitle:
     dex
     bne WaitTitle
     jml $c4c3db
+.ENDIF
 .ELSE
     ldx.w #8750
 Delay:
     dex
     bne Delay
+.IFDEF PARTNERS
+    lda.w #26
+    ldx.w #29
+    jml $c4c2bb
+.ELSE
     jml $c4c2d8
+.ENDIF
 .ENDIF
 Live:
     rep #$20

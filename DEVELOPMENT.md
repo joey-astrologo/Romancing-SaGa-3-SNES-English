@@ -1,5 +1,749 @@
 # Romancing SaGa 3 translation development
 
+## 2026-12-27 — Phase 7A.2 Japanese resource search
+
+[Report](work/phase7a2/index.html) · [Method and follow-up](docs/phase7a2.md) · [Tests](work/phase7a2/tests.log). The owner approved this additional search after 7A. Keep Blackberry unchanged. The diagnostic branch is for disposable captures only. Watch the FE:FA00 rank tiles in later tournament rounds and FD:0140 formation records with smaller parties. Retain the prior editorial queue and playtest plan. A separate matching disassembly is under discussion.
+
+## 2026-12-27 — Phase 7A automated audit
+
+[Scope and reproduction](docs/phase7a.md) · [Private report](work/phase7a/index.html) · [36 tests](work/phase7a/tests.log). The owner approved 7A after discussion and plans a personal playthrough later. The existing Blackberry ROM and patch are unchanged. Preserve Steam text, logging even small corrections for review. The automated pass produced 126 partial matches and eight controls-only records for scene review. No new player-facing defect was confirmed. The old menu checker now recognizes the map repair. The cabin attribution for 48473 is corrected in the comparison. Leave subsequent stages for separate agreement. Earlier stops below are historical.
+
+## 2026-12-27 — Blackberry released · Phase 6 discussion
+
+[Release](docs/blackberry.md) · [21 pairs](work/blackberry/index.html) · [22 release tests](work/blackberry/release-tests.log) · [9 dashboard tests](work/blackberry/dashboard-tests.log). The owner approved both the unchanged random draw logic and the 2.7-second message. The release is identical to the checked decd9d7f candidate. The 4b33e268 IPS reproduces it from unheadered Japanese v1.1. Use tools.story_images.BLACKBERRY.read() for the verified parent. Preserve Damson and earlier pairs.
+
+Phase 5 added 1,567 distinct records in 654 additional scripts, reaching 3,022 and 1,220. The counters stopped at 68,390,418 tokens and 184,735 seconds before approval. The Phase 5 interval used 5,475,234 goal tokens over 9h 00m 51s active, or 286 records per million and 174 per active hour. The 9h 36m 15s between IPS files includes the wait for approval. The report now accounts for the three dormant nearby matches and retains the earlier breakdown.
+
+Stop here for Phase 6. The 93% planning estimate credits the completed inventories plus existing tests. No Phase 7 testing or editing is authorized. Agree on the scope with the owner first.
+
+## 2026-12-27 — Blackberry combined trial
+
+Follow-up · [21 passing tests](work/blackberry/range-tests.log). All 543 original glyphs in the ten credited events that retain their native entry points lie within 15 replaced regions. A simulated one-character gap fails the new check. Rebuilding left the trial and IPS hashes unchanged. The candidate ledger has 3,022 entries in 1,220 scripts. The nearby scan returns only 50543 and 50562 in 48E and 50588 in 48F, all beyond the documented return. No additional playable insertion was identified. Both release decisions remain outstanding.
+
+[21 pairs](work/blackberry/index.html) · [Inventory and open decisions](docs/blackberry.md) · [Measurements](work/blackberry/verified.json) · [20 tests](work/blackberry/tests.log). One agent. At review 68,369,315 goal tokens and 184,516 seconds. No release. Damson is still the verified parent. Blackberry decd9d7f combines Loquat with hold 80 and Bilberry. Its in-memory IPS is 4b33e268. The earlier trial control files are reused. The original menu and random destinations, 64 quest scripts, speaker redirects, eight dream settings, six draws, prize sequence and four diagnostic combinations pass. The 7818 byte match is the place name inside 82439. Count the 16 entries once after publication.
+
+Await the two owner decisions on the Zweig draw and Muse timing. If both recommendations are accepted, reuse tools.blackberry.changes, SHA and review with checkpoint.publish on the same Damson parent. Update story_images, project_progress, the dashboard and release links at staging. Recheck the final Phase 5 inventory and stop for the Phase 6 discussion. A different timer or tournament implementation needs new captures for the changed digest. Keep the existing trials and Damson evidence. No hardware or Phase 7 work yet.
+
+## 2026-12-27 — Workflow comparison and Damson follow-up
+
+[Progress and scope](work/damson-scope/index.html) · [15 tests](work/damson-scope/tests.log) · [Event list](work/damson-scope/results.json). At the request the goal counters read 68,202,714 tokens and 183,612 seconds. The post-pivot average was 592,841 tokens per active hour. Counting the 40m 20s since Damson, Phase 5 averaged 175 distinct accepted Steam entries per elapsed hour and 293 per million goal tokens. The earlier Jonquil sample averaged 94 entries per elapsed hour. No equivalent token start is recorded for Jonquil. The fixed snapshot uses Toronto time.
+
+On Damson, field_speakers.coverage compared the six 4F 5C speaker scripts to the original compilers and checked subsequent jumps. Mesen selected 312 of 334 candidates, exactly matching the expected addresses. The remaining three credited native events delegate to 972 and 977. The two ordinary selected events without markers are 902 (BC5 and BC6 supply replies) and 930 (the thirteen award callers already supply the wording). The four prologue cards have a separate renderer. Compare all 64 script bodies again at the combined checkpoint. Retain the cached full and speaker samples separately. Run python3 -B -m unittest tests.test_field_speakers tests.test_loquat tests.test_sloe tests.test_bilberry.
+
+Only Katarina's historical opening sample entered BE0. The earlier branch tests cover the other applicable roles too. The opening counts concern historical event IDs and first English passages. Full playthroughs remain deferred. No new release or Steam credit. The Loquat decisions remain open.
+
+## 2026-12-27 — Bilberry, field choices and the original diagnostic menu
+
+[Source reconciliation](docs/bilberry.md) · [Six pairs](work/bilberry/index.html) · [12 tests](work/bilberry/tests.log). The report passed all 29 local link checks. One agent. At review 68,175,205 goal tokens. No new Steam credit. Keep Damson staged until the next combined checkpoint.
+
+Found the BFB diagnostic command while reconciling 556 choices. The only ordinary choices left in this review are the three pending Zweig options. Bilberry 24bf0736 is an unexported trial. The English labels pass the actual command in the assisted Sinon fixture. All four settings match at the same time, including the map and tile attributes. The SFC-only labels and source spellings are logged for editing. The 568 uncredited Steam records that have Japanese matches produced 802 locations. Keep the frozen Damson ledger under work/bilberry. The report includes limitations for fragments and indirect calls.
+
+Use tools.bilberry.changes on Damson alongside tools.loquat_trial.changes after the owner decides. The byte ranges are disjoint. Keep both old trials reproducible. Recheck the combined image and real timing, including the helper and field marker audits. The vote on Muse and the draw remains open. Confirm remaining implementation scope before putting together the Phase 5 checkpoint. Hardware and full routes remain deferred.
+
+## 2026-12-27 — Sloe, map triggers and the voyage home
+
+[Ship and first credit, spoilers](work/sloe/index.html) · [Scope and handoffs](docs/sloe.md) · [21 tests](work/sloe/tests.log). One agent. Damson remains staged. The 23 Abyss and 76 epilogue records and 162 Citron markers passed on Damson. From the last part of AE4, two Mesen runs made the same 132 requests. All 4,871 English panel pixels matched. The first credit started 30 frames earlier. No new translation credit. At review the goal counters read 68,058,513 tokens and 182,529 seconds, up 242,315 tokens and 22m 16s since Damson including Loquat and the requested progress comparison.
+
+The new field_triggers check follows 28 movement calls and 16 zone commands. Only dream inventory 572 has literal glyphs among their native descendants. The Loquat trial removes that residual. Retain the trial separately pending both decisions. Continue with the remaining Phase 5 source reconciliation on Damson. See work/sloe/candidates.py for uncredited Japanese matches. Many are duplicates, unvoiced fragments or shared choices. Check against installed wording, including 984/985, 6E3/6E4, 636/63B and the recruitment prompt. Exclude the dormant 48E/48F invitation from playable counts. Keep track of scope outside direct calls and the irregular triples before closing the phase.
+
+## 2026-12-27 — Loquat trial and progress review
+
+[Branch audit and open decisions](docs/loquat.md) · [18 comparisons](work/loquat/index.html) · [4 trial tests](work/loquat/tests.log) · [31 shared tests](work/loquat/regression.log) · [3 progress tests](work/loquat/progress.log). Verified local links in the dashboard, trial report and timing playback. No new release. Damson remains the parent with 3,006 Steam entries across 1,217 scripts. The recent comparison now displays 4.9% of the earlier rate instead of rounding it to zero. Four new records and English in 17 more scripts over the last three builds reflect repeated dialogue.
+
+Trial 7d4b51e7 combines the two pending experiments on Damson. Keep it separate until the owner decides on the dream hold and tournament draw variation. The in-memory IPS round trip passed. Mesen checked 70,148 candidates across 1,273 scripts. The ten scripts retaining native glyphs match the Damson list. See tools.field_branches.verify for speaker and helper checks. Continue with ending triggers, indirect entries and overlooked alternate branches on tools.story_images.DAMSON. Do not infer completion from first-passage coverage.
+
+## 2026-12-27 — Damson, pub replies and numbered events
+
+[45 paired screenshots](work/damson/index.html#scenes) · [Map and field audit](docs/damson.md) · [5 focused tests](work/damson/layout.log) · [38 shared tests](work/damson/shared.log) · [3 progress tests](work/damson/progress.log) · [Progress](work/cumin/progress.html#pace). The Japanese v1.1 IPS 5dad8a84 reproduces the staged 8 MiB image f3169b9b. Both reports passed local link checks.
+
+Found fifteen more routes to B32 by including native scripts. One calls 49E first. The original Myules branch was already English. Apply its two long Steam replies in all fifteen and retain Tatyana’s centered short reply. The first layout wrapped the border at the right edge. All revised outlines fit and preserve the tips. Snes9x compared 9,960 frames from an assisted Myules checkpoint. Local scenery needs Phase 7 coverage. Reserve the fifteen new spans in bank 46 per the current selector and survey. Mesen checked 69,868 candidate font addresses across 1,265 field scripts. The native bytes in B32 are still present behind the speaker gates.
+
+One agent. At staging 67,816,198 goal tokens and 181,193 seconds. The interval used 167,904 tokens over 16m 52s with 15 additional scripts and zero new records. The 74 builds since Chamomile used 10,282,637 tokens in 17h 19m 29s. Phase 5 added 1,551 records across 651 more scripts in 8h 01m 49s active. The elapsed rate is 190 per hour. The latest 66m 37s averaged 18 new records per hour. The 80% Phase 5 and 85% overall estimates revise the prior forecast based on scope. Of 1,198 original scripts with lettering outside the two series, nine irregular triples and helper range, 1,188 have at least one credited passage. See docs/damson.md for the four numeric interactions. Keep a substantial allowance for partial scripts and indirect calls. Do not equate record presence with completion.
+
+Continue from tools.story_images.DAMSON. Reconcile helpers by combining original calls (including native callers absent from the replacement scan) with field_inventory.scan(cart,references=refs). Cover 469/472, 48E/48F, 490/492, 4B1, 553 and BE0. Confirm 532 and 8F9 jump past their Japanese via the old redirects. Validate the reported inline cases 085/086/088, 0BD, 4DC and 6AA. Include 4F6 price digits and 852 punctuation as special cases. The two remaining playable trials are 572 (tools.foxglove_items, find fresh space) and 5CC/5D0 (tools.duke). Keep them separate pending owner decisions about reading time and draw variance. Rebase them onto the current parent for a combined candidate and focused checks. The main progress report’s five nearby matches are the dormant 48E/48F invitation and the pending 5CC choices. Check ending triggers, indirect entries and unresolved material before closing Phase 5.
+
+## 2026-12-27 — Medlar, two missing passages inside English events
+
+[16 comparisons](work/medlar/index.html#scenes) · [Verification](docs/medlar.md) · [35 focused tests](work/medlar/tests.log) · [3 report tests](work/medlar/progress.log) · [Speed](work/cumin/progress.html#pace). The staged Japanese v1.1 IPS 50fbb9ad reproduces the private 8 MiB image a25b8736. Both reports passed local link checks.
+
+Steam 46151 and 47110 bring the total to 3,006 records in 1,202 scripts. On two assisted Mesen paths, Leonid’s additional pause takes 32 more frames and preserves quest flags. The Snes9x forest replays match across 8,587 paired frames for Julian and assisted Monika, excluding the documented rendering and helper state. Reserve 61:3FB0–4110, 61:4118–4122, the former 4E3 copy at 42:7E3D and the call in 49F at 75:772E. See docs/medlar.md for the 1,250-script scan. Ten events retain native glyphs. The inventory includes skipped replies and deliberate price digits.
+
+One agent. At staging 67,648,294 goal tokens and 180,181 seconds. This interval used 164,928 tokens over 14m 21s. The 73 builds since Chamomile used 10,114,733 tokens over 17h 02m 37s. Phase 5 added 1,551 records in 636 additional scripts over 7h 44m 57s active. The elapsed rate is 196 per hour versus 94 earlier. The most recent 62m 40s averaged 27 per hour. Estimate unchanged at 46% story and 71.4% overall.
+
+Continue from tools.story_images.MEDLAR. Prioritize 572, 5CC, 5D0 and their helpers as a group. Review B32 through 4D0, and the other residuals listed in docs/medlar.md. Check the actual actor reader for the numbered entries in map 068 and the high IDs before revising coverage. The preliminary work/field-audit/survey.log is a lead only. Keep the tournament and dream trials separate until owner decisions.
+
+## 2026-12-27 — Persimmon, Godwin’s forces and Julian’s summons
+
+[8 comparisons](work/persimmon/index.html#scenes) · [Verification](docs/persimmon.md) · [39 tests](work/persimmon/tests.log) · [3 progress tests](work/persimmon/progress.log) · [Speed](work/cumin/progress.html#pace). The staged Japanese v1.1 IPS 47a0ba77 reproduces the 8 MiB private ROM 9f151957. Both reports passed local link checks.
+
+Steam 62067 and 72987 add two records in two scripts. The two-page Sitrep changed combat on all four schedules when placed in 85D on Citron. Redirecting the third option at FC:3282 to 977 isolates selection from combat entry. One new blank and two trailing intra-block spaces keep all 3,885 foreground pixels and match Citron’s battle timing across the four sampled schedules. All 35,770 combat samples agree, including victory on the 39,514 input and defeat on two other routes. The fourth stops at defense. The palace interviews also pass on this exact image. See the memory reservations in docs/persimmon.md.
+
+One agent. At staging 67,483,366 goal tokens and 179,320 seconds. This interval includes the progress review and uses 224,341 tokens over 20m 24s. The 72 builds since Chamomile used 9,949,805 tokens over 16h 48m 16s. Phase 5 added 1,549 records in 636 additional scripts over 7h 30m 36s active. The elapsed rate is 202 per hour versus 94 earlier. The latest 66m 34s average 54 per hour. Estimate unchanged at 46% story and 71.4% overall.
+
+Continue from tools.story_images.PERSIMMON. The remaining direct list outside the 119 helpers and 793 three-character entries is 085, 086, 088, 0BD, 48F, 4DC, 572, 5CC, 5D0, 6AA. Confirm previous coverage of 6AA and 48F. Check remaining callers and partial translations in a single pass, including indirect uses, numbered exceptions and the old 4D0 and B32 path. Keep the tournament and dream trials separate until their owner decisions. The speed review and trial entry below are historical.
+
+## 2026-12-27 — Citron speed review and palace trial
+
+The [comparison](work/cumin/progress.html#pace) uses the published Citron figures. The [new inventory](work/cumin/progress.html#inventory) partitions all 3,072 original slots. English reached 650 additional scripts with direct lettering since Chamomile. Of 924 without credit, 784 fit two numerical series (offsets FA and 6B7), 119 are in the B74 and higher helper range, nine are other triples and 12 require separate review. The count alone cannot measure missing dialogue. [Cumin Sisters](docs/cumin-sisters.md) explains the dormant 48F branch, [Parsley](docs/parsley-pub.md) the silent BE0 calls. Recheck the remaining partials, indirect calls and menu paths. The report and field tests passed, all local report links resolved and Citron IPS reproduced the staged ROM.
+
+The unshipped [B60](work/persimmon/112fab44/B60/trial/stock/t80200.png) and [B61](work/persimmon/112fab44/B61/trial/stock/t80200.png) scenes use tools/persimmon_scene.py on Citron. Steam 72987 uses Julian as NPC slot 00 on the Mikhail and Monika branches. The single Bold row retains the pause and remaining 29 bytes. Both 8,798-frame comparisons passed, including the five original name lookup frames with different call depth. The following interview screenshots match at 80,600 and 80,700. See [tests](work/persimmon/focused.log). Batch this with the next checkpoint. Keep Citron as the parent and keep trial 112fab44 out of coverage until staging. Continue the 85D investigation below.
+
+## 2026-12-26 — Citron, Kyrdlund and the closing party screens
+
+[22 comparisons](work/citron/index.html#scenes) · [Verification](docs/citron.md) · [5 scene tests](work/citron/tests.log) · [34 shared tests](work/citron/regression.log) · [3 progress tests](work/citron/progress.log) · [Speed](work/cumin/progress.html#pace). The private 8 MiB image 8bd6975f matches the Japanese v1.1 IPS b3f9bf0f. Both reports passed local link checks.
+
+Actor lists across 662 map records bind 001 to Kyrdlund and 0AE to the Matriarch Mausoleum. The old narrow preset broke the inherited 003–007 layouts. Use the wide preset before the two random branches. The 6AA butterfly ending is already incorporated in Vervain. AE6–AF1 call B1E through B2B between the epilogues and credits. Added 16 records in 16 scripts plus seven name-only callers. The 22 paired scenes cover 25 English screens and 57,701 text pixels. The two longest weapon labels omit Lvl. Keep the 513-frame final hold. The staff harness now locates the fade from AF1’s end on both images and captured an identical first card. All 18,117 FD probes passed. Reserve the bank 49 paths in docs/citron.md.
+
+Estimate 46% story and 71.4% overall. One agent. At staging 67,259,025 goal tokens and 178,096 seconds. This interval used 163,718 tokens in 15m 00s. The 71 builds since Chamomile used 9,725,464 tokens over 16h 27m 52s. Phase 5 added 1,547 records across 634 additional scripts in 7h 10m 12s active. The elapsed rate is 211 per hour versus 94 before the pivot. The latest 60m 30s averaged 84 per hour and 130 per million goal tokens.
+
+Continue from `tools.story_images.CITRON`. B70 still has the original Japanese at FC:D80C. B60 and B61 retain the call. Match Steam 72987 and verify the actual summons before the B71 interview using the Chicory checkpoint. For 85D review the conditional jump in AAC and 85C and docs/army-sitrep.md. The optional report is a field script ahead of army entry. The previous timing experiment changed soldier positions under early input. Pending owner decisions cover the tournament draw and dream inventory reading time. Port either approved trial to free banks on the current parent. Do not reuse occupied Zweig price storage for the old dream item trial. Audit the remaining helper callers and earlier partials in docs/plum.md.
+
+## 2026-12-26 — Fig, shared treasure and locked doors
+
+[30 comparisons](work/fig/index.html#scenes) · [Verification](docs/fig.md) · [5 treasure tests](work/fig/tests.log) · [34 shared tests](work/fig/regression.log) · [3 progress tests](work/fig/progress.log) · [Speed](work/cumin/progress.html#pace). The Japanese v1.1 patch c8e83a45 reproduces the private 8 MiB image 736d07e4. Both reports passed local link checks.
+
+Eleven new scripts cover 64 versions. The Silver Glove already accounted for four of the 12 Steam records. The first small window split Dragon Scale Shield. The wide version matched all 22,393 text pixels. All 30 paired scenes preserved quest flags, bags, money and manual advances. The Willguard refusal returns directly while success resumes the calling event. The new FD extension passed 14,062 CPU probes. Reserve the bank 49 spans and 75:F61E in docs/fig.md. Review singular money and articles later.
+
+Estimate 45% story and 71% overall. One agent. At staging 67,095,307 goal tokens and 177,196 seconds. This interval used 152,049 tokens in 12m 56s. The 70 builds since Chamomile used 9,561,746 tokens over 16h 12m 52s. Phase 5 added 1,531 records across 618 additional scripts in 6h 55m 12s active. The elapsed rate is 217 per hour versus 94 before the pivot. The latest 55m 31s averaged 107 per hour and 164 per million goal tokens. The last three builds averaged 91 per hour.
+
+Continue from `tools.story_images.FIG`. The [script scan](work/fig/open) has 940 uncredited entries with glyphs. Of those, 793 look like three-digit labels in the cartridge alphabet. 784 follow two consistent index offsets. Of the 147 others, 120 are at B70 or above. Check callers and remaining partial scripts before revising estimates. Include indirect text, 001 town introductions, 0AE, 6AA, 85D and the B1E group. Keep the tournament and dream trials separate.
+
+## 2026-12-26 — Plum, the night attack and Pidona smiths
+
+[37 comparisons](work/plum/index.html#scenes) · [Verification](docs/plum.md) · [5 workshop and night watch tests](work/plum/tests.log) · [43 shared tests](work/plum/regression.log) · [3 progress tests](work/plum/progress.log) · [Speed](work/cumin/progress.html#pace). Japanese v1.1 IPS 509536ed reproduces the private 8 MiB image 3ad1e0e3. Both reports passed local link checks.
+
+34 new Steam records across 24 events. The 30 paired Mesen cases check 66 English screens with 74,567 text pixels. The first menu trial used a value where the comparison command expected a pointer. The next one worked but added 177 frames on the later armor list. The guarded lookup cut this to 15 and passed 3,096 probes. Preserve the native A77 and A8F selection tables. See docs/plum.md for the earlier byte matches, scope, real-map checks and outstanding caller audit. Keep 6B:CE00–CF17 and the branch at 6B:0F3D reserved.
+
+Estimate 45% story and 71.0% overall. One agent. At staging 66,943,258 goal tokens and 176,420 seconds. This interval used 175,832 tokens in 17m 52s. The 69 builds since Chamomile used 9,409,697 tokens over 15h 59m 56s. Phase 5 added 1,523 records across 607 additional scripts in 6h 42m 16s active. Elapsed pace 222 per hour versus 94 before the pivot. The latest 56m 50s averaged 126 per hour and 187 per million tokens.
+
+Continue from `tools.story_images.PLUM`. The [native scan](work/plum/open) leaves 951 uncredited entries containing glyphs. Most appear to be three-glyph index placeholders or shared endings. Establish the actual remaining inventory, including indirect calls outside the script table. Prioritize 801 and 802 with B4E–B56, the door at 451 and the treasure events 695–697. The Silver Glove script at 56B already bypasses 801. Check general map rewards and town name handling. Keep the tournament and dream item trials separate and review 85D against docs/army-sitrep.md.
+
+## 2026-12-26 — Apricot, the Masquerade, Frostburg, Gwayne and the Grail
+
+[43 comparisons](work/apricot/index.html#scenes) · [Verification](docs/apricot.md) · [5 scene tests](work/apricot/tests.log) · [28 shared tests](work/apricot/regression.log) · [Progress checks](work/apricot/progress.log) · [Speed](work/cumin/progress.html#pace). Japanese v1.1 IPS 2b5b2f0a reproduces the private 8 MiB image a18e1ebf. Both reports passed local link checks.
+
+All four events already had some English. Of 31 Steam records, 27 are new. Checked 98 English screens with 104,840 text pixels plus Gwayne’s entrance and first command against Kiwi. Preserve the full 17 4D animation, all three Grail outcomes and the B59 bounds. An early timing pass left Katarina’s realization visible for only 26 frames. Added 67 frames and checked all three name lengths. The first export lacked its documentation link. Repeated publication with the verification notes in place and verified the staged patch again.
+
+Estimate 44% story and 70.6% overall. One agent. At staging 66,767,426 goal tokens and 175,348 seconds. This interval used 160,026 tokens in 14m 39s. The 68 builds since Chamomile used 9,233,865 tokens over 15h 42m 04s. Phase 5 added 1,489 records across 583 additional scripts in 6h 24m 24s active. Elapsed pace 227 per hour versus 94 before the pivot. The last 61m 59s averaged 118 per hour and 173 per million tokens. Longer records averaged 54 per hour in that interval versus 39 before the pivot.
+
+Continue from `tools.story_images.APRICOT`. Check 469, 490, 492, 4F6, 553 and B32 from [the residual byte scan](work/apricot/scan.log) for reachable text before counting them. B59 retains skipped text and 48E retains a dormant invitation. Group compatible work and check the Vanguard scenes and Pidona workshop next. Keep the tournament and dream item trials separate.
+
+## 2026-12-26 — Kiwi, fusion scrolls, family conversations and trade
+
+[48 screen pairs](work/kiwi/index.html#scenes) · [Verification](docs/kiwi.md) · [5 scroll tests](work/kiwi/tests.log) · [28 shared tests](work/kiwi/regression.log) · [Progress checks](work/kiwi/progress.log) · [Speed](work/cumin/progress.html#pace). Japanese v1.1 IPS 855f1ed7 reproduces the private 8 MiB image 4a116c3e.
+
+14 scripts contain 34 records including four previously counted across 487 and 722. All 69 variants passed offline. The 30 paired Mesen fixtures include 59 screens, 64,749 text pixels, four selections, eight scroll reveals and three payment checks. The first trial caught an overwritten reply and a missing newline in Ake. The second trial exposed an incorrect speaker skip after changing the scroll break. Compile the final page transitions before calculating skips. Check both family scenes, the dream, rest transitions and quest routes on their actual maps in Phase 7.
+
+Estimate 43% story and 70.2% overall. One agent. At staging 66,607,400 goal tokens and 174,469 seconds. This interval used 115,887 tokens in 10m 03s. The 67 builds since Chamomile used 9,073,839 tokens over 15h 27m 25s. Phase 5 added 1,462 records across 583 additional scripts in 6h 09m 45s active. Elapsed pace 232 records per hour versus 94 before the pivot. The latest 63m 39s averaged 132 per hour and 203 per million tokens.
+
+Continue from `tools.story_images.KIWI`. 151,984 field bytes remain with a largest span of 2,584 bytes. The 48E invitation and 48F are dormant per docs/cumin-sisters.md. Check the remaining Japanese in 097 and 6E6, then audit earlier partial scripts and shared helpers. Use `work/field-next/open.py` with the current parent for original spans. Many untouched three-glyph entries resemble numeric placeholders. Do not count them as dialogue without checking. Keep the tournament and dream item trials separate.
+
+## 2026-12-26 — Lychee, Loanne and the merchant rewards
+
+[35 comparisons](work/lychee/index.html#scenes) · [Verification](docs/lychee.md) · [4 campaign tests](work/lychee/tests.log) · [30 shared tests](work/lychee/regression2.log) · [Progress checks](work/lychee/progress2.log) · [Speed](work/cumin/progress.html#pace). The Japanese v1.1 IPS 5d1c36f9 reproduces the private 8 MiB image cf4ff8fe.
+
+28 new Steam records in 20 scripts. The 25 paired Mesen cases check 51 screens, nine reports through Orders, all three officer selections, the treaty and three payments. Inspect the battle maps and quest paths in Phase 7. Opening eight more field banks required a longer CPU sweep. It passed 398,856 probes with synthetic markers and the real build. Both earlier event replays kept the same trace and text. A regression caught a less precise missing-reader diagnostic and the report still expected four small candidates after three were translated. Restored the diagnostic and fixed the singular queue labels.
+
+Estimate 42% story and 69.8% overall. One agent. At staging 66,491,513 goal tokens and 173,866 seconds. This interval used 183,305 tokens in 14m 16s. The 66 builds since Chamomile used 8,957,952 tokens over 15h 17m 22s. Phase 5 added 1,432 records across 571 additional scripts in 5h 59m 42s of active work. The patch rate is 233 records per hour versus 94 before the pivot. Oak to Lychee averaged 116 per hour and 180 per million tokens. Group compatible scenes to reduce repeated staging and report costs.
+
+Continue from `tools.story_images.LYCHEE`. 158,632 bytes remain with a largest span of 2,584 bytes. Check 487, 48E, 48F and 722 against the remaster using `work/field-extra/see.py`. The nearby-match queue is a subset of the outstanding scenes. Keep the separate tournament and dream item trials out of the main build.
+
+## 2026-12-26 — Papaya, Maximus’s tower
+
+[32 screen pairs](work/papaya/index.html#scenes) · [Verification](docs/papaya.md) · [6 tower tests](work/papaya/tests.log) · [25 shared tests](work/papaya/regression.log) · [3 progress tests](work/papaya/progress.log) · [Pace](work/cumin/progress.html#recent). The Japanese v1.1 IPS 711f674d reproduces the private 8 MiB image eb7ceb24. Both reports passed local link checks.
+
+Nine scripts cover 26 Steam records. Only 74999 and its script 057 had credit before. All 336 leader and companion combinations passed offline. The 29 paired Mesen fixtures cover 165 English screens, 271,180 text pixels, two menus, all eight confrontations, 13 name cases and both outcomes of the five item grants. The map transfer, fall animation and battle remain for Phase 7. Check the late companion names in motion, particularly slots 33–41.
+
+Estimate 42% story and 69.8% overall. One agent. At staging 66,308,208 goal tokens and 173,010 seconds. This interval used 139,592 tokens in 14m 31s. The 65 builds since Chamomile used 8,774,647 tokens over 15h 03m 06s. Phase 5 added 1,404 records across 551 additional scripts in 5h 45m 26s of active work. The patch rate is 238 records per hour versus 94 before the pivot.
+
+Continue from `tools.story_images.PAPAYA`. The field survey has 16,040 free bytes in fragments no larger than 488 bytes. Address contiguous storage for the next long scenes using the existing Harebell reader and checks. See `work/papaya/map.py` for a first mirror comparison. Exclude occupied banks, old allocations, reserves and potential references. Keep the separate tournament and dream item trials out of the main build.
+
+## 2026-12-26 — Guava, Ake and Tatyana
+
+[25 screen pairs](work/guava/index.html#scenes) · [Verification](docs/guava.md) · [13 regression tests](work/guava/tests.log) · [3 progress tests](work/guava/progress.log) · [Speed and the latest hour](work/cumin/progress.html#recent). All passed. The Japanese v1.1 IPS 312875c3 reproduces the private 8 MiB image f878e1e0. Both reports passed local link checks.
+
+Seven scripts add 12 distinct Steam records. All 24 variants appeared in 41 checked screens across 19 paired Mesen cases with 35,589 text pixels and five selections. Six account comparisons cover the Root of Life trade. All eight aliases matched the recruited character, and both Ryblov exits removed her. The unforced draw gave Sherbert on each build. Check the real map entrances and the 8E7 caller in Phase 7.
+
+Estimate 41% story and 69.4% overall. One agent. At staging 66,168,616 goal tokens and 172,139 seconds. This interval used 105,885 tokens in 8m 52s. The 64 builds since Chamomile used 8,635,055 tokens over 14h 48m 35s. Phase 5 added 1,379 records across 543 additional scripts in 5h 30m 55s of active work. By patch timestamps the rate is 244 records per hour against 94 before the pivot. Hickory through Guava added 152 in 1h 01m 31s, including 56 with ten or more words. Group compatible work into larger checkpoints to reduce repeated build and reporting costs.
+
+Continue from `tools.story_images.GUAVA`. Check the Maximus tower switches 05C and 05D against 75344–75888, the partial 057, then 05F–062, 068 and 06A. Keep the separate tournament and dream item trials out of the main build.
+
+## 2026-12-26 — Marula, admission, treasure and mountain camp
+
+[27 screen pairs](work/marula/index.html#scenes) · [Verification](docs/marula.md) · [11 regression tests](work/marula/tests.log) · [3 progress tests](work/marula/progress.log) · [Speed comparison](work/cumin/progress.html#pace). All passed. The Japanese v1.1 IPS f71e5303 reproduces the staged private 8 MiB image 859d736e. Both reports have working local links.
+
+The twelve scripts cover 24 records including 20 new ones. The 8F1 and 8F2 openings were already in English and the existing 884 uses the same 18441 text as the new 8F5. All 32 variants passed the script checks. Twenty paired Mesen cases cover 39 screens, 33,396 text pixels and nine selections. All seven wallet and inventory comparisons passed, including the precise charge with ten aurums and the failure to receive the Dolphin Figurine with a full inventory. The mountain menu still has its prompt above both choices. Check the actual maps, audience staging, encounter and movement in Phase 7.
+
+Estimate 41% story and 69.4% overall. One agent. At staging 66,062,731 goal tokens and 171,607 seconds. This interval used 66,143 tokens in 7m 44s. The 63 builds since Chamomile used 8,529,170 tokens over 14h 39m 43s. Phase 5 added 1,367 records across 536 additional scripts in 5h 22m 03s of active work. The patch rate is 248 records per elapsed hour against 94 before the pivot.
+
+Continue from `tools.story_images.MARULA`. Check Ake trade scripts 6B3 and 6B4 with 41920–41984. The 4100FEE8 command appears to set Root of Life and Twig of Life. Compare account bytes across no item, refusal, exchange and capacity failure. The seven translated butterfly callers already include the suffix from 6AA. Then group Tatyana’s catch, alias, party and hometown branches 8D1, 8D2, 8E7, 70E, 70F with 17955, 17966, 17980, 18210, 46847 and 46883. Check the third meeting and earlier recruitment work for existing handlers. The Maximus switches and further shared scripts remain. Keep the separate tournament and dream item trials out of the main build.
+
+## 2026-12-26 — Acorn, reunion and Pidona ruins
+
+[29 screen pairs](work/acorn/index.html#scenes) · [Verification](docs/acorn.md) · [17 regression tests](work/acorn/tests.log) · [3 progress tests](work/acorn/progress.log) · [Speed comparison](work/cumin/progress.html#pace). All passed. The Japanese v1.1 IPS 85c01e0b reproduces the staged private 8 MiB image 07804256. Both reports have working local links.
+
+Nine scripts add 25 records including ten choices. All 58 variants passed the static checks. The 22 paired Mesen runs include 11 selections and 64,840 text pixels in 55 checked screens. Resolve the 08C overlap by preserving Katarina’s transfer to 00ED and removing the unintended glyph before the name on other paths. Steam’s missing W and the transposition in Monika’s tale are logged for editing. The inn and Alloces tests bypass only their map commands. Verify the real locations and party changes in Phase 7.
+
+The estimate remains 40% story and 69% overall. One agent. At staging 65,996,588 goal tokens and 171,143 seconds. This interval used 77,477 tokens in 8m 16s. The 62 builds since Chamomile used 8,463,027 tokens over 14h 31m 59s. Phase 5 added 1,347 records across 526 more scripts in 5h 14m 19s of active work. The patch rate is 250 records per elapsed hour against 94 before the pivot.
+
+Continue from `tools.story_images.ACORN`. Cover the Show of Wonders sign, entrance and ticket payment in 8ED–8F0 and 8F5, then the audience reactions in the partially translated 8F1 and 8F2. Check 8F7 and related branches. Compare Steam 18247–18441. Record 18441 is already counted for 884 in Sequoia. The 8F5 copy has its own script. Verify both sites and count a reused record only once. The candidate scan can miss repeats. Check callers for later work on Tatyana, Maximus, fairy trades and the remaining shared scripts. Keep the separate tournament and dream item trials out of the main build.
+
+## 2026-12-26 — Pecan, palace and castle dialogue
+
+[17 screen pairs](work/pecan/index.html#scenes) · [Verification](docs/pecan.md) · [9 regression tests](work/pecan/tests.log) · [3 progress tests](work/pecan/progress.log) · [Speed comparison](work/cumin/progress.html#pace). All passed. The Japanese v1.1 IPS fd63476d reproduces the staged private 8 MiB image cf48cc3e. Both reports have working local links.
+
+The 11 new Steam records across nine scripts cover Monika’s visit, the palace guard, advice, the door at Castle Leonid, the Holy Grail, Nora’s departure and the ring prompt. All 13 variants appear in 22 English screens with 16,439 matching text pixels. Thirteen paired Mesen runs use the opening room. Nora’s longer automatic hold leaves her second timer and both quest writes unchanged. Check the real entrances, item and party changes during Phase 7. The four earlier speaker hooks at 43D, 452, 453 and 494 remain installed. The invitation in 48E and 48F is unreachable in the original. See [Pecan](docs/pecan.md).
+
+The estimate remains 40% story and 69% overall. One agent. At staging 65,919,111 goal tokens and 170,647 seconds. This interval used 99,493 tokens in 8m 52s. The 61 builds since Chamomile used 8,385,550 tokens over 14h 23m 43s. Phase 5 added 1,322 records across 517 more scripts in 5h 06m 03s of active work. Elapsed patch rate 252 records per hour against 94 before the pivot. For records with at least ten words, 96 per hour against 39. The last three builds averaged 170 per hour.
+
+Continue from `tools.story_images.PECAN`. Group the remaining Pidona scenes 581, 588 and 590 with the related branches and check the dialogue after the shipwreck in 08C. The lists in work/pecan/early.txt and remaining.txt find unaltered native bytes without selectors. These include placeholders, unused text and shared helpers. Check the actual callers. Audit partial translations and other script banks separately. Keep the tournament and dream item trials separate.
+
+## 2026-12-26 — Oak, Monika’s wedding and the palace
+
+[72 screen pairs](work/oak/index.html#scenes) · [Verification](docs/oak.md) · [10 regression tests](work/oak/tests.log) · [3 progress tests](work/oak/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. The staged Japanese v1.1 IPS 3926ffe2 reproduced the private 8 MiB ROM de4ec279. Checked both reports and their links.
+
+The 13 scripts 424, 426, 428 and 42F–438 cover 52 Steam records. Only 51245 was already present. The A4D helper returns before the first audience transfer. The Duke’s second reminiscence has its own manual pause and the prior windows close in the dark. The shared 431 reply retains its affinity gate. A Julian leader receives the live name. His name stays fixed for Monika. All 55 variants appear in 151 English screens with 206,302 matching text pixels. The 24 paired Mesen cases cover nine menu selections, the two hairstyles and two return visits. Only the two map changes in 424 are bypassed. Check the real maps, actors, recruitment and voyage during Phase 7.
+
+After adding 51 records and 12 additional scripts including both sides of the wedding decision, estimate 40% story and 69% overall. One agent. At staging 65,819,618 goal tokens and 170,115 seconds. This interval used 91,892 tokens in 11m 15s. The 60 builds since Chamomile used 8,286,057 tokens over 14h 14m 51s. Phase 5 added 1,311 records across 508 additional scripts in 4h 57m 11s of active work. Elapsed patch rate 257 records per hour against 94 before the pivot.
+
+Continue from `tools.story_images.OAK`. Group the remaining Loanne interactions in 419, 421, 43D, 452, 453, 458 and 476 with the gate at 494. Inspect the callers and original roles. The apparent text in 441 and 442 is only a pause after 444 and 445. Ellen’s 48E and 48F have a separate two-choice exchange after the earlier [Julian plans](docs/chervil-julian.md) work. Preserve his live name and check 50534–50588. The largest remaining field run is 1,648 bytes. Reuse the small runs and check space before large new scenes.
+
+## 2026-12-26 — Walnut, Paul in the bandit hideout
+
+[35 screen pairs](work/walnut/index.html#scenes) · [Verification](docs/walnut.md) · [9 regression tests](work/walnut/tests.log) · [3 progress tests](work/walnut/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. Japanese v1.1 IPS 78c9a43c reproduced the private 8 MiB ROM 732b1b96. Checked the local links of both reports.
+
+Added 15 records across 041, 042 and 047–04A. Event 041 preserves the party comparison before the two English sentences. Both 047 and 048 call the same new A4B speech helper. The compiler checks 41 variants and 48 pages. The 14 paired Mesen runs compare 26 variants, 58 screens and 78,167 text pixels, with matching flags and delays. The fixture skips transfers 1140 and 1002. Recruitment, departure and map travel are checked to their handoffs. Follow them through in Phase 7. See the [layout comparison](docs/spacing-review.md) for the move to two fixed windows.
+
+The linked Kyrdlund and hideout work since Locust added 67 records and 17 scripts. Estimate 39% story and 68.6% overall. One agent. At staging 65,727,726 goal tokens and 169,440 seconds. This interval used 61,545 tokens in 7m 08s. The 59 builds since Chamomile used 8,194,165 tokens over 14h 03m 36s. Phase 5 added 1,260 records in 496 additional scripts over 4h 45m 56s of active work. Elapsed patch rate 257 per hour against 94 before the pivot.
+
+Continue from `tools.story_images.WALNUT`. The next related group is Monika’s wedding and palace scenes around 426, 428, 42F–438. Start with 430–431. Julian’s side of the escape is already translated in 43C by `tools.larkspur_quarters`. Compare the Steam sources at 51810–51901, the live name requirements and the two outcomes. The 425 and 427 callers are partly or wholly translated. Keep the original party and map controls. Use `tools.field_voices.directory` for banked groups and continue assisted tests for branches.
+
+## 2026-12-26 — Mulberry, Nina after the rat battle
+
+[43 screen pairs](work/mulberry/index.html#scenes) · [Verification](docs/mulberry.md) · [8 regression tests](work/mulberry/tests.log) · [3 progress tests](work/mulberry/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. The staged Japanese v1.1 IPS c1120ee6 reproduced the private 8 MiB ROM ea54f1d8. Both reports passed the local link check.
+
+The four events 00E, 011, 012 and 019 contain 19 records, including the previously translated 42461. The new scripts add Nina’s answers about Paul, the farewell and the rat battle aftermath. The ending uses two helper scripts A47 and A49. All 59 variants appeared across 234 screens and 455,909 matching text pixels. The 24 paired Mesen tests use the opening room, supply the battle result and skip local jumps. Retreat and both victory branches agree on quest bytes. Delaying input by 120 frames leaves all four lines visible for Katarina. Check the actual battle, movements and return to the village during Phase 7.
+
+Estimate 38% story and 68.2% overall. One agent. At staging 65,666,181 goal tokens and 169,012 seconds. This interval used 96,348 tokens in 9m 24s. The 58 builds since Chamomile used 8,132,620 tokens over 13h 56m 28s. Phase 5 added 1,245 records and 490 scripts in 4h 38m 48s of active work. Elapsed patch rate 260 per hour against 94 before the pivot.
+
+Continue from `tools.story_images.MULBERRY`. Group Paul’s bandit events 041–042 and 047–04A. Steam 73700/73706 depends on party size and voice. Keep the conditional rescue and recruitment code intact. At 047 and 048 the closing BDA speech is 37625, and 048 starts with 37940. Check 74124 and 74158 against 049 and 04A. The existing field banks have 42,856 bytes in free runs, largest 3,432. Use the smaller runs where possible. Keep the Phase 5 pace focused on translation and test representative cases.
+
+## 2026-12-26 — Hickory, Kyrdlund and Nina
+
+[56 screen pairs](work/hickory/index.html#scenes) · [Verification](docs/hickory.md) · [14 regression tests](work/hickory/tests.log) · [3 progress tests](work/hickory/progress.log) · [Speed comparison](work/cumin/progress.html#pace). All passed. The staged Japanese v1.1 IPS 1b898ac4 reproduces the private 8 MiB ROM c889234c. Checked the local links in both reports.
+
+The 34 new Steam records in 01B–022 include the mayor, rats, retreat and Nina’s rescue. All 15 speaker selectors checked for eight protagonists. The 18 assisted Mesen pairs cover all four combinations of knowing Nina and Paul. They match on quest bytes and timed beats. All 158 screens matched 162,650 text pixels. The Lua fixture bypasses two local jumps in the opening room only. Check the actual cave route and battle in Phase 7.
+
+Estimate 38% story and 68.2% overall. One agent. At staging 65,569,833 goal tokens and 168,448 seconds. The interval used 110,241 tokens over 10m 36s. The 57 builds since Chamomile used 8,036,272 tokens in 13h 47m 04s. Phase 5 added 1,227 records in 487 additional scripts over 4h 29m 24s of active work. Elapsed patch rate 265 per hour against 94 before the pivot. The latest three builds averaged 168 per hour including 96 longer records per hour.
+
+Continue from `tools.story_images.HICKORY`. Check 019 after the rats, the missing mayor reply in 00E and related Kyrdlund conversations. Reuse the cave speaker checks and keep the battle controls intact. Review map jumps in the fixture only. Look for compatible Paul scenes to group with this work.
+
+## 2026-12-26 — Locust, Khalid and Fatima
+
+[53 screen pairs](work/locust/index.html#scenes) · [Verification](docs/locust.md) · [17 regression tests](work/locust/tests.log) · [3 progress tests](work/locust/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. Applied the Japanese v1.1 IPS 5f314d9a to reproduce the staged private 8 MiB image ef6c73fb. Checked both reports and their local links.
+
+All 28 records of Khalid’s tavern scene and outdoor memory in 847 use the approved Bold reader. The bank 61 script replaces the partially translated selector and keeps the earlier data untouched. No hooks from the experimental tavern reader were needed. The three paired cold Mesen runs typed the default or edited names by controller, exercised all 27 manual pauses and reached 84A with identical party, inventory, map, coordinates and flags. Luna waited an extra 100 frames on each of Fatima’s last four pages. Rechecked 70D and 760 with four assisted pairs. In total 152 exact screens and 172,770 pixels. Check later campaign timing in Phase 7.
+
+Locust adds 22 new Steam records in 847 and six in 70D. With 65 additions since Snowberry and the full memory now playable, estimate 38% for story and quests and 68.2% overall. One agent. At staging 65,459,592 goal tokens and 167,812 seconds. This interval used 63,019 tokens in 7m 32s. The 56 builds since Chamomile used 7,926,031 tokens in 13h 36m 28s. Phase 5 added 1,193 records across 479 additional scripts in 4h 18m 48s of active time. The elapsed patch rate is 268 records per hour versus 94 before the pivot.
+
+Continue from `tools.story_images.LOCUST`. Next, group the Kyrdlund cave and Nina scenes around 01B–022, including the mayor, the locked door and the two Paul branches. Check Steam 43173–43900, the party predicate in B74 and the separate closing replies. Use the existing A9 speech helpers and assisted room checks. Keep the original speech and map control flow.
+
+## 2026-12-26 — Wintergreen, Johannes and Anna
+
+[31 screen pairs](work/wintergreen/index.html#scenes) · [Verification](docs/wintergreen.md) · [18 regression tests](work/wintergreen/tests.log) · [3 progress tests](work/wintergreen/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. The Japanese v1.1 IPS c5c9a6b6 reproduced the 8 MiB image 2e0b8c19. Both reports passed file and anchor checks.
+
+75C, 75D, 75F, 988 and 989 add 13 records across four additional scripts. Retained 35685. All 29 variants appeared in 11 paired Mesen runs. Checked 99 English screens and 172,675 pixels, including both menus, all eight protagonists, nine pauses and both rescues. Sarah shares Ellen’s official wording in three replies with identical Japanese and missing Steam English tags. Logged these for editing. Verify the Aurora unlock and map transitions during Phase 7.
+
+The Python 3.9 test loader hit its recursion limit importing the entire chain of earlier builds. Use `from .story_images import WINTERGREEN as base` and `r=checkpoint.r` for the next event compiler. The image registry keeps the existing hash check and avoids loading older compilers to read a staged image. Next, group Khalid’s Fatima memory 847 and the City of Kings rumor 70D. Reuse the verified source and approved four closing pauses in tools/marjoram_tavern.py. Use current field blocks and live names. Leave old name hooks and the experimental Fatima reader out of the playable build.
+
+One agent. At staging 65,396,573 goal tokens and 167,360 seconds. The interval used 75,324 tokens in 8m 37s. The 55 builds since Chamomile used 7,863,012 tokens in 13h 28m 56s. Phase 5 added 1,165 records in 478 more scripts in 4h 11m 16s of active time and 2,481,389 tokens. Across elapsed patch times that is 269 records per hour versus 94 before the pivot. The estimate remains 37% for story and quests and 67.8% overall.
+
+## 2026-12-26 — Honeydew, the fourth Abyss Gate
+
+[36 screen pairs](work/honeydew/index.html#scenes) · [Verification](docs/honeydew.md) · [19 regression tests](work/honeydew/tests.log) · [3 progress tests](work/honeydew/progress.log) · [Pace](work/cumin/progress.html#pace). All passed. The Japanese v1.1 IPS 0e37da4f reproduces the staged 8 MiB image 63b5de33 byte for byte. Checked both reports and local links.
+
+74D–751, 753, 754 and 756–758 add 24 distinct Steam records across ten scripts. All 25 versions appeared in 18 paired Mesen fixtures with 48 English screens and 38,695 checked pixels. Matched both party transfer cases, including a full bag. Fixed the clipped prophecy by centering it in its actual nine-column panel. Defer map choreography and complete party routes to Phase 7. Continue with Johannes in 75C–75D. Retain 35685 and the map handoff. Check the separate 35837 and 35842 rescues and the missing Sarah English tags against the original route conditions.
+
+At staging 65,321,249 goal tokens and 166,843 seconds. One agent used 104,426 tokens in 10m 32s since Snowberry. The 54 builds since Chamomile took 13h 20m 19s and 7,787,688 tokens. Phase 5 added 1,152 records in 474 more scripts in 4h 02m 39s of active time and 2,406,065 tokens. The elapsed patch comparison is 275 records per hour versus 94 before the pivot. The most recent three builds averaged 217. The estimate stays at 37% of Phase 5 and 67.8% overall. Free space 306 GiB.
+
+## 2026-12-26 — Snowberry, the eight epilogues and the final recital
+
+[104 screen pairs](work/snowberry/index.html#scenes) · [Verification](docs/snowberry.md) · [20 regression tests](work/snowberry/tests.log) · [3 progress tests](work/snowberry/progress.log) · [Pace](work/cumin/progress.html#pace). Applied the private IPS 4a1ec75a to Japanese v1.1 and compared it byte for byte with the staged 8 MiB ROM 629b98e2. Checked both HTML reports and their section links.
+
+AF2–AFF and B1B cover 76 records including two existing English replies, 81 versions and 91 timed segments. All 18 paired Mesen fixtures ran without button input after injection, loading the ending maps and returning with unchanged flags. Checked 134,301 foreground pixels, retained panels, both prestige titles and five conditional name lines. Bank 4D cannot draw live templates. The trial caught Sarah’s greeting in AF7. Moved that script to 61 and rejected live templates in the 4D allocator. Thistle had no live templates in 4D. Test actual endgame cast, music and transitions in Phase 7. Next, group the fourth gate scripts around 756–75D. Preserve the earlier live names, party transfers and preparations.
+
+One agent. At staging 65,216,823 goal tokens and 166,211 seconds. The interval used 102,899 tokens in 13m 37s for 74 new records in 13 additional scripts. Phase 5 added 1,128 records in 464 more scripts in 3h 52m 07s and 2,301,639 tokens. The 53 builds since Chamomile used 7,683,262 tokens in 13h 09m 47s. Latest three builds averaged 172 records per elapsed hour. Across Phase 5 the rate is 281 versus 94 before the pivot. The 105 additions since Peach include the final dialogue on every protagonist’s path, lifting the story estimate to 37% and the overall estimate to 67.8%. Free space 307 GiB.
+
+## 2026-12-26 — Thistle, the reunion in the Abyss
+
+[43 comparisons](work/thistle/index.html) · [Verification](docs/thistle.md) · [14 regression tests](work/thistle/tests.log) · [3 progress tests](work/thistle/progress.log) · [Pace](work/cumin/progress.html#pace). Applying IPS 58b6a2c8 to Japanese v1.1 produced the staged 8 MiB ROM 3f5d33c9. Checked both HTML link sets.
+
+A20 and A22 now cover 23 records. Two on Sarah’s route were already present. Count 21 new records and one additional script. Five voice tables bring the total to 50 versions on 62 pages. Five assisted Mesen pairs checked 94 screens, 125,870 foreground pixels and the original beats and flags. Tested live names, both BD4 forms, Khalid’s extra page and Sarah’s path. Stop before preparations. Check normal party selection, pacing and the final battle in Phase 7. The historical Heliotrope test caught a counter name collision in the report. Fixed it and reran the tests. New story milestones now share one entry in tools/project_progress.py for both timing and coverage. Next, group the remaining ending scripts and their shared controls.
+
+One agent. At staging 65,113,924 tokens and 165,394 seconds. This interval used 77,992 goal tokens in 8m 45s. Phase 5 added 1,054 records and English in 451 more scripts over 3h 38m 30s of active work and 2,198,740 tokens. The 52 builds since Chamomile used 7,580,363 tokens in 12h 56m 10s. The latest three builds averaged 151 records per elapsed hour. Across Phase 5 the rate is 278 versus 94 before the pivot. The estimate remains 36% for story and 67.4% overall. Free space 308 GiB.
+
+## 2026-12-26 — Bramble, Huang City and the eastern gate
+
+[22 comparisons](work/bramble/index.html) · [Verification](docs/bramble.md) · [16 regression tests](work/bramble/tests.log) · [3 progress tests](work/bramble/progress.log) · [Pace](work/cumin/progress.html#pace). Applied the staged IPS 09483386 to Japanese v1.1 and verified the 8 MiB ROM b361b1e3. Both HTML link sets passed.
+
+Ten new Steam records in seven more scripts. Eight scripts now contain eleven records on fourteen pages, including A16’s existing timed cry. The five live options reuse the pub roster. The early lookup loop took 253 extra frames with aliases. The shared renderer adds 5–7 frames and also works when called through A17. All five dismissals, a free slot, aliases and pub cancel matched Peach. Fifteen assisted Mesen pairs checked 37 screens and 29,767 text pixels. The rooftop fixture skips the fight. Check the real battle and return during Phase 7. Continue Phase 5 with compatible story groups around the eastern gate.
+
+One agent. At staging 65,035,932 goal tokens and 164,869 seconds. This interval used 149,009 tokens in 14m 10s. Phase 5 added 1,033 records and English in 450 more scripts over 3h 29m 45s of active work and 2,120,748 tokens. The 51 builds since Chamomile used 7,502,371 tokens in 12h 47m 25s. The latest three builds averaged 158 records per elapsed hour. Across Phase 5 the rate is 284 versus 94 before the pivot, or 101 versus 39 for records of ten words or more. Story estimate 36%, overall 67.4%. Free space 308 GiB.
+
+## 2026-12-26 — Peach, Bai Meiniang and Rashkuta
+
+[74 comparisons](work/peach/index.html) · [Verification](docs/peach.md) · [31 tests](work/peach/tests.log) · [Report tests](work/peach/progress.log) · [Pace](work/cumin/progress.html#pace). Private IPS 0b5cebeb applied to Japanese v1.1 reproduces the staged 8 MiB ROM 86f7219a. Verified the files on disk and both HTML link sets.
+
+Peach adds 48 Steam records and English in 13 more scripts. The 70 versions include 24 speaker variants and one existing 0E7 line. All 108 pages fit. The 14 assisted Mesen pairs checked 103 screens and 127,113 pixels, the original beats, flags, helmet replacement, companion selection and restoration. The Zelnam branches start at the postwar condition and the return cases stop at the map handoff. Both Rashkuta versions use the wider panel. The Young Boy’s thank-you now waits for a button like Steam. Check the actual actors, map handoffs, full bags and timing during Phase 7.
+
+One agent. At staging 64,886,923 tokens and 164,019 seconds. This interval used 81,565 goal tokens in 8m 23s. Phase 5 added 1,023 records in 443 more scripts in 3h 15m 35s and 1,971,739 goal tokens. The 50 builds since Chamomile used 7,353,362 tokens over 12h 33m 15s. The latest three builds averaged 211 records per elapsed hour. Story estimate 36%, overall 67.4%. Free space 309 GiB.
+
+Continue from tools.peach.read() with 2,478 records in 1,009 scripts. The 33 short matches in 20 events are a subset. See work/east/huang for A10–A1D. Confirm preexisting A16, A0F and A20 before extending this sequence. A1A contains five party names and a 31 menu. Check live names and the branch destinations before touching its party operations. The companion and speaker checks in tools/east_check.py are reusable. Keep Zweig separate pending the opponent draw decision.
+
+## 2026-12-26 — Jacaranda, Gwayne and the Young Boy
+
+[32 comparisons](work/jacaranda/index.html) · [Verification](docs/jacaranda.md) · [32 tests](work/jacaranda/tests.log) · [Report tests](work/jacaranda/progress.log) · [Pace](work/cumin/progress.html#pace). The private IPS 2c5623c1 applied to Japanese v1.1 reproduces the staged 8 MiB ROM 21393a78. Read back the staged pair.
+
+The 22 records include 21 additions and a preserved challenge. Of the four scripts, 6E7 previously had English. Its challenge is pixel-identical to Goldenrod. The verifier now supports an explicitly marked row that advances automatically at 144 pixels. All nine paired cases passed including 66 screens, 80,059 pixels, four names, weak and strong returns to Gwayne and the actual recruitment flags. Phase 7 should check contrast against Gwayne’s cave and continue through the movement and fight.
+
+One agent. At staging 64,805,358 tokens and 163,516 seconds. This interval took 74,844 goal tokens over 7m 32s. Phase 5 has added 975 records and 430 scripts in 3h 07m 12s of active work, using 1,890,174 tokens. Across 49 builds since Chamomile 7,271,797 tokens covered 12h 24m 52s. Story estimate 35%, overall 67%. The latest three builds slowed to 112 records per hour. Use larger groups of related field dialogues and sample distinct layouts.
+
+Start with tools.jacaranda.read() at 2,430 records and 996 scripts. The narrow list has 38 short entries in 22 scripts. For larger groups, expand matching around contiguous Japanese scenes and speaker variants, including eastern events 0CC–0E7. See work/dragon/candidates.json for initial suggestions. The optional field briefings in AB1–AC8 share 95F, with Godwin’s 85D having separate timing evidence in docs/army-sitrep.md. Keep Zweig separate pending the opponent draw decision.
+
+## 2026-12-26 — Goldenrod, mercenaries and money
+
+[39 comparisons](work/goldenrod/index.html) · [Verification](docs/goldenrod.md) · [35 regression tests](work/goldenrod/tests.log) · [Report tests](work/goldenrod/progress.log) · [Pace](work/cumin/progress.html#pace). The private IPS 4d6144e7 applied to Japanese v1.1 reproduces the staged 8 MiB ROM 59d48fe8. Checked both files again from disk.
+
+Goldenrod adds 31 Steam records to 14 scripts and uses 2,922 bytes in bank 67. The 20 paired Mesen cases include 63 checked English screens and 86,175 text pixels. We verified the offers and both payouts on each side with assisted war outcomes. The bank card, full bag, refusal and transfer branches matched Harebell. The first shop trial stalled clearing a nonexistent window at 88D from 88E. Moving the clear to the question in 88C repaired both paths. Real shop inputs spent 1,600 aurums on the Gothic Axe and triggered the clue. Save natural routes for Phase 7.
+
+One agent. At staging the counters read 64,730,514 tokens and 163,064 seconds. This interval used 143,074 tokens over 12m 26s. Phase 5 adds 954 records in 427 more scripts in 2h 59m 40s of active work and 1,815,330 goal tokens. Across all 48 builds since Chamomile, 7,196,953 tokens covered 12h 17m 20s. Goal tokens per active hour fell 66.4%. The patch interval gives 304 records per hour against 94 before. Removing the 233 choices from Phase 5 and combining the dance fragments still yields 210 per hour. Keep the 34% story and 66.6% overall estimates. Free space 307 GiB.
+
+Continue from tools.goldenrod.read() with 2,409 records in 993 scripts. The 42 short matches in 24 scripts are a subset. Look at Gwayne in 6E7, 6E9 and 6EA and Sarah’s 08F conversation. Preserve the earlier 6E7 translation. Keep Zweig separate pending the opponent draw decision.
+
+## 2026-12-26 — Harebell, the Minstrel’s tales and five more dialogue regions
+
+[44 comparisons](work/harebell/index.html) · [Notes](docs/harebell.md) · [54 regression tests](work/harebell/tests.log) · [3 report tests](work/harebell/progress.log) · [9 reader and allocation tests including reruns](work/harebell/allocation.log) · [Pace](work/cumin/progress.html#pace). The private IPS 2764c066 applied to Japanese v1.1 reproduces the staged 8 MiB ROM b5664111. Verified the files again from disk. Harebell uses Elder as its parent. Zweig remains separate.
+
+All 35 Steam records in 8C1–8CB are in the build. The 15 assisted Mesen pairs include 60 English screens and 126,121 checked pixels. Both choices and the blocked continuation of the dragon tale preserve the quest flags. Testing from 8BD caught the recruitment text appearing on the same row as the live name. The four affected verses now wait and close before recruitment. New and classic menu paths reach the same party flag. Confirm pace in a real pub during Phase 7.
+
+The additional 89,712 bytes of candidate space came from five guarded regions within the existing 8 MiB cartridge. The synthetic and final reader comparisons each exercised 242,696 decisions against Elder. The final selector test checked 3,072 entries. The current nine regions have 97,760 bytes available in separate runs. Each passed a disposable write and readback, including 73 after updating its old reader check. For future work use tools.harebell.read(), cartridge_audit.survey(cart) and field_blocks.edits with the selected bank. Pass a single survey of the same image when grouping multiple banks. No need to reinstall the reader. The largest remaining run is 3,432 bytes in 61. Reserve the trial helpers 7AC, 7AD and 7AF–7B2. The planned Zweig trial will need a rebase and fresh captures before inclusion.
+
+One agent. Staging counters 64,587,440 tokens and 162,318 seconds. The interval from Elder includes the separate tournament trial, progress review and storage work, totaling 304,092 tokens in 26m 43s. Phase 5 has 923 additions in 413 more scripts across 12 builds, using 1,672,256 tokens in 2h 47m 14s. Patch time gives 315 records per hour versus 94 before the pivot, including 110 longer entries versus 39. The 47 builds since Chamomile used 7,053,879 tokens over 12h 04m 54s. Story estimate 34%, weighted total 66.6%. Free space 307 GiB.
+
+Continue with 2,378 records in 979 scripts. The short candidate list has 44 passages in 26 scripts. Look beyond that list by grouping nearby Steam records around each confirmed match. Start with connected quest dialogues such as 08F–091, 02F–035 or 6E9–6EA and check current selectors and partial translations before writing. Keep the existing native waits, control branches and shared substitutions where possible.
+
+## 2026-12-26 — Zweig tournament trial, separate from Elder
+
+[13 pairs](work/duke/index.html) · [Cartridge and replay checks](work/duke/verified.json) · [Tests](work/duke/tests.log). The trial 2b474974 stays out of the accepted count and build folder pending the decision on randomized opponents. Elder remains the parent. Recreate with `python3 -B -m tools.duke_check`. The in-memory IPS reproduced the trial. Keep 7AC, 7AD and 7AF–7B2 clear for this work. The extra events are helpers for 5CC. Only 5CC and 5D0 should be counted as source scripts.
+
+Kept the 5CC entry, eligibility, menu handler, match progression and award commands at their original addresses. The three signup timings used the same unchanged draw code. Both versions reached FB9799 at 29917 and returned to the original menu and event positions. Each produced three different brackets with twelve distinct teams including the player. English at +2 reproduced Elder at +0. The separate Mesen fixture starts after signup and matched the draw, formation and first battle. The Japanese plural helper sets EFF0 but reads the pointer at EF00. Setting F319 by itself did not force the singular invitation. The singular fixture sets the pointer at the comparison on both cartridges. The award fixture starts at FB984D in the opening room. Both changed only the first bag slot to DD 01, paid 10,000 aurums and changed F474, F486 and F4B0 identically. A full tournament playthrough remains for Phase 7.
+
+For the speed comparison at 19:19 Toronto time, the last 888 accepted records in 9,746 elapsed seconds since Starflower give about 328 per hour including unfinished work. The comparable 311 longer records give 115 per hour. Through the last completed build the rates are 357 and 125. The goal counter at this interim check was 64,445,350 tokens and 161,509 seconds. Continue from Elder for independent work. Rebase and rerun the trial if other work lands first.
+
+## 2026-12-26 — Elder, the Professor and the Moses gates
+
+[80 comparisons](work/elder/index.html) · [Notes](docs/elder.md) · [64 tests](work/elder/tests.log) · [Report tests](work/elder/progress.log) · [Pace](work/cumin/progress.html#pace). Applying IPS 01eefce7 to Japanese v1.1 reproduced e3c8e7e1. All 27 assisted Mesen pairs and 97 checked screens passed. The two earlier English lines in 5B8 and 5C5 count once. Both scripts now have complete dialogue. The 111 additions include 63 short fragments of the Professor’s dance. Its original delays and movements remain in order and its final pause is ten frames later. Restored two manual waits before staging. Both Moses entrances reach 663, with all eight heroes checked across the pair. Replay the separate mansion events together during Phase 7.
+
+One agent. Staging counters were 64,283,348 tokens and 160,715 seconds, an increase of 98,243 tokens in 719 seconds. Since the Phase 4 review, 11 builds have added 888 distinct records across 402 additional scripts, using 1,368,164 tokens in 2h 20m 31s. That is 379 per active hour and 649 per million tokens. Patch time gives 357 per hour, or 332 if the 63 dance fragments count as one, versus 94 earlier. The 46 post-pivot builds and reviews used 6,749,787 tokens in 11h 38m 11s. Planning estimate 66.2% with story at 33%. 309 GiB free.
+
+Continue from tools.elder.read() and work/cumin/coverage.json with 2,343 records in 968 scripts. Reserve 7A0–7AB and BF4–BF9. The common writer and checks support bank 4D and timed line cues. Remaining pools have 8,392 bytes in 4D, 768 in 4F, 5,904 in 75 and 1,128 in 73. No single free span exceeds 712 bytes. Check 5CC and 5D0 for the tournament and the remaining 53 short candidates in 30 scripts. The new scroll fixture can help with 8C6–8CA. Continue separate audits of partial events and unmatched text. Plan the next field pool before another large batch. No full expansion bank is unchanged. Inspect existing marker coverage, previous reservations, actual references and mapped regions before allocating more space. Bank 4C after 30C0 and 72 after 44E0 have long stretches matching the original mirror, with ownership still to be checked.
+
+## 2026-12-26 — Mullein, Moses and Deadman’s Well
+
+[Gallery](work/mullein/index.html) · [Notes](docs/mullein.md) · [60 tests](work/mullein/tests.log) · [Report tests](work/mullein/progress.log) · [Pace](work/cumin/progress.html#pace). Applying 5f272b4c to Japanese v1.1 reproduced 56fdc876. The 58 new Steam entries in 22 events occupy 98 stored renderings. The 26 assisted Mesen pairs checked 97 English screens, 116,996 text pixels and 13 choices. Both 2,000 advances and the 5,000 and 6,000 rewards match. The fixture skips local transfers and battles. Check real actors and transitions during the full playthrough. Earlier tests exposed a scrolled duel question, overlapping options and the reversed tense of the rumor. Both tenses and both menus now pass.
+
+One agent. At staging the goal counters showed 64,185,105 tokens over 159,996 seconds. This interval used 165,330 tokens over 945 seconds including the requested pace comparison. The ten Phase 5 builds added 777 records and 393 scripts for 1,269,921 tokens in 2h 08m 32s of active time, or 363 per hour and 612 per million. Patch times give 340 per hour against 94 earlier. Since the pivot, 45 builds and reviews used 6,651,544 tokens in 11h 26m 12s. Estimated overall progress 65.8%, story and quests 32%. Storage had 307 GiB free.
+
+Continue from tools.mullein.read() and work/cumin/coverage.json with 2,232 records in 959 scripts. Reserve 7A0–7A5 and BF4–BF9. Current pools have 5,904 bytes in 75, 1,464 in 4F, 1,128 in 73 and 14,880 in 4D. Extend field_blocks and town_choices_check to the existing 4D reader and marker table. Plan for the next audited storage region as capacity runs low. The separate Moses pass in 663 appears to be Steam 38119 with all eight speakers and leads from 661 and 662. Include it with other protagonist dialogue. Check the 5B0 group and 8C6–8C9 among the 60 short candidates in 32 scripts. Continue auditing partial and unmatched scripts separately.
+
+## 2026-12-26 — Begonia, Robin and the bandit's offers
+
+The [rolling comparison](work/cumin/progress.html#recent) now measures the latest three builds as well as all Phase 5 patches against the same pre-pivot interval. Seafoam through Begonia added 113 records in 31m 57s, or 212 per hour. With at least ten English words per Steam record, the earlier interval averaged 39 per hour, Phase 5 averaged 128 and the last three builds averaged 56. This filter counts all variants within one ID together. It is a check on the contribution of short replies. [Report tests](work/begonia/pace-tests.log).
+
+[Gallery](work/begonia/index.html) · [Notes](docs/begonia.md) · [56 tests](work/begonia/verified-tests.log) · [Report tests](work/begonia/progress.log) · [Progress](work/cumin/progress.html#pace). Japanese v1.1 plus IPS 4183fc6b reproduced ROM f4acb181. The 70 distinct Steam records in 15 scripts include two short exclamations in one text run. All 69 runs passed readback and appeared in 73 checked screens. The 22 assisted pairs covered 20 selections and 86,683 text pixels. The Japanese v1.1 image separately confirmed the bandit's third promise of 3,000 pays 2,745. Leave that discrepancy in the review log. The original game and both builds ended with 2,845 from a starting wallet of 100. The pub fixtures use Yarmouth's local jump table. Natural triggers and actor positions for 634 and 635 need review.
+
+One agent. At staging the goal reached 64,019,775 tokens in 159,051 seconds. This interval used 99,856 tokens over 711 seconds. The nine Phase 5 builds added 719 records and 371 scripts for 1,104,591 tokens in 1h 52m 47s. That is 383 records per active hour and 651 per million tokens. Elapsed patch times give 355 per hour versus 94 in the earlier mixed sample. The 44 post-pivot builds and reviews used 6,486,214 tokens in 11h 10m 27s. Planning estimate 65.4% overall with story at 31%. Storage had 307 GiB free.
+
+Continue from tools.begonia.read() and work/cumin/coverage.json with 2,174 records and 937 scripts. Reserve BF4–BF9. The field allocator now handles bank 75 including split marker writes. Free bytes are 16,008 in 75, 2,320 in 4F, 1,128 in 73 and 14,880 in 4D. The short-window queue has 67 passages across 35 scripts. Investigate the Moses events 63D–63F and 65F, including native party voice and battle branches. Use work/shorts/see.py with begonia as the base and work/shorts/talk.py for nearby Steam records. The queue is partial and many more records need manual grouping.
+
+## 2026-12-26 — Seagrass, Vanguard launches and the Abyss Gates
+
+[Gallery](work/seagrass/index.html) · [Notes](docs/seagrass.md) · [53 tests](work/seagrass/tests.log) · [Report tests](work/seagrass/progress.log) · [Project pace](work/cumin/progress.html#pace). Japanese v1.1 plus IPS a276a160 reproduced the private 8 MiB ROM 2ba2b8ab. This adds 29 Steam entries in 14 scripts. The 26 assisted pairs verified all 41 versions, 86 screens, 64,106 text pixels, 18 choices, both launch exchanges, the animation commands and five distinct battle arguments. Restoring the smaller balloon after the power report centered the launch call. An explicit newline kept the menu below the gate observation. Positioning alone left the enemy captions split across rows, so the script sets their width too.
+
+One agent. At staging the goal counters were 63,919,919 tokens over 158,340 seconds. This interval used 85,668 tokens in 602 seconds. Eight Phase 5 builds added 649 distinct records and 356 scripts over 1h 40m 56s of active work and 1,004,735 goal tokens. Rates were 386 per active hour and 646 per million. Elapsed patch times give 355 per hour versus 94 in the earlier mixed sample. The 43 post-pivot builds and reviews used 6,386,358 tokens over 10h 58m 36s. With both launches and all four gate entrances implemented, the planning estimate is 65% overall with story at 30%. Storage had 308 GiB free.
+
+Continue from tools.seagrass.read() and work/cumin/coverage.json at 2,104 records in 922 scripts. The assisted gate checks end at the battle instruction. Keep the fourth gate, after-battle and late party events separate. The 4F bank has 2,320 usable bytes. Extend the shared field allocator and marker verification to the existing 75 reader for the next group. The short-window queue starts with 634, 5B0, 045, 0D2, 65F, 8C6, A20 and AF8. Check actual controls and partial translations before grouping. Preserve BF5–BF9.
+
+## 2026-12-26 — Seafoam, Vanguard at night and the stolen dolphin
+
+[Comparison](work/seafoam/index.html) · [Checks](docs/seafoam.md) · [50 tests](work/seafoam/tests.log) · [Report tests](work/seafoam/progress.log) · [Speed comparison](work/cumin/progress.html#pace). Japanese v1.1 plus IPS 1f8d6526 reproduces private ROM 4f67aff9. Six scripts contain 15 Steam records. Event 5F4 and question 77735 already counted, so the gain is 14 records and five scripts. All 26 English versions appear in 53 verified screens. The 18 assisted Mesen pairs matched the item consumption, 256 quest bytes, delay operands and manual page counts. Event 5F4 previously displayed a Japanese warning followed by an English question. Both are now English.
+
+One agent. Goal counters at staging reached 63,834,251 tokens and 157,738 seconds. The latest interval used 105,267 tokens in 604 seconds. The seven Phase 5 builds added 620 distinct records in 342 additional scripts in 1h 30m 54s of active work using 919,067 tokens. That gives 409 records per active hour and 675 per million. Elapsed time between patches gives 373 per hour versus 94 in the mixed earlier sample. Excluding 188 choices from the new sample gives 260 per hour. Since the pivot, 42 builds and reviews used 6,300,690 goal tokens in 10h 48m 34s, down 66.6% per active hour. The estimate stays at 64.6% overall with story at 29%. Storage had 308 GiB free.
+
+Continue from tools.seafoam.read() and work/cumin/coverage.json with 2,075 records and 908 scripts. Reserve BF5–BF9. Bank 4F has 5,560 bytes left. Use 5F4 with 97=8 9D=F 9A=0 to reach the successful launch. Check both 46=A and the ordinary branch, including 5FD, 5FE and the 619 animation. Keep the 5FF announcements from this build. Extend shared allocation to the existing 75 reader when needed. Continue checking partial selectors separately from the queue of untranslated scripts.
+
+## 2026-12-26 — Samphire, Vanguard and Harman
+
+[Gallery](work/samphire/index.html) · [Verification](docs/samphire.md) · [47 tests](work/samphire/tests.log) · [3 report checks](work/samphire/progress.log) · [Pace](work/cumin/progress.html#pace). Japanese v1.1 plus IPS 09788c37 reproduces ROM caceb8ec byte for byte. The eight new scripts hold 37 distinct Steam records with 108 English versions. The 34 assisted Mesen pairs verified 201 screens, 284,882 foreground pixels, 32 selections, the offer writes and final wallet. The three balances were 100, 3,100 and 5,100 aurums on both builds. Cleared leftover text at the counteroffer, kept Harman’s request visible and fixed 77177 in place. The older direct capture missed a narrower window after the diagram. Both callers now show the full Mahzoz reply.
+
+One agent. The staging counters read 63,728,984 goal tokens and 157,134 seconds. Since Vervain that is 114,068 tokens over 790 seconds. The first six Phase 5 builds added 606 records and 337 scripts over 1h 20m 50s of active time using 813,800 tokens, or 450 records per active hour and 745 per million. By patch timestamps, 406 per elapsed hour compares with 94 in the earlier mixed sample. Since Chamomile 41 builds and reviews used 6,195,423 tokens in 10h 38m 30s. The planning estimate is 64.6% with story at 29%. Storage had 309 GiB free.
+
+Continue from tools.samphire.read() and work/cumin/coverage.json with 2,061 records and 903 scripts. Reserve BF6–BF8 for the three new speech helpers and BF9 for Vervain. Reuse field_voices for A9 dialogue. Free space at this survey was 1,128 bytes in 73, 8,192 in 4F, 21,224 in 75 and 14,880 in 4D. Extend field_blocks and town_choices_check to the existing 75 bitmap for smaller runs as needed. Check the remaining Vanguard approach and launch, additional A9 dialogue and the partial story selector inventory. Do not count the reflow in 5E3 as new coverage.
+
+## 2026-12-26 — Vervain, fairy village and the eastern campaign
+
+[Gallery](work/vervain/index.html) · [Verification](docs/vervain.md) · [44 tests](work/vervain/tests.log) · [3 report checks](work/vervain/progress.log) · [Pace](work/cumin/progress.html#pace). Japanese v1.1 plus IPS 9e06d333 reproduces the 8 MiB ROM a6ef5132. Cartridge readback covers 103 records, including 30931 and 30970 previously translated in 9FF. Net gain of 101 distinct records and 69 additional scripts. 41 assisted Mesen pairs checked 108 screens, 133,851 pixels, seven menu selections and the resulting quest bytes. The alternate letter scene in A01 needed three small windows. The complete tea animation displays the final word. All six rescued fairy directions and the separate random draw passed.
+
+One agent. Staging counters of 63,614,916 goal tokens over 156,344 seconds give 140,061 tokens in 781 seconds since Lunaria, including its progress update. The first five Phase 5 builds added 569 records and 329 scripts over 1h 07m 40s of active time with 699,732 tokens. Rates were 505 per active hour and 813 per million tokens. Patch intervals give 447 per elapsed hour versus 94 in the mixed pre-pivot sample. Since Chamomile, 40 builds and review used 6,081,355 tokens over 10h 25m 20s. The weighted estimate is 64.2% with story at 28%. Storage had 307 GiB free.
+
+Continue from tools.vervain.read() and work/cumin/coverage.json with 2,024 records in 895 scripts. BF9 holds two speeches of 9F3. Keep that helper occupied and exclude it from new story counts. The preceding 9FF copy in 43 stays untouched. Bank 4F has 15,808 usable bytes. The other pools are unchanged. Investigate the protagonist-specific endings of Japanese sentences in 5DB–5E2 and 679, with the money branches as a regression. Audit existing partial scripts separately from the unassigned queue. In particular A22 has an older selector. The party speeches added here do not close the preceding A20 or the endings.
+
+## 2026-12-26 — Lunaria, companions and trials
+
+[Gallery](work/lunaria/index.html) · [Verification](docs/lunaria.md) · [40 tests](work/lunaria/tests.log) · [3 progress checks](work/lunaria/progress.log) · [Pace](work/cumin/progress.html#pace). Applying IPS b2374428 to Japanese v1.1 reproduced private ROM bb9427c6 byte for byte. All 116 new Steam records across 46 scripts passed readback. The 39 assisted Mesen comparisons include 29 menu selections, 118 English screens and 174,292 foreground pixels. The samples caught a conditional skip into Zhi Ling’s first line and a broken word in 97A. Both branches and the small window passed after reflow. The eastern sample stops at the transfer to 9FF.
+
+One agent. At staging the goal read 63,474,855 tokens over 155,563 seconds. The interval since Feverfew used 160,042 tokens in 974 seconds. The first four Phase 5 builds added 468 records and 260 scripts in 54m 39s of active time using 559,671 tokens. That yields 514 records per active hour and 836 per million. The 63m 18s between patches includes the Phase 4 review. That gives 444 records per elapsed hour versus 94 in the mixed pre-pivot sample. Removing all 170 selectable answers from just the new sample leaves 282 per elapsed hour. Since Chamomile, 39 builds and review used 5,941,294 tokens in 10h 12m 19s. The weighted estimate is 63.8% with story at 27%. Storage had 311 GiB free.
+
+Continue from tools.lunaria.read() and work/cumin/coverage.json with 1,923 records in 826 scripts. The existing bank 4F reader has 29,048 bytes left. Other pools have 2,392 in 73, 21,224 in 75 and 14,880 in 4D. Check the fairy choices in 6A3–6AB including their shared ending and the relative branch. Keep the remaining Vanguard branches, the timed launch and the 9FF continuation on the Phase 5 list.
+
+## 2026-12-26 — Feverfew, voyages and requests
+
+[Comparison](work/feverfew/index.html) · [Notes](docs/feverfew.md) · [36 tests](work/feverfew/tests.log) · [Report checks](work/feverfew/progress.log) · [Pace](work/cumin/progress.html#pace). IPS a493d66b applied to Japanese v1.1 reproduces the 8 MiB ROM 397979a9. All 121 new records in 55 scripts passed readback. The 32 assisted pairs checked 27 menu selections, 256 quest bytes per case and 134,885 foreground pixels across 85 screens. The initial payment answer retained the greeting. Entering the mountain through 6E3 exposed a clipping issue hidden by the direct fixture. Both repairs passed. A short trial stopped recording after the submarine script returned. The final extended run descends twice and surfaces from the last prompt.
+
+One agent. Staging counters were 63,314,813 goal tokens in 154,589 seconds. The interval since Catmint includes its progress report and took 118,890 tokens in 727 seconds. Phase 5 added 352 distinct Steam records across 214 scripts in 38m 25s of active time, or 550 records per active hour and 881 per million tokens. Patch times give 448 per elapsed hour compared with 94 before the pivot. Since Chamomile 38 builds and review used 5,781,252 tokens in 9h 56m 05s. About 63.4% overall with story at 26%. Storage had 312 GiB free.
+
+Continue from tools.feverfew.read(). The ledger has 1,807 records across 780 scripts. The survey finds 2,392 bytes left in 73, 42,896 in 4F, 21,224 in 75 and 14,880 in 4D. Extend the field block allocator with one of the existing readers and its marker checks as needed. Reuse town_choices.read_groups for matched text, including the island and town conversations still outside the nearby queue. Script 767 has the first shared gender-dependent question in this group. The protagonist-specific Vanguard exchanges in 5DB–5E2 and 679, the live hair question in 41D and the timed launch remain. The old Foxglove ferry artifact is reserved. Its active 612 script now comes from Feverfew.
+
+## 2026-12-26 — Catmint, town choices and replies
+
+[Comparison](work/catmint/index.html) · [Verification](docs/catmint.md) · [24 tests](work/catmint/tests.log) · [Report checks](work/catmint/progress.log) · [Speed comparison](work/cumin/progress.html#pace). The Japanese v1.1 IPS 951592b1 reproduces the private 8 MiB image b34529c1. All 145 records across 73 scripts decode as expected, including 67 choices. The 22 paired Mesen cases check 13 menus, 256 quest bytes per case and 66,416 foreground pixels. The three-choice Black Xuan route ends four frames earlier with two background pixels one shade darker. See the verification notes.
+
+At staging the goal counters were 63,195,923 tokens and 153,862 seconds. One agent. The latest interval used 154,878 tokens over 884 seconds. Phase 5 so far added 231 distinct records across 159 scripts for 280,739 tokens over 26m 18s of active time, or 527 per active hour and 823 per million tokens. Using patch times on both sides gives 396 per elapsed hour from Starflower to Catmint including the Phase 4 review, compared with 94 from Jonquil to Chamomile. The new sample is short and includes 67 menu rows. Since the pivot, 37 builds and review took 5,662,362 tokens in 9h 43m 58s, averaging 581,783 per hour. Storage had 313 GiB free. The weighted estimate is 63% with story at 25%.
+
+Continue from tools.catmint.read(). The coverage ledger has 1,686 distinct Steam records across 725 scripts. Bank 73 has 12,144 bytes free. Check available event pools before the next large group. Reuse the town compiler for compatible script runs. Account for the full-party reply in 41D separately and verify any 4E skips crossing text before relocation.
+
+## 2026-12-26 — Bellflower, first Phase 5 conversations
+
+[Search and compare 86 conversations](work/bellflower/index.html) · [Scope](docs/bellflower.md) · [36 tests](work/bellflower/tests.log) · [Three report checks](work/bellflower/progress.log) · [Pace](work/cumin/progress.html#pace). Private 4827dd89 ROM and b0d64a9b IPS round trip on Japanese v1.1. All 118 English pages decode from the image. Eleven assisted Mesen samples match the two quest flag write patterns, two conditional destinations, waits and 33,057 English foreground pixels across 21 pages. The first observer missed scripts ending with a flag command. Both pairs passed with the shared return hook. Natural speaker positions and playthroughs remain in Phase 7.
+
+At staging the goal read 63,041,045 tokens in 152,978 seconds. Including the preceding progress report, 86 distinct records took 125,861 tokens and 694 seconds after the combined review. That is 446 records per active hour and 683 per million tokens in this group. Earlier patch timestamps gave 94 per elapsed hour. Different clocks and an unusually high proportion of short replies limit the comparison. Since Chamomile 36 builds and the review used 5,507,484 tokens in 9h 29m 14s. One agent. About 62% overall. Storage had 313 GiB free.
+
+Continue from tools.bellflower.read(). The ledger in work/cumin/coverage.json holds 1,541 active Steam records across 652 scripts. None of the 86 additions appeared in the 242 nearby-match queue. Match complete glyph runs from event_rebuild.extract(rom,extended=True) against Steam using residents.japanese plus the new readings. Work through shared replies, conditional scenes and the rest of the town events. Check joins into earlier scripts and actual speaker windows. The 73 allocator has 23,568 bytes available, reserves earlier experiments and verifies the reader once per batch. Use residents.pages, field_blocks.Script and the common return at C0:3756 in tests/mesen/residents.lua. The early failed traces for 04D and 0BA are separate from the verified -flags captures.
+
+## 2026-12-26 — Phase 4 complete on Starflower
+
+[Combined comparison](work/phase4/index.html) · [Scope](docs/phase4.md) · [Progress and speed](work/cumin/progress.html#pace). All 67 retained checks and four new combined tests passed. The 12 updates and the Japanese v1.1 IPS both reproduce 088b1262. No new build. The final review raised the Phase 4 estimate from 65% to 100% of the known inventory. Overall weighted effort is now 61.8%, including 22% of story work and 30% of testing and editing. The review added no dialogue.
+
+One agent. At verification the counters were 62,915,184 goal tokens and 152,284 seconds. The review used 117,248 tokens over 521 seconds. Since the Chamomile pause, 35 builds plus review took 5,381,623 tokens in 9h 17m 40s, averaging 579,015 per hour. The earlier goal averaged 1,743,089. Free storage was 313 GiB. Compare future story work to 515 field records over 5h 27m before the pivot. That baseline uses patch timestamps and has no separate token reading.
+
+Phase 5 starts from tools.starflower.read(). The progress command now exports work/cumin/coverage.json with 1,455 Steam IDs in 566 scripts. The initial scan found 242 candidate passages including 48 in partly covered scripts. Use actual SFC boundaries and speaker controls. This queue only covers unique nearby matches. It is not the denominator for story completion. See PLAN.md for held scenes and the pause after Phase 5.
+
+## 2026-12-26 — Starflower, spell tutorials
+
+[Gallery](work/starflower/index.html) · [Verification](docs/starflower.md) · [15 tests](work/starflower/tests.log) · [Pace](work/cumin/progress.html#pace). Private ROM 088b1262 and IPS 84be665b round trip against Japanese v1.1. The 25 Steam records across ten scripts include the early and expanded menus and all four caster diagrams. Eight assisted pairs retain the same granted skills and selection outcomes. The final 69,248 expected foreground pixels match. The first choices move by 2 or 18 frames. An incorrect 13-block automatic wrap split Tempest in the trial. The verified version uses the window dimensions and has a regression test. See the spacing and editing notes for caster positions and Light Wall.
+
+One agent. At staging, 62,797,936 cumulative goal tokens in 151,763 active seconds. This interval used 117,626 tokens in 754 seconds. Since Chamomile 35 builds used 5,264,375 tokens over 9h 08m 59s, averaging 575,359 per hour. Phase 4 is estimated at 65%, giving 58.3% overall. The ledger includes 1,455 records in 566 scripts. Storage had 313 GiB free.
+
+Continue from tools.starflower.read(). Use tools.field_blocks for fixed field rows and aligned bank 73 allocation. Recheck remaining special displays against the SFC. The Fullbright proposal and instructions were covered in Foxglove, the two tank entrances in Meadowsweet. The Matriarch trials and relic list in 8CB have field dialogue. Check the menu and diagram boundary before assigning to Phase 5. Hold the registration trial and dream item timing as planned. The combined Phase 4 cartridge review is outstanding.
+
+## 2026-12-26 — Meadowsweet, training choices and drills
+
+[Comparison](work/meadowsweet/index.html) · [Scope and timing](docs/meadowsweet.md) · [16 tests](work/meadowsweet/tests.log) · [Pace](work/cumin/progress.html#pace). The private ROM 6b0cc9f5 and IPS 66254057 round trip from Japanese v1.1. Mesen checked all four choices, the full four-page Steam guide and three cards. A longer timer changed the first battle picture. With revised waits all calls agree and the first formation matches at 300 frames. The other two calls used a battle skip in Lua. Keep the natural training sequence for Phase 7.
+
+One agent. At staging, 62,680,310 cumulative goal tokens in 151,009 active seconds. This interval including the progress review used 157,025 tokens in 730 seconds. Since Chamomile 34 builds took 8h 56m 25s and 5,146,749 tokens, averaging 575,681 per hour. Phase 4 is estimated at 62%, giving 58% overall. The ledger contains 1,430 records in 556 scripts. Storage had 313 GiB free.
+
+Continue from tools.meadowsweet.read(). The 73 reader check now recognizes the original four Oxalis selectors after verifying the independent prologue layout. Use cartridge_audit.survey for the next allocation. The two tank entrances match Japanese v1.1 on 17 screen samples and both map returns. Check the remaining special screens and tutorials, then the combined Phase 4 cartridge. Keep the registration trial and dream items on hold.
+
+## 2026-12-26 — Snowdrop, 1995 staff roll
+
+[Gallery and directory](work/snowdrop/index.html) · [Notes](docs/snowdrop.md) · [12 tests](work/snowdrop/tests.log) · [Pace](work/cumin/progress.html#pace). ROM f31af84b and IPS a0d24ea5 round trip against Japanese v1.1. All 63 active Japanese rows were matched against the original staff group in Steam. The assisted Mesen runs enter AF1 before the last fade and reach the logo. All 37,786 foreground pixels match. The 18 holds and 17 battle durations agree. Transition lengths vary with the lettering. The final sample comes 12 frames earlier and some effects show different animation phases. Editorial and spacing notes are logged.
+
+One agent. At staging, 62,523,285 cumulative goal tokens in 150,279 active seconds. This interval used 82,725 tokens in 540 seconds. Since Chamomile 33 builds took 8h 44m 15s and 4,989,724 tokens, averaging 571,070 per hour. Phase 4 is estimated at 60%, giving 57.8% overall. The field ledger remains at 1,422 records in 554 scripts. Storage had 313 GiB free.
+
+Continue from tools.snowdrop.read(). Reserve the ranges from tools.world_map.layout and tools.staff_roll.changes in bank 79. The idle demonstration sample returned to 805 without additional visible Japanese. Inventory remaining graphics, tutorials and special game screens. Leave dialogue for Phase 5.
+
+## 2026-12-26 — Edelweiss, world map labels and eastern boundary
+
+[Directory and gallery](work/edelweiss/index.html) · [Notes](docs/edelweiss.md) · [12 tests](work/edelweiss/tests.log) · [Pace](work/cumin/progress.html#pace). ROM 1caa5547 and IPS 221ecc08 round trip against Japanese v1.1. Use this or a later build for Xuan and Huang. The previous Grove graphic at F9:99E8 replaced the FF ending their destination list. The repair shifts that table one byte and preserves all 22 Mesen setup captures. The map uses 52 names at 64 stops. A failed timing trial moved the cursor three pixels too far. The revised label timing matches the clock, inputs, party and event fields across 1,255 travel ticks and 1,764 assisted ticks. All placements and both assisted eastern arrivals passed. Full route validation remains in Phase 7.
+
+One agent. At staging, 62,440,560 cumulative goal tokens in 149,739 active seconds. This interval used 128,317 tokens in 795 seconds. Since Chamomile 32 builds took 8h 35m 15s and 4,906,999 tokens, averaging 571,412 per hour. Phase 4 is estimated at 55%, giving 57.3% overall. The event ledger remains at 1,422 records in 554 scripts. Storage had 313 GiB free.
+
+Continue from tools.edelweiss.read(). Preserve the repaired F9:99E8 sentinel, the shifted star masks and the bank 79 reservations in tools.world_map.layout. Identify the original credits and any unhandled graphics, demonstrations, games and tutorials. Keep field dialogue for Phase 5.
+
+## 2026-12-26 — Hollyhock, the Zweig bracket
+
+[Gallery and team directory](work/hollyhock/index.html) · [Verification](docs/hollyhock.md) · [16 tests](work/hollyhock/tests.log) · [Pace](work/cumin/progress.html#pace). ROM 2d9b24aa and IPS 496e6655 round trip against Japanese v1.1. All 16 teams match the Steam IDs. The saved gate draw agreed for 1,206 samples. Assisted draws reached the first fight on frame 1,667. Checked 212 label appearances, both winner panels and four redraws of the special Tournament formation. See the notes for a walking pose and a hall lighting difference. Registration dialogue remains in Phase 5.
+
+One agent. At staging, 62,312,243 cumulative goal tokens in 148,944 active seconds. This interval used 154,521 in 885 seconds. Since Chamomile 31 builds took 8h 22m and 4,778,682 tokens, averaging 571,157 per hour. The event ledger remains at 1,422 records in 554 scripts. Estimated Phase 4 progress is 50%, giving 56.8% overall. Storage had 313 GiB free.
+
+Next use tools.hollyhock.read(). Reserve both tools.bracket.layout and tools.prologue.layout and the three formation ranges in docs/hollyhock.md. Check original map labels, credits and remaining graphics, tutorials and games. Keep field event dialogue in Phase 5.
+
+## 2026-12-26 — Oxalis, the automatic prologue
+
+[Four paired panels and two controls](work/oxalis/index.html) · [Notes and remaining inventory](docs/oxalis.md) · [12 tests](work/oxalis/tests.log) · [Pace](work/cumin/progress.html#pace). ROM 883fbc98 and IPS 87696340 round trip against Japanese v1.1. Steam event lines 15685, 15707, 15731 and 15756 are on the cartridge. The separate renderer at FF:39E9 uses the original map and tile transfer code. All four maps, their tiles and 28,101 white pixels passed. Two panels start one or two frames earlier. Both replays reach 809 on frame 6,827. The same Start input skips to the same title image. See the polish log for contrast and pace.
+
+One agent. At staging, 62,157,722 cumulative tokens in 148,059 active seconds. This interval used 107,160 tokens in 655 seconds. Since Chamomile 30 builds took 8h 07m 15s and 4,624,161 tokens, averaging 569,420 per hour. The event ledger includes 1,422 records in 554 scripts, four of each from the automatic panels. Phase 4 is estimated at 45%, giving 56.3% overall. Free space was 313 GiB.
+
+Continue Phase 4 from tools.oxalis.read(). Reserve bank 59 allocations in tools.prologue.layout and the four event slots 805–808. For the Zweig tournament trace C5:CA21, C5:CA65 and the bracket caller. It reads 12 IDs at 0700 and the 16 names at FD:5960. The Steam tournamentTable commands begin at event source line 82492. Use an assisted opening event or a menu fixture. Keep field event dialogue for Phase 5. Other leads are in docs/oxalis.md.
+
+## 2026-12-26 — Mimosa, company setup and defense
+
+[Gallery and searchable directory](work/mimosa/index.html) · [Notes](docs/mimosa.md) · [37 tests](work/mimosa/tests.log) · [Pace](work/cumin/progress.html#pace). Private ROM f8623636 and IPS cfa289a9 round trip against Japanese v1.1. Setup and takeover use the existing business painter. A pixel comparison caught clipped capitals and a descender in the defense panel. The revised header, trading town and description pass. The paired runs match on 80 state samples across five routes, including the assisted purchase and takeover. The audit checked 108 labels and both auction templates. All 536 business slots are classified, including 19 provisional numbered labels. Natural occurrences, editing and full playthroughs remain for Phase 7.
+
+One agent. The combined tests initially reached Python’s import recursion limit. The verified Polyanthus reader now loads independently of the Phase 3 builders. The focused suite includes the prior tournament checks. At staging, 62,050,562 cumulative tokens in 147,404 active seconds. This interval used 163,268 tokens in 888 seconds. Since Chamomile 29 builds took 7h 56m 20s and 4,517,001 tokens, averaging 568,971 per hour. Free space was 313 GiB. Phase 4 is estimated at 40%, giving 55.8% overall. Field coverage remains at 1,418 records in 550 scripts.
+
+Next use tools.mimosa.read() and reserve the areas in tools.trade_setup.layout and changes, including 6C:98A0 and the redirect at 6C:1BE6. Inventory remaining minigames, graphics, tutorials and credits in Phase 4. Keep field events in Phase 5.
+
+## 2026-12-26 — Wisteria, quarterly results and news
+
+[Gallery and inventory](work/wisteria/index.html) · [Notes](docs/wisteria.md) · [22 tests](work/wisteria/tests.log) · [Pace](work/cumin/progress.html#pace). ROM 5bd958bb and IPS 8dcee24f round trip against Japanese v1.1. The pair includes 46 new slots plus the corrected group call and acquisition heading. The acquisition uses the Asphodel property table with the double-width painter. Both group prompts now match their Japanese counterparts. The longest news messages break before Pidona or Dophore. The full news table, partner changes, acquisition, skill and quarter labels passed the image checks. See the fixtures for the two win flags, partner list and sale display substitutions. At tick 2460 the coin transfer advanced one step. Both replays matched their parent on settled contributions and quarterly outcomes. The first closes at 439,942 and rank 38, the second at 541,830 and rank 39.
+
+One agent. At staging, 61,887,294 cumulative tokens in 146,516 active seconds. This interval used 107,011 tokens in 711 seconds. Since Chamomile 28 builds took 7h 41m 32s and 4,353,733 tokens, averaging 565,992 per hour. Phase 4 is estimated at 35%, moving the overall estimate to 55.3%. Field coverage remains at 1,418 records in 550 scripts. Free storage was 313 GiB.
+
+Next use tools.wisteria.read() and tools.trade_results_check.inventory(cart). Of 536 business message slots, 482 have English handling, 18 are empty and 36 need review. Reserve all ranges in tools.trade_results.layout and asm/trade_results.asm. For setup inspect C4:BC8B and BD88, including the native hero, suffix and highlight redraw on B. The takeover warning starts at C4:ADE1 with the business and particles 61 and 51, then 354. Use Steam system 1051. Check AE6B and the other rank callers. The six unit entries include superseded code after C4:3C9A, but message 0 is still drawn as a currency mark. Check active callers before classifying. Use the source table and fixtures to distinguish placeholder labels from missing gameplay translations. Remain in Phase 4.
+
+## 2026-12-26 — Asphodel, negotiation messages and eastern properties
+
+[Gallery and inventory](work/asphodel/index.html) · [Notes](docs/asphodel.md) · [23 focused tests](work/asphodel/tests.log) · [Pace](work/cumin/progress.html#pace). Verified 8 MiB ROM f69dac07 and IPS 95cfa63a. The original export missed 52 slots after company 202. Four of those extra names appear in the parent lookup. Reserve the new table at 6C:5820 and all ranges in tools.trade_actions.layout. Keep both 4C32 bounds in the reader. The second one corrects the outer rows. Mesen checked 255 names, six blanks and all 68 sentence patterns. Two Pidona replays matched all 25 samples for selection, balances, prices and bids. Smile changes scratch at 0A01 during three samples. Compare the stable reply at 2420, since tick 2400 can still show Julian’s announcement. Review drafts in docs/editorial.md.
+
+At staging, one agent used 61,780,283 cumulative goal tokens over 145,805 active seconds. The interval used 146,382 tokens in 815 seconds. Since Chamomile 27 builds took 7h 29m 41s and 4,246,722 tokens. The rate is 566,628 per active hour, 67.5% below the old rate. This measures resource efficiency. Story throughput awaits Phase 5. The estimate stays at 54.8% overall, with 1,418 distinct field records in 550 scripts.
+
+Next use tools.asphodel.read() and filter tools.trade_actions_check.inventory(cart) for Review. Of 536 message slots, 436 have English handling, 18 are empty and 82 await review. Check the second group call, partner request, acquisition, sale and learned skill notices against system 1332–1343. Look at C4:48F0 and the existing C4:3C25 prefix. Preserve the rival bid handler C4:4C09. Keep Phase 4 active.
+
+## 2026-12-26 — Calathea, business information and funding
+
+[Gallery and directory](work/calathea/index.html) · [Notes](docs/calathea.md) · [17 tests](work/calathea/tests.log) · [Pace](work/cumin/progress.html#pace). Verified ROM 0991d225 and IPS 9fe705e0 against Japanese v1.1. Added 253 English pointers plus the partner question with a live name. In the 536-slot directory, 398 have an English path, 18 are empty and 120 still need review. This includes tentative or context-specific translations. Eight paired routes cover 77 samples. The limits run covers four additional labels. In total 125 labels matched the font. Group funding reaches 601,056 and own funds 40,800. At tick 2460 each is one increment ahead. All other sampled bid values match. Both earlier requests and all 203 grid names still pass. Use the learned flags from tests/mesen/trade_panels.lua when adding negotiation fixtures. The game rebuilds the list after entering the menu. Never set just its count.
+
+Next start with tools.calathea.read(). Filter tools.trade_panels_check.inventory(cart) for source starting with Review. Focus on the remaining negotiation script. C4:4B72 selects the actor and effect routines, C4:4CA2 uses 125 + DP 4F and C4:4CAF uses 85 + DP 4E. Check the remaster trade_events and system groups against SFC sentence order and subject changes. Retain Calathea's specific meeting particle fix until all the actor sequences are covered. Reuse both new funding controls. Reserve all Calathea bank 6C ranges in tools.trade_panels.changes. Keep the phase active.
+
+One agent. The counters at staging were 61,633,901 tokens and 144,990 seconds, up 330,874 in 1,203 seconds. Since Chamomile, 26 builds used 4,100,340 tokens in 7h 16m 06s or 564,138 tokens per active hour. The combined business work raises the Phase 4 effort estimate to 30% and the overall estimate to 54.8%. The field ledger stays at 1,418 in 550 scripts. There were 313 GiB free.
+
+## 2026-12-26 — Impatiens, business amounts
+
+[Business comparison](work/impatiens/index.html) · [Notes](docs/impatiens.md) · [11 tests](work/impatiens/tests.log) · [Efficiency by phase](work/cumin/progress.html#pace). Verified cartridge 7251ab2c and IPS 0fe1cd2c against Japanese v1.1. Amounts follow the original rounding and both live bid strips show 14 digits. The first trial advanced the rival bid to 151,516. Matching the per-digit rendering cost keeps the bid at 141,688, the estimate at 86,000 and both contributions at 83,076 and 92,532. The separate Day 99 and maximum bid fixture tests display only.
+
+At staging, 61,303,027 goal tokens and 143,787 active seconds. The interval used 152,112 tokens in 827 seconds. Since the pivot 25 builds used 3,769,466 tokens in 6h 56m 03s, averaging 543,608 per active hour against 1,743,089 earlier. The 17 builds following Gladiolus averaged 531,821. One agent. Available storage was 313 GiB. Keep the weighted estimate at 54% until the next inventory review. Field coverage remains 1,418 distinct records in 550 scripts.
+
+Next use tools.impatiens.read(). Reserve the new bank 6C ranges in tools.trade_money.changes. Group the remaining business prompts and commands by the 536-row directory. Include the six extra pointers in tools.trade_money.LABELS when reconciling it. Use the Pidona fixture for the remaining funding options and information screens. Check the Provide Funds dispatch at C4:5B87, rival notices and wider amounts on the narrower panels.
+
+## 2026-12-26 — Ageratum, first business build
+
+[Inventory and gallery](work/ageratum/index.html) · [Notes](docs/ageratum.md) · [25 tests](work/ageratum/tests.log) · [Pace](work/cumin/progress.html#pace). ROM d72129a4 and IPS b3c3c415 verified against Japanese v1.1. Polyanthus remains the Phase 3 control. The shared reader now covers 203 company slots, 26 trading towns and 120 business messages. The first menus advanced the rival bid early. Restoring the command and title drawing time preserves both contributions, 83,076 and 92,532. The full grid found clipped edge rows and cursor overlap. All 203 and four blanks now pass. Keep the 6C allocations in tools.trade_firms.layout reserved. Preserve the shifted first and third rows only where the acquisition masks apply.
+
+Next start from tools.ageratum.read(). Study C4:3C34–3E41 for money. Inspect m0–3, m69, m313–314 and how the maximum values fit with their labels. The shared board forecast occupies one extra tile at 7E:62D6. Reuse the two traces and run normal and wide on each new candidate. Compare fees, values, funds, capital and actual contributions, including Hans Trading, while accounting for the direct-page scratch at 0A00. Keep the bad timing example under work/trade-firms/bd7ecc40. Use the 536-row inventory to group other outstanding labels by screen.
+
+At staging, 61,150,915 goal tokens and 142,960 active seconds. This interval used 185,627 tokens and 1,156 seconds. The 24 builds since the pivot used 3,617,354 tokens in 6h 42m 16s. The field total stays at 1,418 records in 550 scripts. One agent. Available storage was 314 GiB.
+
+## 2026-12-26 — Polyanthus, Phase 3 playtest
+
+[Results and inventory](work/polyanthus/index.html) · [Notes](docs/polyanthus.md) · [115 retained tests](work/polyanthus/retained.log) · [23 additional tests](work/polyanthus/tests.log) · [Progress](work/cumin/progress.html#pace). Verified ROM f02e8f07 and IPS c794c698 against Japanese v1.1. The 70-slot review found two missing Zweig results. Mesen passed 18 assisted cases, including seven one-tick display shifts, and the ordinary Defend comparison. Keep 60:A820–AD5F reserved. Phase 3 implementation is complete. Full campaigns remain for Phase 7.
+
+At staging the goal read 60,965,288 tokens and 141,804 seconds. The interval used 150,470 tokens and 721 seconds. Since Chamomile, 23 builds used 3,431,727 tokens in 6h 23m. Tokens per active hour fell from 1,743,089 to 537,607. The weighted estimate moved from 44% to 54%. The 1,418 field records in 550 scripts did not change. There were 313 GiB available at staging.
+
+Next start Phase 4 from tools.polyanthus.read(). Reuse [Cherimoya](docs/cherimoya.md) and [Pidona Fisheries](docs/business.md) for the business inventory and checkpoint. Keep a single agent and group related screens. No hardware request until a later milestone.
+
+## 2026-12-26 — Forsythia, Battle Prep
+
+[Comparison](work/forsythia/index.html) · [Notes](docs/forsythia.md) · [18 tests](work/forsythia/tests.log) · [Pace](work/cumin/progress.html#pace). Cartridge 0ac3981b and patch 13cc31d1 passed the v1.1 round trip. The high-resolution screen uses C5:B264–C074 and FD:B000. We checked 60 help entries and 89 images. Of 7,200 samples, only the preset stat refresh differed at tick 90. F01E–F020 agree again at 91. The ordinary and swap paths match. Keep the 4E gaps from tactics.changes reserved. Earlier tests caught a stale second graphics plane, the page label and a cursor overlap. Use B button ID 0 in core_boot. Its B constant is a ctypes type.
+
+Next finish the battle and army inventory against this build. Check the FD:9800 directory, including 26–27, the formation count in 30, message particles, victory money and the separate graphic paths. Check relevant earlier readers before closing Phase 3. Use tools.forsythia.read().
+
+Goal at staging was 60,814,818 tokens and 141,083 active seconds. This interval used 158,523 tokens and 951 seconds. The 22 builds since the pivot used 3,281,257 tokens in 6h 10m 59s. One agent. The field ledger is unchanged.
+
+## 2026-12-26 — Heliotrope, all 153 army messages
+
+[Gallery](work/heliotrope/index.html) · [Notes](docs/heliotrope.md) · [24 tests](work/heliotrope/tests.log) · [Pace](work/cumin/progress.html#pace). Heliotrope 1f898009 and IPS 828b712d passed the Japanese v1.1 round trip. The last four reports matched 6,999 samples and 69 pictures. The 38,961 earlier samples and 607 pictures agree with Caladium. The first trial overwrote masks used by earlier reports. The final build checks the 0100–012F gap and handles both FD14 and leaderless on the right side. Keep the negative controls and the edited names. Report 3 is partway through “Casualties” by frame 100. Review singular wording in 42 during editing.
+
+Next check tactics and remaining battle text against the implemented inventory before closing Phase 3. Keep the value check for 36. Start from tools.heliotrope.read and use tools.army_totals.compiled on its parent if extending the army pool. Defer full campaigns.
+
+Staging counters were 60,656,295 tokens and 140,132 seconds. This interval used 156,853 tokens and 1,416 seconds. Since the pivot, 21 builds used 3,122,734 tokens in 5h 55m 08s. Goal tokens per hour fell from 1,743,089 to 527,588. One agent. Compare like-for-like field records in Phase 5. The ledger stays at 1,418 records in 550 scripts.
+
+## 2026-12-26 — Caladium, commander losses and surprise strategy
+
+[Gallery](work/caladium/index.html) · [Notes](docs/caladium.md) · [21 tests](work/caladium/tests.log) · [Pace](work/cumin/progress.html#pace). Caladium 10aa648e and IPS 00b79285 passed the v1.1 round trip. Messages 0, 1 and 22 passed 12,022 samples and 115 picture checks. The earlier 42,000 samples and 737 pictures agree. Keep the matchup negative controls for the 40 non-army actors. The first test of order 22 wrote 6CE5 on the wrong side. The working test sets 6CE1 and checks all six source addresses for each slot. The expected 49 slots include reserved 00 and 47.
+
+The directory has 149 of 153 complete. [Survey](work/army-reports/6b59654c/scan/run.log) covers the remaining four. Reports 2 and 3 share a heading and survivors line. C265, C277, C298 and C2A6 call the two-digit printer at C3:1735. These counts are in hundreds. Entry 42 uses three digits at C69F and C6C4. In 9, C30F and C313 insert the two commanders in eight cells each. C31B and C329 print counts. Compare the matchup routine in tools/army_match.py and keep the leaderless label. The remaining pool has 2,556 bytes in bank 54, 2,603 descriptor bytes and 11,882 data bytes in bank 58. Preserve the parent guards and allocate from the gaps in army_reports.compiled. Finish tactics and battle inventory after the directory.
+
+At staging the counters read 60,499,442 tokens and 138,716 active seconds. The three reports cost 68,681 tokens and 553 seconds. Twenty builds since the change used 2,965,881 tokens in 5h 31m 32s. One agent. The field ledger remains 1,418 records across 550 scripts.
+
+## 2026-12-26 — Lobularia, the gate and the challenge
+
+[Gallery](work/lobularia/index.html) · [Notes](docs/lobularia.md) · [18 tests](work/lobularia/tests.log) · [Pace](work/cumin/progress.html#pace). Lobularia 6b59654c and IPS 0f1e9f52 passed the v1.1 round trip. Entries 19, 76 and 191 complete the commander scenes. The 99 captures cover all eight Steam titles and 48 opponent slots. Of 8,398 recorded samples, 91 move the name column two tiles in 19. The other fields match Japanese. All 35,920 earlier samples and 560 pictures match Amaryllis.
+
+The title reader at C3:0E34 uses 7E:FAF8 through FAFE and FD:B080. Keep the 191 title and command tiles above the live name and formation tiles. The 0f94e193 trial lost the start of Resourceful and overwrote Vee Shield. For more wide transfers use the remaining gaps returned by army_castle.compiled and check space before reserving. The seven reports left in the directory are 0–3, 9, 22 and 42. Survey the live quantities, names and surprise strategy. Check tactics and the remaining battle inventory afterward.
+
+Staging counters were 60,430,761 goal tokens and 138,163 active seconds. The three scenes cost 98,645 tokens and 848 seconds. Since the change 19 builds used 2,897,200 tokens in 5h 22m 19s. One agent. The field ledger stays at 1,418 records in 550 scripts.
+
+## 2026-12-26 — Amaryllis, four commander reports
+
+[Gallery](work/amaryllis/index.html) · [Verification](docs/amaryllis.md) · [15 tests](work/amaryllis/tests.log) · [Speed](work/cumin/progress.html#pace). Amaryllis 1a998649 and IPS db558cd2 passed the Japanese v1.1 round trip. All 5,025 new samples and 60 images passed. Earlier checks cover 30,905 samples and 493 pictures. The 28 changes at 0409 during default names are the expected source bank. The first trial shifted the random cursor. The default lookup now uses a 70-clock wait and the custom continuation uses 948. Keep the scratch clear and the parent guard.
+
+The directory has 143 of 153 messages. The next commander scenes are 19, 76 and 191. In 19 check the native column after Commander. In 76 use the enemy name. In 191 keep both live inserts and verify the ellipsis. Then finish 0–3, 9, 22 and 42, tactics and the battle inventory.
+
+At staging the counters read 60,332,116 tokens and 137,315 active seconds. Since Lantana the four messages and speed review took 91,135 tokens over 614 seconds. Since the pivot 18 builds used 2,798,555 tokens over 5h 08m 11s, 69% fewer tokens per active hour than before. One agent. The field ledger stays at 1,418 records in 550 scripts until Phase 5.
+
+## 2026-12-26 — Lantana, siege and diversion messages
+
+[Comparison](work/lantana/index.html) · [Implementation](docs/lantana.md) · [28 tests](work/lantana/tests.log) · [Speed](work/cumin/progress.html#pace). Lantana 3e6dcc73 and IPS 227853f3 passed the v1.1 round trip. All 12,685 samples agree with Japanese v1.1. The 88 new frames cover every hero name length and the earlier crashes. All 21,025 prior samples and 445 screenshots agree. Entry 116 initially showed Japanese because 7F:C95B was CEB6 and the code checked CEBE. All six use the actual saved pointer. The new commander table at the long operand 66:2AB4 is now indexed by twice the low byte. Use the new dispatch for future entries.
+
+At staging the counters read 60,240,981 tokens and 136,701 seconds. The six additions cost 76,618 tokens and 801 active seconds including the survey. After the workflow change 17 builds have used 2,707,420 tokens over 4h 57m 57s. One agent. The field ledger remains 1,418 records in 550 scripts.
+
+The [Myrtle survey](work/army-captains/ade7d075/scan/run.log) shows the remaining 3C parent words as C393 for 15, C417 for 19, C7FF and C81F for 52 and 53, CA4E for enemy 76, CE77 for 114 and D49A for 191. The 46 in 191 uses FD:B817 for this encounter and 2B saves D4A0. First attach the possessive and unit label in 15, 52 and 53 and the shorter possessive in 114. The old 43 compositor in tools/oregano_menu_phase.py demonstrates the suffix method in 14-pixel cells. Keep the scratch fix in Myrtle. Reuse the pool in tools/army_banner.py, including the eight-way phase for the cells after a variable name. Preserve Lantana and compare to Japanese as well as Lantana. The directory has seven commander messages and seven other reports left.
+
+## 2026-12-26 — Myrtle, six strategy awards and matchup crash repair
+
+[Gallery](work/myrtle/index.html) · [Technical notes](docs/myrtle.md) · [36 tests](work/myrtle/tests.log) · [Pace](work/cumin/progress.html#pace). Use Myrtle ade7d075 and IPS 9360d056. The custom-name compositor stored a multiple of 28 in 0409. In Scilla, Iiiii and WHIJKLA yielded 7C in that byte and entered the wide DMA queue. The fix clears the scratch word before outlining. All 74 matchups now agree with Arnica. Keep that fixture for changes to 7EF3 or the queue. The failed captures in work/army-match/641dbd7b/matrix are useful evidence and have no successful manifest.
+
+The earlier 43 continuation handled Khalid and edited names. The new path uses the native script for 43–48 and the live name reader for all eight heroes. Learned formations use the order clock. The final 13,120 samples agree with Japanese v1.1 outside brief text column shifts. The 26,574 earlier samples include the 44-case award fixture. In the legacy comparison the CPU and random cursor match again by the button pause. The staged pair round-tripped successfully.
+
+At staging the counters read 60,164,363 tokens and 135,900 active seconds. Since Scilla the six messages and crash repair cost 99,764 tokens over 822 seconds. Sixteen builds since the pivot used 2,630,802 tokens in 4h 44m 36s. Field totals remain 1,418 records across 550 scripts. One agent.
+
+Next cover the 13 messages with 3C. The shared name table at 56:736E is indexed by the low byte and verifies the full parent. Check for collisions before extending it. Inspect 79 and 188 together and 15, 19, 51–53, 114–116 and 122 as banners. Treat 76's enemy and the 46 in 191 separately. Then cover 0–3, 9, 22 and 42. Preserve the earlier awards and original campaign logic. Army messages stand at 133 of 153.
+
+## 2026-12-26 — Scilla, live formation and order calls
+
+[Comparison](work/scilla/index.html) · [Verification](docs/scilla.md) · [Tests](work/scilla/checks.log) · [Speed comparison](work/cumin/progress.html#pace). The 641dbd7b ROM and de3764b1 IPS passed the Japanese v1.1 round trip. Entries 6, 7, 67, 192 and 237 cover 171 live combinations plus eight test names. All 5,983 samples and 21,283 earlier samples match. The first trial shifted the clock and addressed formation art incorrectly. In the corrected code X for formations is relative to FD5600, while order X is twice the low cursor word. The gate also checks C95B to keep the menu and awards intact. Preserve the reviewed areas in banks 51 and 56.
+
+At staging the goal counters were 60,064,599 tokens and 135,078 active seconds. Scilla used 365,496 tokens and 1,130 seconds including the baseline, trials and report work. Since the pivot one agent staged 15 builds in 4h 30m 54s with 2,531,038 tokens. The average is 560,584 tokens per active hour, down 68% from 1,743,089 before. Most recent field totals are still 1,418 records and 550 scripts. Use those as the Phase 5 baseline.
+
+Next group the six strategy awards in 43–48. Check the current selector for 38, the two forms of the first page and all available awards in the retained encounter. Reuse the live commander support in 43. The special call in 191 needs its own 46 and 3C values. The directory has 25 open substitutions plus the partial 43.
+
+## 2026-12-26 — Live formation and order baseline on Bergenia
+
+[Assisted fixture](tools/army_live.py) · [Vee Shield](work/army-live/74dc2bce/start/6-1.png) · [Command Retreat](work/army-live/74dc2bce/names/17162-0.png) · [Monster Horde](work/army-live/74dc2bce/names/60699-0.png). The 171 cases and 5,265 samples reach all six draws of each requested slot. In 6 the selector is 7F:7C69. In 7 and 237 it is 7F:6F14. These use zero-based slots at FD:5740. In 67 and 192, 7F:6CE5 and 7F:6CE1 index FD:52C0. The untouched fixture has an empty order in 192, so use the names matrix to check actual labels.
+
+All five calls have 03ED clear. The previous order menu code requires 03ED set. The first formation name is already English, but the suffix is still Japanese. The saved parent script pointer at 7F:C95B is C2D1, C2E6, C935, D4B4 or D7F9 respectively. Assemble each full name and punctuation together across the six live and two or three trailing draws. Retain 192’s Steam line break for Counter. Check 191 separately since the first part needs the commander and the live 46 substitution.
+
+## 2026-12-26 — Bergenia, timed army messages complete
+
+[Playback](work/bergenia/index.html) · [Technical notes](docs/bergenia.md) · [33 checks](work/bergenia/combined.log) · [Report test](work/bergenia/report.log). The 74dc2bce ROM and e2eb070b IPS pass the Japanese v1.1 round trip. Sixteen timed entries cover 440 text draws. All 9,135 new and 36,260 earlier samples match. The first trial finished a word before the final sound. Bergenia reveals whole letters at the original cues. Five four-column draws in 62 and 180 reuse the preceding transfer to prepare a tile. The transfer test reconstructs every tile in these pages from the installed descriptors. Bank 65 now stores even descriptor offsets, indexed by twice the complemented pointer. The higher addresses from 800E hold 22-byte descriptors for prefetch pairs. Keep the report player silent and use its recorded frame intervals. The playback logic passed a simulated walk through 105 capture pairs.
+
+Next cover 30 messages with substitutions and the partial attack award. The FD directory groups naturally by control. The existing 2B formation reader is used by 6, 7, 191 and 237. Orders use 2C in 67 and 192. Six award scripts in 43–48 use 38. Script 22 uses 42. The other live values and captains use 27–2A, 39, 31, 3C, 43 and 44. Reuse existing masks for formations, commands and captains where applicable. Validate actual control operands and both sides. Do not apply the Radom timing survey to the later award selector without checking its own caller.
+
+[Speed through Bergenia](work/cumin/progress.html#pace). One agent. At staging the counters were 59,699,103 goal tokens and 133,948 seconds. The timed message effort since Cowslip used 95,150 tokens and 945 seconds including the baseline survey. Since the pause 14 builds used 2,165,542 tokens over 15,124 active seconds. The rate is 515,469 per hour. Field totals remain unchanged.
+
+## 2026-12-26 — Timed message baseline on Cowslip
+
+[Survey](tools/army_beats.py) · [Number in 36](work/army-beats/301c0a69/survey/36-1.png). The 6,082 samples contain all 440 draws in 16 timed entries, plus the two blank positions in 36. Controls 3B and 2D take eight and sixteen frames respectively. The latter scrolls the window. Use 48-frame A intervals for the three manual waits in the fixture only. Control 41 in message 36 selects a live counter, adds one and calls the existing number printer. The saved state shows 1, with the numeric cursor at 7F:009B. No translation needed there.
+
+For the next build start with the shared report heading and counts in 181 through 186. Split display lines on 24 and 2D, including the 3B cues as part of a line. Derive the short transfer flag from the actual cell index on that line. Reuse bank 71 masks when the original lengths fit. For expanded entries bank 65 below 5000 is getting tight. The 16-byte records can share identical transfers. Preserve the Cleome and Cowslip builds and capture keys when extending the tables.
+
+## 2026-12-26 — Cowslip, fixed army messages complete
+
+[Comparison](work/cowslip/index.html) · [Implementation](docs/cowslip.md) · [28 checks](work/cowslip/combined.log) · [Progress check](work/cowslip/report.log). Cowslip ROM 301c0a69 and IPS bdd100de pass the Japanese v1.1 round trip. All 103 fixed messages have English. The 41 additions include eight with new wrapping or spare columns and 33 with pre-rendered two-bitplane tiles. The six DMA transfers retain the original number of bytes. A timing trial at 20,544 clocks changed a random sample. 20,538 matches across 36,260 samples in the combined fixtures. This includes the 15,168-sample survey, earlier notices, the formation selector, matchup and awards. The window covers the top outline scanline at y=23. White lettering remains intact.
+
+The next group has 16 speech or wait entries. Controls 3B, 37 and 2D appear inside the Japanese runs. Do not convert those to remaster control counts. Compare to the Cowslip recording and reuse the current cursor table. Check the blank operands and displayed value of 36. The 30 substitution entries and attack award 43 remain in addition to this group. Phase 3 is still open.
+
+[Speed](work/cumin/progress.html#pace). One agent. At staging the counters were 59,603,953 goal tokens and 133,003 seconds, up 127,149 and 1,312 from Cleome. Thirteen builds after Chamomile used 2,070,392 tokens in 14,179 active seconds, or 525,666 per hour. Field totals remain 1,418 records and 550 scripts. Keep the 52% overall planning estimate until the remaining battle inventory is reviewed.
+
+## 2026-12-26 — Reflow trial after Cleome
+
+[Trial](tools/army_reflow.py) · [Checks](tests/test_army_reflow.py) · [Goblin Kingdom](work/army-notices/31a023be/wrapped/221-2.png). Eight more fixed messages fit by moving line breaks within uninterrupted text or using spare pixels in a final tile. All 19 rows and 411 samples pass in 31a023be. Trial 78cbf1be lost nine pixels from the end of [82](work/army-notices/78cbf1be/reflow/82-1.png) because the eighth cell lands on a tile boundary. Keep 82 for a larger window or more drawing cells alongside the remaining 32. These eight messages await integration in the next larger build. Cleome remains unchanged.
+
+## 2026-12-26 — Cleome, army notices and workflow update
+
+[Comparison](work/cleome/index.html) · [Notes](docs/cleome.md) · [21 checks](work/cleome/combined.log) · [Progress test](work/cleome/report.log). The 19eede1e ROM and 31948406 IPS pass the Japanese v1.1 round trip. 62 fixed messages add 54 distinct texts and 87 lines. Twelve drafts use SFC wording. The 40 operand on a pause displaced twelve rows in an early trial. Command-aware placement fixed the error. The final image passed 17,619 notice samples and 15,448 inherited samples. Continue with the 41 fixed entries still open. Reflow words within each group of lines where the cell counts allow. Preserve the boundaries of waits and clears. Keep the 30 substitutions, 16 speech entries, incomplete award 43 and control-only value 36 on the list.
+
+[Speed through Cleome](work/cumin/progress.html#pace). At staging the goal counters read 59,476,804 tokens and 131,691 seconds. The directory and notice work since Arnica used 131,360 tokens in 930 seconds. Since the workflow change 12 builds took 1,943,243 tokens in 12,867 active seconds. The rate of 543,691 per hour is 69% below the earlier 1,743,089. The overall planning estimate remains 52%, up from 44% before the change. Field coverage stays at 1,418 records and 550 scripts until Phase 5. The single-agent workflow continues.
+
+## 2026-12-26 — Army text directory after Arnica
+
+[Search all 255](work/army-text/index.html) · [Compiler inputs](tools/army_text.py) · [Nine checks](work/army-text/checks.log). All FD:C000 boundaries and terminators pass against Arnica. There are 153 text entries, 87 numbered placeholders and 15 control-only entries. Control 41 in message 36 produces a value. Only three text entries are complete and attack award 43 is partial. All 25 missing or partial Steam translations have English drafts for later review. The 43 rows with differences in Japanese control streams must keep SFC behavior. None of these new drafts shipped in Arnica.
+
+Next group the 62 fixed messages that fit without additional cells at a 14-pixel stride. Confirm the actual stride and position in each panel type. The two message readers are C3:1CD7 and C3:1D18. Extend the shared Arnica dispatcher while preserving its timing budget. The retained matchup fixture selects a message via 7F:7C65 immediately before C3:1E5B. Use isolated test inputs and check complete output against the English masks. Leave assisted setup outside all staged patches.
+
+## 2026-12-26 — Arnica, Phase 3 army matchup
+
+[Gallery](work/arnica/index.html) · [Checks](docs/arnica.md) · [18 tests](work/arnica/combined.log). ROM b2b33265 and IPS b8a34852 pass the Japanese v1.1 round trip. Battle 235 now displays both commanders and the English soldier totals. Thirty enemy setups point to 29 distinct names. The first timing experiment changed troop movement. The final 8,907 matchup samples and 13,461 previous selector and victory samples pass. The matrix also checks slots outside the army roster stay unchanged. Importing the accumulated battle builders exceeded Python’s recursion limit under unittest. Camellia now imports its compiler only on review or publication. Field totals are unchanged.
+
+One agent. At staging the counters were 59,345,444 tokens and 130,761 seconds, up 162,524 and 1,402 since Gazania. Continue with the army message directory at FD:C000. Keep earlier strategy awards and the native formation, captain and amount substitutions in the shared renderer.
+
+## 2026-12-26 — Gazania, Phase 3 army formations
+
+[Gallery](work/gazania/index.html) · [Verification](docs/gazania.md) · [Pace](work/cumin/progress.html#pace). The d42ee6f1 ROM and 44a97b9b IPS reproduce the same image. All 27 named formation slots match Steam. The first trial changed the timing of some rows. Restoring the original two drawing costs matched all 14,520 samples. Nine focused tests passed before staging. The [combined check](work/gazania/tests.log) passed all 14 tests, including the build tools and progress report. Continue with the army matchup script, battle 235, including live captains and the soldier counters.
+
+The initial Steam battle table screen found 128 rows with English, 25 with Japanese remaining in the English column, 87 numbered placeholders and 15 with no literal text after stripping controls. Validate against SFC pointers at FD:C000 before treating these as counts of active messages.
+
+One agent. At staging the goal read 59,182,920 tokens and 129,359 seconds, up 140,630 and 875 since Camellia. The cumulative rate since the pause is 563,616 tokens per active hour. Story totals remain unchanged. Keep the 52% planning estimate until the remaining army messages have been inventoried.
+
+## 2026-12-26 — Camellia, Phase 3 Commander Mode
+
+[Gallery](work/camellia/index.html) · [Verification](docs/camellia.md) · [13 tests](work/camellia/tests.log). ROM f3861f3a and IPS cfa7df09 round-trip from Japanese v1.1. The 10 assisted battle sequences match on party, combat and random cursor samples. The title checks and two ordinary shortcut recordings also pass. Retain the rejected trials for the changed combat flag and the formation-zero branch. Continue with the army menu and messages. The previous 52% estimate stays in place pending the army inventory.
+
+One agent. The checkpoint counters were 59,042,290 tokens and 128,484 seconds, up 164,218 and 1,112 since Gladiolus including the requested progress report. Field totals remain 1,418 distinct records in 550 scripts.
+
+## 2026-12-26 — Workflow comparison through Gladiolus
+
+[Speed report](work/cumin/progress.html#pace) · [Overall estimate](work/cumin/progress.html#estimate). At staging the cumulative goal counters were 58,878,072 tokens and 127,372 seconds. Since the pause that amounts to 1,344,511 tokens in 8,548 seconds, including the storage work. The rate fell from 1,743,089 tokens per active hour over the earlier goal to 566,242. We cannot isolate earlier story token use or infer weekly subscription costs. Using patch timestamps, Jonquil to Chamomile added 515 distinct field records in 5h 27m. Use that baseline when story work resumes.
+
+The updated planning estimate is 51.8%, rounded to 52%. Only the battle and army estimate changed since Cyclamen, from 62% to 80%. The six battle builds close roughly half of the work previously outstanding there. The first assisted [Commander Mode fight](work/commander/0f4cb86f/options/10790.png) exposed Japanese headings, strategies and a formation redraw. It is preliminary evidence for the next build.
+
+## 2026-12-26 — Gladiolus, Phase 3 battle notices and events
+
+[Comparison](work/gladiolus/index.html) · [Details](docs/gladiolus.md) · [Thirteen tests](work/gladiolus/tests.log). ROM 0f4cb86f and IPS 72280771 passed the Japanese v1.1 round trip. Seven notices and 20 event scripts passed the assisted checks, including separate speech bubbles for Muse and the default and custom names after defeat. Defend matched all 2,800 samples. Continue with Commander Mode and army commands. Field coverage is unchanged.
+
+One agent. Goal counters increased 386,319 tokens and 1,254 seconds since Honeysuckle including context. The system reported 313 GiB available after staging. The two new replay directories occupy about 23 MiB together.
+
+## 2026-12-26 — Honeysuckle, Phase 3 growth and mastery
+
+[Comparison](work/honeysuckle/index.html) · [Details](docs/honeysuckle.md) · [Tests](work/battle-levels/tests.log). The private fffd52d6 ROM and d8a3b323 IPS pass the Japanese v1.1 round trip. The first wider frame changed a later award. Skipping redundant background drawing and matching the original label costs restored the observed rolls and all eleven ending party blocks. The 20 growth images include all 14 messages. The new skill and ward reader supports 256 slots and passes twelve assisted comparisons. One agent, 71,986 goal tokens and 560 seconds through staging. Shared APFS storage and short captures kept more than 220 GiB free. Continue with the remaining combat messages and army controls.
+
+## 2026-12-26 — Nasturtium, Phase 3 speech and item notices
+
+[Comparison](work/nasturtium/index.html) · [Build details](docs/nasturtium.md) · [Tests](work/battle-loot/tests.log) · [Progress check](work/nasturtium/progress.log). The verified private 7e17a0a0 ROM and d8e55c2e IPS cover 306 spoken sources and 512 receipt and breakage combinations. Sixteen targeted tests passed plus the progress report. The ordinary Squall check matches all 2,000 samples. Two assisted breakage cases differ only by a party clock tick. The first placement trial missed the two 40-pixel margins. The final one matches both. Check remaining growth, acquisition, battle and army notices next.
+
+Storage intervention during this checkpoint. The Mac reported 23 GiB free and work accounted for 366 GiB by directory totals. The build folder measured 644 MiB. Transparent compression saved 36.95 GiB over 15,937 traces. APFS copies covered 5,806 matching generated files totaling 130.62 logical GiB. Each copy was checked before replacement. The machine reported 223 GiB free at the end, including an unrelated game removal reported by the owner. Shared blocks mean the logical count cannot establish exact physical savings. No test, report or original source was discarded. Four [storage tests](tests/test_trace_space.py) cover corruption, repeat compression, independent edits and path exclusions. The [recording policy](docs/workflow.md#recording-storage) includes automatic compression for future Mesen captures.
+
+One agent. Goal counters moved from 58,241,554 to 58,419,767 over 1,398 seconds including storage and context. They do not measure subscription usage. Field coverage stays at 1,418 records in 550 scripts.
+
+## 2026-12-26 — Snapdragon, Phase 3 command lists
+
+[Comparison and source directory](work/snapdragon/index.html) · [Build and rejected timing trials](docs/snapdragon.md). ROM e5ec11ed and IPS 2b6e0b59 verified from Japanese v1.1. 54 local links resolve. All 403 sources pass, including the separate Pincer entry. Shared artwork covers 251 rows. 18 assisted examples, ten shortcut restorations and all six input sequences pass on the final image. First-fight state and subsequent target input frames match. Only the two clocks vary by one tick in 489 of 5,220 samples. [16 tests](work/battle-lists/checks.log) passed.
+
+One agent. Goal counters from 58,178,593 to 58,241,554 over 590 seconds through staging. Shared checkpoint publishing now covers review, checks, export and the report. Next finish spoken announcements and the other outstanding battle and army readers.
+
+## 2026-12-26 — Buttercup, Phase 3 battle move titles
+
+[Before and after](work/buttercup/index.html) · [Build notes](docs/buttercup.md). ROM 981749b5 and IPS 52481080 verified with 53 local links. One reader now serves 576 slots for player, enemy and formation moves. Review the source exceptions in [the editing list](docs/editorial.md). The 23 assisted captures cover both sides. The ordinary Defend turn reached the same ten combat states. The last arrived four frames earlier with matching clock offsets. [13 tests](work/battle-moves/checks.log) passed.
+
+One agent. Goal counters through staging moved from 58,126,064 to 58,178,593 over 489 seconds. Field records and scripts are unchanged. Next cover selectable commands separately from action titles.
+
+## 2026-12-26 — Cornflower, Phase 3 enemy names
+
+[Comparison and full list](work/cornflower/index.html) · [Checks and boundaries](docs/cornflower.md). ROM 29e53a8c, IPS ea8fadef and 53 local links verified. Both panels now draw all 320 slots from shared artwork and existing exceptions. Ten targeted checks passed. The ordinary forest fight agrees for 2,800 frames. The assisted fight with two longer labels preserves combat states and the result. The final forest pictures match different previously verified lighting phases. The first extended fixture crossed into a different random fight. The combat check now ends at victory.
+
+The change adds 299 upper target slots beyond the eight older exceptions plus 13 numbered placeholders, and covers the lower positions using the same graphics. No new field records. Goal counters rose from 58,018,936 to 58,126,064 over 849 seconds through staging. One agent and focused Mesen only. Next cover remaining shared battle readers and the army interface.
+
+## 2026-12-26 — Cyclamen completes the Phase 2 inventory
+
+[Field menu playtest](work/cyclamen/index.html) · [Coverage](docs/cyclamen.md) · [36 tests](work/cyclamen/verified.log). ROM fb0cbb19 and IPS 585c5ee3 round-trip from Japanese v1.1. The gallery has 33 local links and images. The first progress check ran before the build notes existed. With that link in place the entire selected suite passed. The historical menu screens and the Celandine additions carry forward.
+
+All 50 distinct starting skills are accounted for, including Leonid’s four outside the help directory. The first draw check exposed an unrelated scratch byte in the high half of the character count. The final reader uses the low byte. The first Warehouse digit test used the Inventory graphics bank and produced corrupt lettering. The correction uses the active bank. Eight assisted Mesen pairs now agree on 13,763 states and 194 party snapshots, including store and retrieve. Hardware and full gameplay stay deferred.
+
+The [weighted estimate](work/cumin/progress.html#estimate) moves from 44% to 50%. Closing tools and menus accounts for the entire change. Field totals did not move. One agent from Celandine through verification, 133,856 goal tokens and 886 seconds including investigation and context. These counters do not measure subscription usage. Continue with Phase 3 using the Cyclamen pair.
+
+## 2026-12-26 — Celandine menu checkpoint
+
+[Comparison](work/celandine/index.html) · [Verification](docs/celandine.md) · [Evidence](work/celandine/verified.json). ROM 78371768 and IPS 80c31876 verified from Chamomile. [70 checks](work/celandine/checks.log) passed, the gallery resolves 61 links and the patch applied to Japanese v1.1 reproduced every byte. The combined tests use ten targeted Mesen runs across Events, Equipment and Formation plus a repeated solo fade. One agent. No route or hardware sweep. The owner approved direct translation of SFC-only text with Steam terminology and an editing log.
+
+The [inventory](work/menu-inventory/index.html) and tests cover the native help directory. The new work is 36 objectives, heading, footer, 21 formation choices sharing 15 descriptions, Equipment Page and the shared Full warning. See the [editing list](docs/editorial.md). Counters through staging moved from 57,586,800 to 57,885,080 tokens and 119,139 to 121,346 seconds, including inventory, context overhead and timing work. This does not measure subscription usage. Field coverage is unchanged.
+
+Phase 2 continues. [Leonid’s starting record](work/menu-leonid/78371768/1260.png) exposed Japanese IDs 212–215 in Skills after staging. Resolve them and recheck the remaining menu exceptions before closing the phase.
+
+## 2026-12-26 — Phase 1 complete, Phase 2 inventory next
+
+The owner replaced the goal text and resumed with the approved order. [Phase 1 report](work/phase1/index.html) · [Bank map](work/phase1/cartridge.json) · [Fast checks](docs/workflow.md#offline-checkpoint). No cartridge changes. The current playable pair remains Chamomile, dd28897e and 2a0fa44c. A guarded rebuild from Pomelo and the shipped IPS applied to Japanese v1.1 both reproduce all 8,388,608 bytes.
+
+[Forty retained tests](work/phase1/retained.log) cover Japanese reconstruction, patching, Bold packing at all 16 starting phases, names, substitutions and paging. [Five targeted checks](work/phase1/verified.log) cover the shared build procedure, source and overflow failures, pool ownership and the Larch skill-cost transfer. The four changed bytes at 45:630A are that transfer. All 145 help entries and all 86 dialogue glyphs agree. These tests reuse emulator evidence. No new full routes or hardware runs. Spacing review stays in [the polish log](docs/spacing-review.md).
+
+The four field pools contain 309 scripts including nine calls that keep the original selector. There are 118,248 candidate bytes in disjoint runs, with 2,120 at most in one run. Recheck actual callers when allocating. The owner’s deferred trials retain reservations. Other mirror banks are unclassified for allocation. Counters from resume through report validation moved from 57,533,561 to 57,586,800 tokens and from 118,824 to 119,139 seconds. This measures infrastructure work and includes context overhead.
+
+## 2026-12-26 — Phase order approved, goal still paused
+
+On resume, follow the [approved order](PLAN.md#approved-work-order) and [workflow](docs/workflow.md). Start with the [Phase 1 baseline](PLAN.md#phase-1-on-resume) on Chamomile dd28897e. Use one agent at High by default. No further story, menu or combat work until its phase. Keep existing proofs and experiments intact. Pause after story implementation for owner discussion before full validation and editing.
+
+The original goal references PLAN.md. Its stored wording cannot be edited through the available status controls. The updated plan records the owner's later directions. The paused counter reads 57,533,561 goal tokens and 118,824 seconds. Take another reading on resume for the checkpoint comparison. Planning changes only. The playable files are unchanged.
+
 ## 2026-12-26 — Chamomile staged
 
 [Gallery](work/chamomile/index.html) · [Evidence](work/chamomile/verified.json) · [Build](docs/chamomile.md)

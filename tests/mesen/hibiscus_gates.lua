@@ -19,11 +19,18 @@ hook(0xc01c20,function()
     local bank,cursor,limit,event,depth=table.unpack(pending)
     put(0x7a,bank) pair(0x78,cursor) pair(0x7b,limit)
     pair(0xd51b,event) put(0x77,depth)
+    if pending[6] then
+        put(0xef00,pending[6])
+        put(0xef20,pending[7])
+    end
 end)
 local function finish(where)
     local s=emu.getState()
     assert(pending and s["cpu.sp"]==0x1fff and s["cpu.y"]==0x5aa5 and (s["cpu.ps"]&0x30)==0x20)
     assert(word(0xd51b)==pending[4] and emu.read(0x77,ram)==pending[5])
+    if pending[6] then
+        assert(emu.read(0xef00,ram)==pending[6] and emu.read(0xef20,ram)==pending[7])
+    end
     out:write(string.format("%06X %02X %04X %04X %02X\n",where,emu.read(0x7a,ram),word(0x78),word(0x7b),s["cpu.x"]))
     pending=nil
 end

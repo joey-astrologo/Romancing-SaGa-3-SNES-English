@@ -1,5 +1,5 @@
 -- Isolated Pidona business event. The reset and SRAM checks run in opening.lua.
-return function(root, hook, entry, read, word, fail, tick)
+return function(root, hook, entry, read, word, fail, tick, panels)
 local spanish = os.getenv("RS_VERSION") == "spanish"
 local frame, redirected = 0, false
 local function write(a, v) emu.write(a, v, emu.memType.snesWorkRam) end
@@ -37,6 +37,7 @@ end)
 local keys = {[1200]="right", [1260]="a", [1380]="right", [1500]="right",
               [1620]="a", [1740]="a", [1860]="a", [1980]="a", [2100]="a"}
 if spanish then keys[2220] = "a" end
+if panels then keys=panels.keys end
 emu.addEventCallback(function()
     local key = keys[frame-frame%60]
     if frame >= 120 and frame < 300 and frame%30 < 4 then key = "start"
@@ -50,6 +51,7 @@ end, emu.eventType.inputPolled)
 local shots = {[1200]="board", [1260]="buy", [1380]="winery", [1500]="sugar",
                [1620]="fisheries", [1680]="confirm", [1920]="bid",
                [spanish and 2220 or 2040]="funds", [spanish and 2340 or 2220]="raised"}
+if panels then shots=panels.shots end
 local function long(a) return word(a) + word(a+2)*65536 end
 emu.addEventCallback(function()
     frame = tick()
@@ -62,7 +64,7 @@ emu.addEventCallback(function()
     local file = assert(io.open(root .. name .. ".png", "wb"))
     file:write(emu.takeScreenshot())
     file:close()
-    if name == "raised" then
+    if name == "raised" or (panels and frame==panels.last) then
         entry("done", name)
         emu.stop(0)
     end

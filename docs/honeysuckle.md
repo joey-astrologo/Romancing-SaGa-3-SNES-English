@@ -1,0 +1,11 @@
+# Honeysuckle · Growth and mastery
+
+[Comparison](../work/honeysuckle/index.html) · [ROM](../build/latest-build/RS3-English-Honeysuckle-ExHiROM.sfc) · [Japanese v1.1 IPS](../build/latest-build/RS3-JP-v1.1-to-English-Honeysuckle-ExHiROM.ips) · [Verification](../work/honeysuckle/verified.json)
+
+After Nasturtium, [growth](../tools/battle_growth.py) now uses the 14 Steam system messages 325–338 throughout the level reader. WP keeps the approved Equipment terminology for system 326. The two longest lines take 13 cells. The [assembly](../asm/battle_growth.asm) keeps their right edge on screen and runs the native borders. For those two messages and Martial Skill, the game fills the sides and the opaque lettering supplies the center of the paper.
+
+The first trial, 50791abf, changed a following level roll when the wider window crossed a frame boundary. The replacement skips the redundant fill. An intermediate test matched party outcomes but advanced the solo WP clock. The final per-label timing preserves all sampled random rolls and every byte of the ending party blocks in eight assisted Whirlwind replays and three Gwayne replays. The [driver](../tests/mesen/battle_growth.lua) records 20 panels across 14 distinct notices. It uses existing checkpoints and ability setups. These checks sample positions, without a full route matrix.
+
+[Mastery](../tools/battle_mastery.py) shares the item notification tile compiler and [row copier](../asm/battle_loot.asm). For skill IDs below 220, Steam system 342 puts “You acquire” over the name and punctuation. The remaining 36 slots add Ward according to system 343. The SFC placeholders use the same names as the battle list. Twelve [assisted cases](../tests/mesen/battle_loot.lua) set an award in the victory queue and check the resulting window, lettering and sampled battle state. The game determines ordinary skill gains separately. The test does not unlock skills on the playable cartridge.
+
+ROM fffd52d6 and IPS d8a3b323 were verified against the Japanese v1.1 input. [Eleven checks](../work/battle-levels/tests.log) pass. Run `python3 -B -m unittest tests.test_battle_growth tests.test_battle_notices tests.test_trace_space` or `python3 -B -m tools.honeysuckle` to repeat the release checks.

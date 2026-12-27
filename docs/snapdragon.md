@@ -1,0 +1,11 @@
+# Snapdragon · Selectable battle commands
+
+[Compare and search](../work/snapdragon/index.html) · [ROM](../build/latest-build/RS3-English-Snapdragon-ExHiROM.sfc) · [IPS for Japanese v1.1](../build/latest-build/RS3-JP-v1.1-to-English-Snapdragon-ExHiROM.ips) · [Checks](../work/snapdragon/verified.json)
+
+The private 8 MiB build inherits [Buttercup’s move titles](buttercup.md). The list covers 403 sources with 350 distinct labels. They include all 256 player skill and 64 formation slots, item and equipment IDs 0–79, the duplicate Khamsin record 255, Punch and Pincer. Unassigned names are included. The two variable records match Steam skills 1 and 262. This covers the list and the B redraw. Separate battle effects, spoken names, help and victory windows are outside this count.
+
+[The compiler](../tools/battle_lists.py) shares 251 command masks with the action title renderer. The other rows use left-aligned artwork in bank 64. [The reader](../asm/battle_lists.asm) measures the rows before the frame is created. The same drawing routine serves the menu and shortcut cancellation. The short row delay and longer waits for subsequent rows preserve the observed input windows.
+
+The first 87da5cbf trial advanced the first row and changed enemy moves on Defend. A single wait restored that fight in f63c2952 but advanced target selection in the next fight. The uniform longer delay in 3eb2a1d8 changed the first fight again. None is staged. The final e5ec11ed build reproduces the tested input, attack and reward frames. The [six input sequences](../work/battle-lists/e5ec11ed) include ten returns with B from Defend and Flee. Of 5,220 state samples, 489 differ only by one tick on the two clocks during Punch or the next encounter. All other party and battle bytes in the samples match. The 18 assisted cases change only the source for measurement and drawing. Every stored row and its width is checked. Full gameplay and hardware checks remain deferred.
+
+[16 tests](../work/battle-lists/checks.log) passed. Run `python3 -B -m unittest tests.test_battle_lists tests.test_battle_moves tests.test_battle_targets` for focused replay checks, or `python3 -B -m tools.snapdragon` to verify the private pair and recreate the report. ROM e5ec11ed and IPS 2b6e0b59.
